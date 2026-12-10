@@ -97,7 +97,9 @@ def export_results(source: Path, destination: Path, sheet_name: str, records: li
                 if isinstance(value, (list, dict)):
                     value = json.dumps(value, ensure_ascii=False)
                 sheet.cell(row, columns[name], value)
-    sheet.freeze_panes = sheet.freeze_panes or "A2"
+    # Result workbooks should open without a frozen header or frozen columns,
+    # even when the source worksheet itself contains a freeze-pane setting.
+    sheet.freeze_panes = None
     sheet.auto_filter.ref = sheet.dimensions
     for name, column in columns.items():
         sheet.column_dimensions[sheet.cell(1, column).column_letter].width = 22 if name != "_error_message" else 42

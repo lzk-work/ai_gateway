@@ -1,0 +1,81 @@
+{
+  "commands": {
+    "dry_run": "python .\\subtasks\\text_to_text\\run.py --task frontend_supplier_consistency --dry-run",
+    "run": "python .\\subtasks\\text_to_text\\run.py --task frontend_supplier_consistency",
+    "resume": "python .\\subtasks\\text_to_text\\run.py --task frontend_supplier_consistency --latest",
+    "retry_failed": "python .\\subtasks\\text_to_text\\run.py --task frontend_supplier_consistency --latest --retry-failed"
+  },
+  "task": {
+    "name": "frontend_supplier_consistency",
+    "version": "2.0.0",
+    "description": "沃尔玛前台与1688货源一致性审核"
+  },
+  "input": {
+    "type": "excel",
+    "default_path": "input/前台货源一致性-261209.xlsx",
+    "sheet_name": "Sheet1",
+    "record_id_template": "{{店铺}}::{{平台SKU}}",
+    "required_placeholders": [
+      "店铺",
+      "平台SKU"
+    ],
+    "image_url_columns": [
+      "沃尔玛主图"
+    ],
+    "image_source_labels": [
+      "沃尔玛主图"
+    ],
+    "offer_image_columns": {
+      "1688规格图片": "spec",
+      "1688货源1_图片": "product",
+      "1688货源2_图片": "product",
+      "1688货源3_图片": "product"
+    }
+  },
+  "prompt": {
+    "template": "frontend_supplier_consistency_v2.txt"
+  },
+  "gateway": {
+    "name": "gptzzz",
+    "model": "codex-auto-review",
+    "max_tokens": 4096,
+    "temperature": 0.1,
+    "key_pool": [
+      {"name": "A", "api_key_env": "GPTZZZ_API_KEY_DYH", "concurrency": 6},
+      {"name": "B", "api_key_env": "GPTZZZ_API_KEY_LZK", "concurrency": 6},
+      {"name": "C", "api_key_env": "GPTZZZ_API_KEY_LIMIT_3", "concurrency": 3}
+    ]
+  },
+  "execution": {
+    "concurrency": 15,
+    "request_start_interval_seconds": 1,
+    "validation_retry_count": 1,
+    "max_rounds": 3,
+    "round_retry_delay_seconds": 60,
+    "auto_retry_statuses": [
+      "api_transient_failed",
+      "validation_failed"
+    ]
+  },
+  "response": {
+    "type": "json",
+    "fields": [
+      "store",
+      "platform_sku",
+      "match_result",
+      "risk_level",
+      "recommended_action",
+      "summary",
+      "product_identity",
+      "confidence",
+      "walmart_product",
+      "supplier_product",
+      "attribute_results",
+      "issues",
+      "supplier_sku_match",
+      "internal_conflicts",
+      "missing_information"
+    ],
+    "validator": "validator.py"
+  }
+}

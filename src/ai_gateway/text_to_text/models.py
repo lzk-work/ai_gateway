@@ -15,6 +15,8 @@ class InputRecord:
     action: str = "auto"
     image_urls: list[str] = field(default_factory=list)
     compatible_input_hashes: list[str] = field(default_factory=list)
+    image_source_labels: list[str] = field(default_factory=list)
+    request_contracts: tuple[dict[str, Any], ...] = ()
 
 
 @dataclass(slots=True)

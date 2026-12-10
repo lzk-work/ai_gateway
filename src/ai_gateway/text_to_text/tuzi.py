@@ -18,17 +18,18 @@ class TuziTextGateway:
         temperature: float,
         image_urls: list[str] | None = None,
         image_detail: str = "auto",
+        image_source_labels: list[str] | None = None,
     ) -> tuple[str, str | None, int, dict[str, Any]]:
         content: str | list[dict[str, Any]] = prompt
         if image_urls:
             content = [{"type": "text", "text": prompt}]
-            content.extend(
-                {
+            for index, url in enumerate(image_urls):
+                if image_source_labels:
+                    content.append({"type": "text", "text": f"图片来源：{image_source_labels[index]}"})
+                content.append({
                     "type": "image_url",
                     "image_url": {"url": url, "detail": image_detail},
-                }
-                for url in image_urls
-            )
+                })
         payload = {
             "model": model,
             "messages": [{"role": "user", "content": content}],

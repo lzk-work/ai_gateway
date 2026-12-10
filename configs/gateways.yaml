@@ -13,7 +13,7 @@ gateways:
     base_url: https://api.tu-zi.com
     api_key_env: TUZI_TEXT_API_KEY
     auth_header: Authorization
-    timeout_seconds: 120
+    timeout_seconds: 360
     max_retries: 2
   buzz:
     type: buzz
@@ -28,4 +28,21 @@ gateways:
     api_key_env: MXAPI_API_KEY
     auth_header: Authorization
     timeout_seconds: 300
+    max_retries: 2
+  gptzzz:
+    # 文本专用网关（GPTZZZ，OpenAI 兼容）。base_url 不带 /v1：
+    # 客户端会自动拼接 /v1/chat/completions 或 /v1/responses。
+    type: openai
+    base_url: https://gptzzz.ai
+    api_key_env: GPTZZZ_API_KEY
+    auth_header: Authorization
+    timeout_seconds: 360
+    max_retries: 2
+  gptzzz_cn:
+    # GPTZZZ 国内加速线路，账号/Key/余额/模型与主站相同。
+    type: openai
+    base_url: https://cn.gptzzz.ai
+    api_key_env: GPTZZZ_API_KEY
+    auth_header: Authorization
+    timeout_seconds: 360
     max_retries: 2
