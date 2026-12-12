@@ -138,6 +138,11 @@ class TextBatchEngine:
             "model": self.task.gateway.get("model"), "max_tokens": self.task.gateway.get("max_tokens", 1200),
             "temperature": self.task.gateway.get("temperature", 0.1), "response": response_contract,
         }
+        api_mode = self.task.gateway.get("api_mode", "chat_completions")
+        if api_mode not in ("chat_completions", "responses"):
+            raise ValueError("gateway.api_mode 必须为 chat_completions 或 responses")
+        if api_mode == "responses":
+            request_contract["api_mode"] = api_mode
         records: list[InputRecord] = []
         keys: set[str] = set()
         for row_number, fields in source_rows:
@@ -611,6 +616,14 @@ class TextBatchEngine:
         if missing:
             return make_result("input_invalid", error_category="missing_required",
                                error_message=", ".join(missing))
+        if validator and self.task.response.get("local_result"):
+            try:
+                local = validator.local_result(record.fields)
+            except ValueError as exc:
+                return make_result("input_invalid", error_category="invalid_upstream",
+                                   error_message=str(exc)[:1000])
+            if local is not None:
+                return make_result("success", parsed=local, attempts=0)
         maximum = gateway_max_attempts(gateway_config)
         last_error: Exception | None = None
         for attempt in range(1, maximum + 1):
@@ -620,6 +633,7 @@ class TextBatchEngine:
                 if not pooled:
                     limiter.wait()
                 raw_text, request_id, latency_ms, _ = gateway.call(
+                    **({"api_mode": "responses"} if self.task.gateway.get("api_mode") == "responses" else {}),
                     **({"limiter": limiter} if pooled else {}),
                     prompt=record.rendered_prompt, model=model,
                     max_tokens=int(self.task.gateway.get("max_tokens", 1200)),

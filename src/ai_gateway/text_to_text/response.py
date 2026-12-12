@@ -56,4 +56,6 @@ def load_validator(task_root: Path, filename: str | None) -> Callable[[dict[str,
         raise RuntimeError(f"无法加载校验器: {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    if hasattr(module, "local_result"):
+        module.validate.local_result = module.local_result
     return module.validate

@@ -96,7 +96,9 @@ def export_results(source: Path, destination: Path, sheet_name: str, records: li
             if name in columns:
                 if isinstance(value, (list, dict)):
                     value = json.dumps(value, ensure_ascii=False)
-                sheet.cell(row, columns[name], value)
+                cell = sheet.cell(row, columns[name], value)
+                if isinstance(value, str) and value.startswith("【") and "\n" in value:
+                    cell.alignment = Alignment(wrap_text=True)
     # Result workbooks should open without a frozen header or frozen columns,
     # even when the source worksheet itself contains a freeze-pane setting.
     sheet.freeze_panes = None
