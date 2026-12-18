@@ -1,0 +1,43 @@
+{
+  "name": "walmart_image_category",
+  "description": "读取 Walmart Excel，并按每行类目选择 image_plan 提示词套件。",
+  "input": {
+    "prompt_profiles_path": "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/prompt_profiles.json"
+  },
+  "columns": {
+    "task_id": "SKU",
+    "title": "标题",
+    "bullets": "五点",
+    "images": [
+      "主图"
+    ],
+    "sub_reference_images": [
+      "副图参考1",
+      "副图参考2",
+      "副图参考3",
+      "副图参考4",
+      "副图参考5",
+      "副图参考6",
+      "副图参考7",
+      "副图参考8",
+      "副图参考9",
+      "副图参考10"
+    ]
+  },
+  "limits": {
+    "max_prompt_chars": 60000,
+    "warn_prompt_chars": 40000,
+    "max_images_per_task": 11,
+    "allowed_image_types": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp"
+    ]
+  },
+  "placeholder_mapping": {
+    "产品标题": "标题",
+    "产品五点": "五点"
+  },
+  "include_row_metadata": true
+}

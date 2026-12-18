@@ -1,0 +1,21 @@
+{
+  "name": "build_main_image_input",
+  "description": "根据源 Excel 的类目，为每个 SKU 选择对应的固定主图提示词。",
+  "input": {
+    "template_path": "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/templates/sub_image_download_template.xlsx",
+    "template_sheet_name": "Sheet1",
+    "prompt_profiles_path": "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/prompt_profiles.json"
+  },
+  "columns": {
+    "source_sku": "SKU",
+    "source_main_image": "主图",
+    "template_sku": "SKU",
+    "template_reference_image": "参考图片链接",
+    "template_image_name": "图片命名",
+    "template_prompt": "生成提示词",
+    "template_image_type": "图片类型",
+    "template_download_result": "下载结果",
+    "template_task_id": "task_id"
+  },
+  "image_type": "Main Image"
+}

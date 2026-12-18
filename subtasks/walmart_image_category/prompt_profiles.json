@@ -1,0 +1,92 @@
+{
+  "category_column": "类目",
+  "unmatched_policy": "error",
+  "fallback_suite": null,
+  "aliases": {},
+  "suites": {
+    "false_nails": {
+      "categories": [
+        "False Nails"
+      ],
+      "expected_image_plan_count": 6,
+      "image_selection": {
+        "image_type_order": [
+          "Hero Feature Image",
+          "Feature Explanation",
+          "Lifestyle Scene",
+          "Product Detail Showcase",
+          "Why Choose Us",
+          "Package & Detail / Trust Image"
+        ],
+        "desired_count": 5
+      },
+      "prompts": {
+        "image_plan": "prompts/false_nails/image_plan_prompt.txt",
+        "main_image": "prompts/false_nails/main_image_prompt.txt"
+      }
+    },
+    "hot_air_brushes": {
+      "categories": [
+        "Hot-Air Brushes"
+      ],
+      "expected_image_plan_count": 6,
+      "image_selection": {
+        "image_type_order": [
+          "Hero Feature Image",
+          "Temperature & Control Display",
+          "Styling Lifestyle Scene",
+          "Brush Head Detail Showcase",
+          "Power & Portable Design",
+          "Package Contents & Product Dimensions"
+        ],
+        "desired_count": 5
+      },
+      "prompts": {
+        "image_plan": "prompts/hot_air_brushes/image_plan_prompt.txt",
+        "main_image": "prompts/hot_air_brushes/main_image_prompt.txt"
+      }
+    },
+    "pet_apparel": {
+      "categories": [
+        "Pet Apparel"
+      ],
+      "expected_image_plan_count": 6,
+      "image_selection": {
+        "image_type_order": [
+          "Product Dimension Image",
+          "Pet Wearing Effect Image",
+          "Warmth or Decorative Feature Image",
+          "Fabric Softness and Comfort Image",
+          "Dressing and Removal Structure Image",
+          "Daily Activity Lifestyle Image"
+        ],
+        "desired_count": 5
+      },
+      "prompts": {
+        "image_plan": "prompts/pet_apparel/image_plan_prompt.txt",
+        "main_image": "prompts/pet_apparel/main_image_prompt.txt"
+      }
+    },
+    "christmas_socks": {
+      "categories": [
+        "Christmas Socks"
+      ],
+      "expected_image_plan_count": 6,
+      "image_selection": {
+        "image_type_order": [
+          "Hero Feature Image",
+          "Feature Explanation",
+          "Lifestyle Scene",
+          "Product Detail Showcase",
+          "Why Choose Us",
+          "Package & Detail / Trust Image"
+        ],
+        "desired_count": 5
+      },
+      "prompts": {
+        "image_plan": "prompts/christmas_socks/image_plan_prompt.txt",
+        "main_image": "prompts/christmas_socks/main_image_prompt.txt"
+      }
+    }
+  }
+}
