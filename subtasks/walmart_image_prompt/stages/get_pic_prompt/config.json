@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "walmart_get_pic_prompt",
   "description": "业务任务 walmart_image_prompt 的第一阶段：读取 Walmart Excel 行数据，并按提示词模板生成模型调用任务。",
   "input": {
@@ -39,5 +39,7 @@
     "产品标题": "标题",
     "产品五点": "五点"
   },
-  "include_row_metadata": true
+  "include_row_metadata": true,
+  "expected_image_plan_count": 6,
+  "desired_count": 5
 }

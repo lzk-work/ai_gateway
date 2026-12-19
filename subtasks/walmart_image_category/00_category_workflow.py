@@ -51,6 +51,9 @@ def run_cycle(dry_run: bool) -> dict:
             except Exception as exc:
                 message = f"{label}异常: {exc.__class__.__name__}: {exc}"
                 stage_errors.append(message)
+                if switch == "generate_prompt_tasks":
+                    print(f"[输入或路由校验失败，停止后续阶段] {message}", flush=True)
+                    raise
                 print(f"[本轮阶段失败，继续后续阶段] {message}", flush=True)
         else:
             print(f"跳过 {label}")

@@ -8,8 +8,15 @@ from openpyxl import Workbook, load_workbook
 
 OUTPUT_COLUMNS = [
     "SKU", "产品主图链接", "参考副图链接", "图片命名", "图片类型",
-    "生成提示词", "下载结果", "task_id",
+    "生成提示词", "下载结果", "task_id", "图片编号",
 ]
+
+
+def configured_sub_count(config: dict[str, Any]) -> int:
+    count = config.get("image_generation", {}).get("max_sub_images", 5)
+    if type(count) is not int or not 0 <= count <= 10:
+        raise ValueError("image_generation.max_sub_images 必须是 0..10 的整数")
+    return count
 
 
 def render_prompt(template: str, title: str, features: str, description: str) -> str:
@@ -25,7 +32,7 @@ def preview(config: dict[str, Any], sample_limit: int = 5) -> dict[str, Any]:
         raise RuntimeError(f"复刻输入 Excel 不存在: {source}")
     sheet_name = config["input"].get("sheet_name", "Sheet1")
     columns = config["input"]["columns"]
-    max_sub_images = max(int(config.get("image_generation", {}).get("max_sub_images", 5)), 0)
+    max_sub_images = configured_sub_count(config)
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
         if sheet_name not in workbook.sheetnames:
@@ -55,7 +62,7 @@ def preview(config: dict[str, Any], sample_limit: int = 5) -> dict[str, Any]:
             if len(samples) < sample_limit:
                 samples.append({"sku": sku, "image_name": f"new_main_{sku}", "reference_count": 1})
             selected_subs = 0
-            for index, name in enumerate(columns["sub_images"], start=1):
+            for name in columns["sub_images"]:
                 if not value(name):
                     continue
                 if selected_subs >= max_sub_images:
@@ -63,7 +70,7 @@ def preview(config: dict[str, Any], sample_limit: int = 5) -> dict[str, Any]:
                 selected_subs += 1
                 sub_rows += 1
                 if len(samples) < sample_limit:
-                    samples.append({"sku": sku, "image_name": f"new_sub{index}_{sku}", "reference_count": 2})
+                    samples.append({"sku": sku, "image_name": f"new_sub{selected_subs}_{sku}", "reference_count": 2})
         return {"source_skus": sku_count, "main_rows": main_rows, "sub_rows": sub_rows,
                 "generated_rows": main_rows + sub_rows, "missing_main_skus": missing_main, "samples": samples}
     finally:
@@ -92,7 +99,7 @@ def build(
     if not main_prompt:
         raise RuntimeError(f"主图固定提示词为空: {main_prompt_path}")
     output_rows: list[list[str]] = []
-    max_sub_images = max(int(config.get("image_generation", {}).get("max_sub_images", 5)), 0)
+    max_sub_images = configured_sub_count(config)
     sku_count = 0
     skipped_main = 0
     for row_no in range(2, sheet.max_row + 1):
@@ -109,11 +116,11 @@ def build(
             continue
         output_rows.append([
             sku, main_image, "", f"new_main_{sku}", "Main Image",
-            main_prompt, "", "",
+            main_prompt, "", "", None,
         ])
         prompt = render_prompt(template, value(columns["title"]), value(columns["features"]), value(columns["description"]))
         selected_subs = 0
-        for index, source_column in enumerate(columns["sub_images"], start=1):
+        for source_column in columns["sub_images"]:
             sub_image = value(source_column)
             if not sub_image:
                 continue
@@ -121,8 +128,8 @@ def build(
                 break
             selected_subs += 1
             output_rows.append([
-                sku, main_image, sub_image, f"new_sub{index}_{sku}", f"Replication {index}",
-                prompt, "", "",
+                sku, main_image, sub_image, f"new_sub{selected_subs}_{sku}", f"Replication {selected_subs}",
+                prompt, "", "", selected_subs,
             ])
     workbook.close()
     output = Path(output_path)

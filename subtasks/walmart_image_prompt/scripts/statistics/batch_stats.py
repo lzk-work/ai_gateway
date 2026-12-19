@@ -9,24 +9,15 @@ from typing import Any
 
 from openpyxl import load_workbook
 
-from workflow_common import batch_name_from_input, batch_paths, load_task_config
+from workflow_common import (
+    batch_name_from_input,
+    batch_paths,
+    load_prompt_task_targets,
+)
 
 from ai_gateway.subtasks.walmart_call_prompt_model import inspect_result_text, is_reference_image_unavailable_error
 from ai_gateway.subtasks.mxapi_generate_images import is_completed_success
 from final_image_result import preview_final_image_result_from_logs
-
-
-IMAGE_COUNT = 6
-
-
-def image_count_settings() -> tuple[int, int]:
-    """Return configured candidate rows and the actual per-SKU image target."""
-    selection = load_task_config().get("image_selection", {})
-    order = selection.get("image_type_order") or []
-    candidate_count = len(order) or IMAGE_COUNT
-    desired = selection.get("desired_count", candidate_count)
-    desired_count = desired if isinstance(desired, int) and desired > 0 else candidate_count
-    return candidate_count, min(desired_count, candidate_count)
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -75,25 +66,37 @@ def image_row_key(row: dict[str, str]) -> str:
     return f"{row.get('SKU')}::{row.get('图片命名')}"
 
 
-def model_success_is_valid(row: dict[str, Any]) -> tuple[bool, str | None]:
+def model_success_is_valid(row: dict[str, Any], expected_count: int) -> tuple[bool, str | None]:
+    if expected_count <= 0:
+        return False, "缺少 expected_image_plan_count"
     full_output_path = row.get("full_output_path")
     if full_output_path:
         path = Path(full_output_path)
         if not path.exists():
             return False, "完整输出文件不存在"
-        _, _, validation_error = inspect_result_text(path.read_text(encoding="utf-8", errors="replace"))
+        _, _, validation_error = inspect_result_text(
+            path.read_text(encoding="utf-8", errors="replace"), expected_count
+        )
         if validation_error:
             return False, validation_error
         return True, None
     if row.get("status") != "success" or row.get("validation_status") != "passed":
         return False, row.get("error_message") or row.get("status")
+    if row.get("image_plan_count") not in (None, 0, expected_count):
+        return False, f"image_plan_count={row.get('image_plan_count')} 与期望 {expected_count} 不一致"
     return True, None
 
 
 def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
     effective_batch = batch_name or batch_name_from_input()
     paths = batch_paths(effective_batch)
-    candidate_count, desired_count = image_count_settings()
+    targets = load_prompt_task_targets(paths["prompt_tasks"])
+
+    def expected_for(sku: str) -> int:
+        return int((targets.get(sku) or {}).get("expected_count") or 0)
+
+    def desired_for(sku: str) -> int:
+        return int((targets.get(sku) or {}).get("desired_count") or 0)
 
     prompt_rows = read_jsonl(paths["prompt_tasks"])
     model_rows = read_jsonl(paths["model_results"])
@@ -113,7 +116,7 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
     valid_model_skus: set[str] = set()
     invalid_model_rows: list[tuple[str, str]] = []
     for sku, row in model_by_sku.items():
-        is_valid, reason = model_success_is_valid(row)
+        is_valid, reason = model_success_is_valid(row, expected_for(sku))
         if is_valid:
             valid_model_skus.add(sku)
         else:
@@ -131,8 +134,8 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
     }
     model_retryable_skus = model_failed_skus - model_terminal_failed_skus
 
-    expected_image_count = len(valid_model_skus) * desired_count
-    expected_candidate_count = len(valid_model_skus) * candidate_count
+    expected_image_count = sum(desired_for(sku) for sku in valid_model_skus)
+    expected_candidate_count = sum(expected_for(sku) for sku in valid_model_skus)
     all_image_input_keys = {
         image_row_key(row)
         for row in image_input_rows
@@ -141,7 +144,7 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
     expected_image_keys = {
         f"{sku}::new_sub{index}_{sku}"
         for sku in valid_model_skus
-        for index in range(1, candidate_count + 1)
+        for index in range(1, expected_for(sku) + 1)
     }
 
     image_by_key = {
@@ -158,12 +161,13 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
         if row.get("status") == "success" and not is_completed_success(row)
     ]
     image_pending = sum(
-        max(desired_count - image_success_by_sku.get(sku, 0), 0)
+        max(desired_for(sku) - image_success_by_sku.get(sku, 0), 0)
         for sku in valid_model_skus
     )
     image_complete_skus = sum(
-        image_success_by_sku.get(sku, 0) >= desired_count
+        1
         for sku in valid_model_skus
+        if desired_for(sku) > 0 and image_success_by_sku.get(sku, 0) >= desired_for(sku)
     )
     image_untracked = len(expected_image_keys - set(image_by_key))
 
@@ -186,17 +190,15 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
         "batch_name": effective_batch,
         "batch_root": str(paths["root"]),
         "sku_total": len(source_skus),
-        "candidate_image_count": candidate_count,
-        "desired_image_count": desired_count,
-        "theoretical_image_total": len(source_skus) * desired_count,
+        "theoretical_image_total": sum(desired_for(sku) for sku in source_skus),
         "precheck_failed_skus": len(precheck_failed),
-        "precheck_failed_images": len(precheck_failed) * desired_count,
+        "precheck_failed_images": sum(desired_for(str(row.get("sku") or "").strip()) for row in precheck_failed),
         "model_valid_skus": len(valid_model_skus),
         "model_pending_skus": len(model_pending_skus),
         "model_failed_skus": len(model_failed_skus),
         "model_terminal_failed_skus": len(model_terminal_failed_skus),
         "model_retryable_skus": len(model_retryable_skus),
-        "model_failed_images": len(model_failed_skus) * desired_count,
+        "model_failed_images": sum(desired_for(sku) for sku in model_failed_skus),
         "model_invalid_examples": invalid_model_rows[:10],
         "expected_image_count": expected_image_count,
         "expected_candidate_count": expected_candidate_count,
@@ -219,6 +221,7 @@ def collect_stats(batch_name: str | None = None) -> dict[str, Any]:
         "final_result_path": str(paths["final_image_excel"]),
         "final_result_sku_count": final_summary.sku_count if final_summary else 0,
         "final_result_complete_sku_count": final_summary.complete_sku_count if final_summary else 0,
+        "sku_targets": targets,
     }
 
 
@@ -239,9 +242,9 @@ def print_batch_stats(batch_name: str | None = None) -> None:
     )
     print(
         "图片: "
-        f"理论目标={stats['theoretical_image_total']}（每SKU {stats['desired_image_count']}张） | "
+        f"理论目标={stats['theoretical_image_total']}（按各SKU目标汇总） | "
         f"当前目标={stats['expected_image_count']} | "
-        f"候选上限={stats['expected_candidate_count']}（每SKU {stats['candidate_image_count']}行） | "
+        f"候选上限={stats['expected_candidate_count']} | "
         f"03入参行={stats['image_input_rows']} | "
         f"03入参重复={stats['image_input_duplicate_count']} | "
         f"03入参多余={stats['image_input_extra_count']} | "
@@ -277,7 +280,7 @@ def print_batch_stats(batch_name: str | None = None) -> None:
     print(
         "06最终结果: "
         f"SKU={stats['final_result_sku_count']} | "
-        f"达到{stats['desired_image_count']}张SKU={stats['final_result_complete_sku_count']}"
+        f"达到各自目标SKU={stats['final_result_complete_sku_count']}"
     )
 
     if stats["precheck_failed_skus"]:

@@ -105,6 +105,7 @@ class ModelCallRecord:
     validation_status: str = "not_checked"
     full_output_path: str | None = None
     row_number: int | None = None
+    expected_image_plan_count: int | None = None
 
 
 def find_project_root(path: Path) -> Path:
@@ -220,10 +221,12 @@ def recover_valid_full_outputs(
     config: WalmartCallPromptModelConfig,
     model_names: list[str],
     gateway_name: str,
+    expected_by_task: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
     """Adopt valid per-SKU outputs left behind when a run stopped before its final merge."""
     if not config.full_outputs_dir:
         return existing_rows, 0
+    expected_by_task = expected_by_task or expected_counts_by_task(source_tasks)
     latest_by_task = {
         str(row.get("task_id")): row
         for row in existing_rows
@@ -236,8 +239,9 @@ def recover_valid_full_outputs(
         sku = source_task_sku(source_task)
         if not task_id or not sku:
             continue
+        expected_count = expected_by_task[task_id]
         current = latest_by_task.get(task_id)
-        if current and is_completed_row(current):
+        if current and is_completed_row(current, expected_count):
             continue
         safe_sku = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in sku)
         valid_path: Path | None = None
@@ -247,7 +251,7 @@ def recover_valid_full_outputs(
             if not candidate.exists():
                 continue
             text = candidate.read_text(encoding="utf-8", errors="replace")
-            _, _, validation_error = inspect_result_text(text)
+            _, _, validation_error = inspect_result_text(text, expected_count)
             if validation_error is None:
                 valid_path = candidate
                 valid_model = candidate_model
@@ -268,8 +272,9 @@ def recover_valid_full_outputs(
             "attempt": (current or {}).get("attempt", 1),
             "created_at": datetime.fromtimestamp(valid_path.stat().st_mtime).isoformat(timespec="seconds"),
             "full_output_path": str(valid_path),
+            "expected_image_plan_count": expected_count,
         }
-        recovered.append(normalize_result_row(recovered_row))
+        recovered.append(normalize_result_row(recovered_row, expected_count))
     return [*existing_rows, *recovered], len(recovered)
 
 
@@ -291,6 +296,7 @@ def run(config: WalmartCallPromptModelConfig) -> list[ModelCallRecord]:
 
     source_tasks = read_jsonl(config.input_path)
     validate_unique_task_ids(source_tasks)
+    expected_by_task = expected_counts_by_task(source_tasks)
     existing_rows = read_jsonl_if_exists(config.output_path)
     existing_rows, recovered_count = recover_valid_full_outputs(
         existing_rows,
@@ -298,12 +304,15 @@ def run(config: WalmartCallPromptModelConfig) -> list[ModelCallRecord]:
         config,
         [model_name, *config.model_candidates],
         gateway_name,
+        expected_by_task,
     )
     if recovered_count:
-        write_jsonl_rows(merge_result_rows(existing_rows, [], source_tasks), config.output_path)
+        write_jsonl_rows(
+            merge_result_rows(existing_rows, [], source_tasks, expected_by_task), config.output_path
+        )
         existing_rows = read_jsonl_if_exists(config.output_path)
         safe_print(f"恢复已落盘但未汇总的有效结果: {recovered_count} 条")
-    completed_task_ids = completed_ids(existing_rows) if config.skip_success else set()
+    completed_task_ids = completed_ids(existing_rows, expected_by_task) if config.skip_success else set()
     pending_tasks = [
         source_task
         for source_task in source_tasks
@@ -325,10 +334,10 @@ def run(config: WalmartCallPromptModelConfig) -> list[ModelCallRecord]:
         on_record=lambda record: append_jsonl_row(record_to_log_row(record), config.output_path),
     )
 
-    merged_rows = merge_result_rows(existing_rows, records, source_tasks)
+    merged_rows = merge_result_rows(existing_rows, records, source_tasks, expected_by_task)
     write_jsonl_rows(merged_rows, config.output_path)
     safe_print(f"结果日志: {config.output_path}")
-    write_excel_results(records_from_rows(merged_rows), config)
+    write_excel_results(records_from_rows(merged_rows, expected_by_task), config)
     if config.excel_result_path:
         safe_print(f"结果Excel: {config.excel_result_path}")
     return records
@@ -512,6 +521,33 @@ def source_task_row_number(source_task: dict[str, Any]) -> int | None:
     return row_number if isinstance(row_number, int) else None
 
 
+def optional_expected_count_from_source_task(source_task: dict[str, Any]) -> int | None:
+    next_payload = source_task.get("next_task_payload") or {}
+    metadata = next_payload.get("metadata") or {}
+    source_payload = source_task.get("source_payload") or {}
+    value = metadata.get("expected_image_plan_count")
+    if value is None:
+        value = source_payload.get("expected_image_plan_count")
+    return value if type(value) is int and 1 <= value <= 10 else None
+
+
+def expected_count_from_source_task(source_task: dict[str, Any]) -> int:
+    expected_count = optional_expected_count_from_source_task(source_task)
+    if expected_count is None:
+        task_id = source_task_id(source_task) or "<unknown>"
+        raise ValueError(f"提示词任务 {task_id!r} 缺少有效 expected_image_plan_count")
+    return expected_count
+
+
+def expected_counts_by_task(source_tasks: list[dict[str, Any]]) -> dict[str, int]:
+    return {
+        task_id: expected_count
+        for source_task in source_tasks
+        if (task_id := source_task_id(source_task))
+        for expected_count in [expected_count_from_source_task(source_task)]
+    }
+
+
 def read_text_if_exists(path: str | Path | None) -> str:
     if not path:
         return ""
@@ -519,14 +555,20 @@ def read_text_if_exists(path: str | Path | None) -> str:
     if not path.exists():
         return ""
     return path.read_text(encoding="utf-8")
-def completed_ids(rows: list[dict[str, Any]]) -> set[str]:
+def completed_ids(
+    rows: list[dict[str, Any]],
+    expected_by_task: dict[str, int],
+) -> set[str]:
     ids: set[str] = set()
     for row in rows:
-        if not is_completed_row(row):
+        task_id = str(row.get("task_id") or "")
+        expected_count = expected_by_task.get(task_id)
+        if expected_count is None:
+            expected_count = row.get("expected_image_plan_count")
+        if not is_completed_row(row, expected_count):
             continue
-        task_id = row.get("task_id")
         if task_id:
-            ids.add(str(task_id))
+            ids.add(task_id)
     return ids
 
 
@@ -555,9 +597,11 @@ def validate_unique_task_ids(source_tasks: list[dict[str, Any]]) -> None:
     )
 
 
-def is_completed_row(row: dict[str, Any]) -> bool:
+def is_completed_row(row: dict[str, Any], expected_count: int | None) -> bool:
     if is_terminal_source_data_error(row):
         return True
+    if not isinstance(expected_count, int) or expected_count <= 0:
+        return False
     error_message = str(row.get("error_message") or "")
     if is_reference_image_unavailable_error(error_message):
         # A dead upstream reference URL cannot recover by repeating the same
@@ -568,14 +612,16 @@ def is_completed_row(row: dict[str, Any]) -> bool:
     if full_output_path:
         path = Path(full_output_path)
         if path.exists():
-            _, _, validation_error = inspect_result_text(path.read_text(encoding="utf-8", errors="replace"))
+            _, _, validation_error = inspect_result_text(
+                path.read_text(encoding="utf-8", errors="replace"), expected_count
+            )
             if validation_error is None:
                 return True
             return False
     if row.get("status") != "success":
         return False
     if row.get("validation_status") != "passed" and not (
-        row.get("json_parseable") is True and row.get("image_plan_count") == 6
+        row.get("json_parseable") is True and row.get("image_plan_count") == expected_count
     ):
         return False
     return True
@@ -597,15 +643,16 @@ def merge_result_rows(
     existing_rows: list[dict[str, Any]],
     new_records: list[ModelCallRecord],
     source_tasks: list[dict[str, Any]],
+    expected_by_task: dict[str, int],
 ) -> list[dict[str, Any]]:
     merged: dict[str, dict[str, Any]] = {}
     extra_rows: list[dict[str, Any]] = []
     for row in existing_rows:
         task_id = str(row.get("task_id") or "")
         if task_id:
-            merged[task_id] = normalize_result_row(row)
+            merged[task_id] = normalize_result_row(row, expected_by_task.get(task_id))
         else:
-            extra_rows.append(normalize_result_row(row))
+            extra_rows.append(normalize_result_row(row, row.get("expected_image_plan_count")))
     for record in new_records:
         merged[record.task_id] = record_to_log_row(record)
 
@@ -643,16 +690,22 @@ def record_to_log_row(record: ModelCallRecord) -> dict[str, Any]:
         "image_plan_count": record.image_plan_count,
         "validation_status": record.validation_status,
         "full_output_path": record.full_output_path,
+        "expected_image_plan_count": record.expected_image_plan_count,
     }
 
 
-def normalize_result_row(row: dict[str, Any]) -> dict[str, Any]:
+def normalize_result_row(
+    row: dict[str, Any],
+    expected_count: int | None = None,
+) -> dict[str, Any]:
     if "row_number" not in row:
         row_number = ((row.get("source_task") or {}).get("source_payload") or {}).get("row_number")
         if row_number is None:
             row_number = (row.get("source_task") or {}).get("row_number")
     else:
         row_number = row.get("row_number")
+    if expected_count is None:
+        expected_count = row.get("expected_image_plan_count")
     normalized = {
         "task_id": row.get("task_id"),
         "batch_id": row.get("batch_id"),
@@ -672,6 +725,7 @@ def normalize_result_row(row: dict[str, Any]) -> dict[str, Any]:
         "image_plan_count": row.get("image_plan_count", 0),
         "validation_status": row.get("validation_status", "not_checked"),
         "full_output_path": row.get("full_output_path"),
+        "expected_image_plan_count": expected_count,
     }
     if is_terminal_source_data_error(normalized):
         normalized.update(
@@ -681,10 +735,12 @@ def normalize_result_row(row: dict[str, Any]) -> dict[str, Any]:
             error_message="参考图片缺失（源数据未提供主图 URL）",
         )
     full_output_path = normalized.get("full_output_path")
-    if full_output_path:
+    if full_output_path and isinstance(expected_count, int) and expected_count > 0:
         result_text = read_text_if_exists(full_output_path)
         if result_text:
-            json_parseable, image_plan_count, validation_error = inspect_result_text(result_text)
+            json_parseable, image_plan_count, validation_error = inspect_result_text(
+                result_text, expected_count
+            )
             if validation_error is None:
                 normalized.update(
                     status="success",
@@ -695,13 +751,28 @@ def normalize_result_row(row: dict[str, Any]) -> dict[str, Any]:
                     image_plan_count=image_plan_count,
                     validation_status="passed",
                 )
+            else:
+                normalized.update(
+                    status="invalid",
+                    validation_status="failed",
+                    json_parseable=json_parseable,
+                    image_plan_count=image_plan_count,
+                    error_message=validation_error,
+                )
     return normalized
 
 
-def records_from_rows(rows: list[dict[str, Any]]) -> list[ModelCallRecord]:
+def records_from_rows(
+    rows: list[dict[str, Any]],
+    expected_by_task: dict[str, int],
+) -> list[ModelCallRecord]:
     records: list[ModelCallRecord] = []
     for row in rows:
-        normalized = normalize_result_row(row)
+        task_id = str(row.get("task_id") or "")
+        expected_count = expected_by_task.get(task_id)
+        if expected_count is None:
+            expected_count = row.get("expected_image_plan_count")
+        normalized = normalize_result_row(row, expected_count)
         result_text = row.get("result_text") or read_text_if_exists(normalized.get("full_output_path"))
         source_task = row.get("source_task") or {"source_payload": {"row_number": normalized.get("row_number")}}
         raw_response = row.get("raw_response")
@@ -780,6 +851,7 @@ def call_one(
     batch_id = str(next_payload.get("batch_id") or source_task.get("batch_id") or "")
     metadata = next_payload.get("metadata") or {}
     sku = metadata.get("sku") or source_task.get("sku")
+    expected_count = expected_count_from_source_task(source_task)
 
     if config.skip_precheck_failed and next_payload.get("precheck_status") == "failed":
         model_name = model_pool.current_model()
@@ -833,7 +905,7 @@ def call_one(
                 print_call_start(index, total_pending, source_task, model_name, gateway_name)
             response_payload, latency_ms, result_text = _call_model(client, payload, config)
             full_output_path = save_full_output(config, task_id, sku, model_name, result_text)
-            json_parseable, image_plan_count, validation_error = inspect_result_text(result_text, expected_count=metadata.get("expected_image_plan_count", 6))
+            json_parseable, image_plan_count, validation_error = inspect_result_text(result_text, expected_count)
             validation_status = "passed" if not validation_error else "failed"
             status = "success" if validation_status == "passed" else "invalid"
             return ModelCallRecord(
@@ -858,6 +930,7 @@ def call_one(
                 raw_response=response_payload,
                 created_at=datetime.now().isoformat(timespec="seconds"),
                 row_number=source_task_row_number(source_task),
+                expected_image_plan_count=expected_count,
             )
         except Exception as exc:
             last_error = exc
@@ -926,10 +999,14 @@ def build_chat_payload(
     return payload
 
 
-CONTINUE_PROMPT = (
+CONTINUE_PROMPT_TEMPLATE = (
     "继续。请直接以字符 { 开头输出完整的 JSON 对象，"
-    "不要任何解释、开场白或计划性文字。image_plan 必须包含 6 个对象。"
+    "不要任何解释、开场白或计划性文字。image_plan 必须包含 {expected_count} 个对象。"
 )
+
+
+def continue_prompt(expected_count: int) -> str:
+    return CONTINUE_PROMPT_TEMPLATE.format(expected_count=expected_count)
 
 
 def send_request(client, payload, stream):
@@ -986,7 +1063,7 @@ def build_continue_payload(
     messages = [
         {"role": "user", "content": content},
         {"role": "assistant", "content": previous_text},
-        {"role": "user", "content": CONTINUE_PROMPT.replace("6 个对象", str((next_payload.get("metadata") or {}).get("expected_image_plan_count", 6)) + " 个对象")},
+        {"role": "user", "content": continue_prompt(expected_count_from_source_task(source_task))},
     ]
     payload = {"model": model_name, "messages": messages}
     if temperature is not None:
@@ -1046,6 +1123,7 @@ def build_error_record(
         raw_response=None,
         created_at=datetime.now().isoformat(timespec="seconds"),
         row_number=source_task_row_number(source_task),
+        expected_image_plan_count=optional_expected_count_from_source_task(source_task),
     )
 
 
@@ -1140,7 +1218,9 @@ def extract_stream_delta(event: dict[str, Any]) -> str:
     return ""
 
 
-def inspect_result_text(text: str, expected_count: int = 6) -> tuple[bool, int, str | None]:
+def inspect_result_text(text: str, expected_count: int) -> tuple[bool, int, str | None]:
+    if type(expected_count) is not int or not 1 <= expected_count <= 10:
+        raise ValueError("inspect_result_text requires expected_count in 1..10")
     raw_mojibake_error = mojibake_reason(text)
     if raw_mojibake_error:
         return False, 0, f"{raw_mojibake_error} in full response"
@@ -1151,6 +1231,26 @@ def inspect_result_text(text: str, expected_count: int = 6) -> tuple[bool, int, 
     image_plan_count = len(image_plan) if isinstance(image_plan, list) else 0
     if image_plan_count != expected_count:
         return True, image_plan_count, f"image_plan count expected {expected_count}, got {image_plan_count}"
+    numbers = []
+    for index, item in enumerate(image_plan, 1):
+        if not isinstance(item, dict):
+            return True, image_plan_count, f"image_plan[{index}] must be an object"
+        number = item.get("image_number")
+        if type(number) is not int:
+            return True, image_plan_count, f"image_plan[{index}].image_number must be an integer"
+        numbers.append(number)
+        prompt = item.get("ai_image_generation_prompt")
+        if not isinstance(prompt, str) or not prompt.strip():
+            return True, image_plan_count, f"image_plan[{index}].ai_image_generation_prompt is missing"
+        selling = item.get("english_selling_text")
+        if selling is not None and not (
+            isinstance(selling, str) or (
+                isinstance(selling, list) and all(value is None or isinstance(value, str) for value in selling)
+            )
+        ):
+            return True, image_plan_count, f"image_plan[{index}].english_selling_text has an invalid type"
+    if sorted(numbers) != list(range(1, expected_count + 1)):
+        return True, image_plan_count, f"image_number must contain every integer 1..{expected_count} exactly once"
     mojibake_error = detect_mojibake(parsed)
     if mojibake_error:
         return True, image_plan_count, mojibake_error

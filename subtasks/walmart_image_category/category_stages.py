@@ -25,6 +25,7 @@ from ai_gateway.subtasks.walmart_get_pic_prompt import (
     required_columns,
 )
 from ai_gateway.validators.result_validator import extract_json
+from ai_gateway.subtasks.walmart_call_prompt_model import inspect_result_text
 
 from category_routing import CategoryRouter, freeze_or_validate
 
@@ -114,7 +115,6 @@ def build_prompt_tasks(
             "prompt_template_path": asset.path.as_posix(),
             "prompt_template_sha256": asset.sha256,
             "expected_image_plan_count": suite.expected_image_plan_count,
-            "image_type_order": list(suite.image_type_order),
             "desired_count": suite.desired_count,
         }
         source_payload: dict[str, Any] = {
@@ -185,40 +185,23 @@ def main_prompt_by_sku(
 
 
 def validate_image_plan_contract(result_text: str, router: CategoryRouter, category: Any) -> dict[str, Any]:
-    """Validate model output against the matched category suite before image generation."""
+    """Validate model output against the matched category suite before image generation.
+
+    Image identity is ``image_number`` (1..expected_image_plan_count); ``image_type``
+    is an optional display label and is neither required nor checked against any
+    category-wide type list.
+    """
     suite = router.resolve(category)
+    _, _, validation_error = inspect_result_text(result_text, suite.expected_image_plan_count)
+    if validation_error:
+        raise ValueError(f"{suite.name}: {validation_error}")
     parsed, parse_error = extract_json(result_text)
     if parse_error or not isinstance(parsed, dict):
         raise ValueError(parse_error or "模型结果不是 JSON 对象")
-    plan = parsed.get("image_plan")
-    if not isinstance(plan, list) or len(plan) != suite.expected_image_plan_count:
-        actual = len(plan) if isinstance(plan, list) else 0
-        raise ValueError(
-            f"{suite.name}: image_plan 应为 {suite.expected_image_plan_count} 项，实际 {actual} 项"
-        )
-    numbers: list[int] = []
-    types: list[str] = []
-    for index, item in enumerate(plan, start=1):
-        if not isinstance(item, dict):
-            raise ValueError(f"{suite.name}: image_plan 第 {index} 项不是对象")
-        try:
-            number = int(item.get("image_number"))
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{suite.name}: image_plan 第 {index} 项缺少有效 image_number") from exc
-        image_type = str(item.get("image_type") or "").strip()
-        prompt = str(item.get("ai_image_generation_prompt") or "").strip()
-        if not image_type:
-            raise ValueError(f"{suite.name}: image_plan 第 {index} 项缺少 image_type")
-        if not prompt:
-            raise ValueError(f"{suite.name}: image_plan 第 {index} 项缺少 ai_image_generation_prompt")
-        numbers.append(number)
-        types.append(image_type)
-    expected_numbers = list(range(1, suite.expected_image_plan_count + 1))
-    if numbers != expected_numbers:
-        raise ValueError(f"{suite.name}: image_number 必须依次为 {expected_numbers}，实际 {numbers}")
-    expected_types = list(suite.image_type_order)
-    if types != expected_types:
-        raise ValueError(f"{suite.name}: image_type 顺序不匹配，期望 {expected_types}，实际 {types}")
+    for index, item in enumerate(parsed["image_plan"], start=1):
+        image_type = item.get("image_type")
+        if image_type is not None and not isinstance(image_type, str):
+            raise ValueError(f"{suite.name}: image_plan 第 {index} 项 image_type 应为字符串")
     return parsed
 
 

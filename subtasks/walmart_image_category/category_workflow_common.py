@@ -1,4 +1,4 @@
-"""Shared helpers for Walmart image-prompt workflow entry scripts."""
+﻿"""Shared helpers for Walmart image-prompt workflow entry scripts."""
 
 from __future__ import annotations
 
@@ -13,14 +13,15 @@ TASK_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = TASK_ROOT.parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 sys.path.insert(0, str(SRC_DIR))
+from ai_gateway.subtasks.walmart_get_pic_prompt import find_batch_prompt_tasks, load_prompt_task_targets
 
 TASK_CONFIG = TASK_ROOT / "config.json"
 GET_PROMPT_CONFIG = TASK_ROOT / "stages" / "get_pic_prompt" / "config.json"
 CALL_MODEL_CONFIG = TASK_ROOT / "stages" / "call_prompt_model" / "config.json"
-BUILD_IMAGE_INPUT_CONFIG = TASK_ROOT / "stages" / "build_category_sub_input" / "config.json"
+BUILD_IMAGE_INPUT_CONFIG = TASK_ROOT / "stages" / "build_sub_image_download_input" / "config.json"
 GENERATE_IMAGES_CONFIG = TASK_ROOT / "stages" / "generate_sub_images" / "config.json"
 UPLOAD_OSS_CONFIG = TASK_ROOT / "stages" / "upload_oss" / "config.json"
-BUILD_MAIN_CONFIG = TASK_ROOT / "stages" / "build_category_main_input" / "config.json"
+BUILD_MAIN_CONFIG = TASK_ROOT / "stages" / "build_main_image_input" / "config.json"
 GENERATE_MAIN_CONFIG = TASK_ROOT / "stages" / "generate_main_image" / "config.json"
 UPLOAD_MAIN_CONFIG = TASK_ROOT / "stages" / "upload_main_image" / "config.json"
 PREFLIGHT_MODELS_OUTPUT = TASK_ROOT / "scripts" / "output" / "available_text_models.json"
@@ -118,9 +119,9 @@ def load_stage_data(path: str | Path) -> dict[str, Any]:
         outputs.update(zip(("excel_path", "results_path", "checkpoint_path"), (str(paths[key]) for key in keys)))
         data["oss"].update(load_task_config()["oss"])
         data["limits"]["max_workers"] = task_execution().get("oss_concurrency", task_execution().get("concurrency", 1))
-    elif stage in {"build_category_main_input", "build_category_sub_input"}:
+    elif stage in {"build_main_image_input", "build_sub_image_download_input"}:
         inputs.update(source_excel_path=source["excel_path"], source_sheet_name=source.get("sheet_name", "Sheet1"))
-        main = stage == "build_category_main_input"
+        main = stage == "build_main_image_input"
         if not main:
             inputs["model_results_path"] = str(paths["model_results"])
         outputs["excel_path"] = str(paths["main_image_input_excel" if main else "image_input_excel"])
@@ -236,13 +237,19 @@ def apply_batch_to_call_config(config):
     return config
 
 
+def _apply_generation_policy(config):
+    generation = load_task_config().get("image_generation", {})
+    config.max_regenerations_per_image = int(generation.get("max_regenerations_per_image", 2))
+    # Category batches carry per-SKU targets in the input workbook (目标张数).
+    config.desired_count = None
+    return config
+
+
 def apply_batch_to_image_config(config):
     apply_image_provider(config)
+    _apply_generation_policy(config)
     config.generate_main_images = False
     config.generate_sub_images = True
-    selection = current_category_image_selection()
-    config.image_type_order = selection["image_type_order"]
-    config.desired_count = selection["desired_count"]
     columns = sub_image_reference_columns()
     config.columns["reference_images"] = [
         config.columns["reference_image"],
@@ -324,6 +331,7 @@ def build_main_image_input_config_for_batch() -> dict[str, Any]:
 
 def apply_batch_to_main_image_config(config):
     apply_image_provider(config)
+    _apply_generation_policy(config)
     config.generate_main_images = True
     config.generate_sub_images = False
     paths = batch_paths()
@@ -334,80 +342,7 @@ def apply_batch_to_main_image_config(config):
     config.checkpoint_path = str(paths["main_image_checkpoint"])
     config.download_dir = str(paths["main_download_dir"])
     config.raw_responses_dir = str(paths["main_raw_responses"])
-    config.image_type_order = ["Main Image"]
-    config.desired_count = 1
     return config
-
-
-def current_category_image_selection() -> dict[str, Any]:
-    """Resolve the batch-level selection across every configured category.
-
-    Mixed categories are supported.  The shared image engine (mxapi_generate_images)
-    only accepts one global ``desired_count`` and one ``image_type_order``, so a
-    batch may mix suites with different image types as long as the numeric
-    contract is uniform:
-
-    * ``desired_count`` must be identical for all suites in the batch;
-    * ``expected_image_plan_count`` must be identical (candidate rows are named
-      ``new_sub1..N`` and stats assume one uniform N).
-
-    If either number differs, raise an explicit error instead of silently
-    producing wrong targets.  Different ``image_type_order`` values are fine:
-    candidate rows are already emitted in each suite's own order by
-    build_category_sub_input, and the engine's stable in-SKU sort keeps
-    that order for rows whose type is outside the representative order.  The
-    representative order length is the uniform expected count, so batch stats
-    remain correct.  Per-SKU missing-type reporting resolves each SKU's own
-    suite separately (see category_final_image_result.collect_missing_types).
-    """
-    from openpyxl import load_workbook
-    from category_routing import load_router
-    from category_stages import REQUIRED_ROLES
-
-    source = task_input()
-    workbook = load_workbook(source["excel_path"], read_only=True, data_only=True)
-    try:
-        sheet = workbook[source.get("sheet_name") or workbook.active.title]
-        values = sheet.iter_rows(values_only=True)
-        headers = [str(value).strip() if value is not None else "" for value in next(values, ())]
-        router = load_router(PROMPT_PROFILES_CONFIG, required_roles=REQUIRED_ROLES)
-        if router.category_column not in headers:
-            raise RuntimeError(f"Excel 缺少类目列: {router.category_column}")
-        category_index = headers.index(router.category_column)
-        suites_by_name: dict[str, Any] = {}
-        for row in values:
-            if not any(value not in (None, "") for value in row):
-                continue
-            category = row[category_index] if category_index < len(row) else None
-            suite = router.resolve(category)
-            suites_by_name.setdefault(suite.name, suite)
-        if not suites_by_name:
-            raise RuntimeError("Excel 没有有效产品行")
-
-        suites = list(suites_by_name.values())
-        desired_counts = {suite.desired_count for suite in suites}
-        if len(desired_counts) > 1:
-            detail = ", ".join(f"{s.name}={s.desired_count}" for s in suites)
-            raise RuntimeError(
-                "同一批次的类目 desired_count 不一致，共享生图引擎仅支持单一全局值；"
-                "请拆分批次: " + detail
-            )
-        expected_counts = {suite.expected_image_plan_count for suite in suites}
-        if len(expected_counts) > 1:
-            detail = ", ".join(f"{s.name}={s.expected_image_plan_count}" for s in suites)
-            raise RuntimeError(
-                "同一批次的类目 expected_image_plan_count 不一致，候选行命名与统计口径冲突；"
-                "请拆分批次: " + detail
-            )
-
-        representative = suites[0]
-        return {
-            "image_type_order": list(representative.image_type_order),
-            "desired_count": representative.desired_count,
-            "suites": sorted(suites_by_name),
-        }
-    finally:
-        workbook.close()
 
 
 def apply_batch_to_main_oss_config(config, batch_name: str | None = None):
@@ -494,15 +429,25 @@ def build_current_prompt_task_preview_rows() -> list[dict[str, Any]]:
     for row_number, row in excel_rows:
         sku = str(row.get(config.task_id_column) or f"row-{row_number}").strip()
         task_id = f"{batch_id}:{sku}"
+        suite = router.resolve(row.get(router.category_column))
         rows.append(
             {
                 "task_id": task_id,
                 "sku": sku,
                 "row_number": row_number,
+                "source_payload": {
+                    "expected_image_plan_count": suite.expected_image_plan_count,
+                    "desired_count": suite.desired_count,
+                },
                 "next_task_payload": {
                     "task_id": task_id,
                     "batch_id": batch_id,
-                    "metadata": {"sku": sku, "source_row_number": row_number},
+                    "metadata": {
+                        "sku": sku,
+                        "source_row_number": row_number,
+                        "expected_image_plan_count": suite.expected_image_plan_count,
+                        "desired_count": suite.desired_count,
+                    },
                 },
             }
         )

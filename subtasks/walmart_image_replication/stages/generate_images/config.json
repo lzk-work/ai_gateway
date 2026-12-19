@@ -10,17 +10,21 @@
       "size": "2048x2048"
     }
   },
-  "input": {"sheet_name": "Sheet1"},
+  "input": {
+    "sheet_name": "Sheet1"
+  },
   "columns": {
     "sku": "SKU",
-    "reference_images": ["产品主图链接", "参考副图链接"],
+    "reference_images": [
+      "产品主图链接",
+      "参考副图链接"
+    ],
     "image_name": "图片命名",
     "image_type": "图片类型",
     "prompt": "生成提示词",
     "status": "下载结果",
     "task_id": "task_id"
   },
-  "prompt_mode": "fixed",
   "limits": {
     "poll_interval_seconds": 10,
     "max_wait_seconds": 600,

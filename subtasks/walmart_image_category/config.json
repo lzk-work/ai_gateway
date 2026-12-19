@@ -18,7 +18,7 @@
                               "max_regenerations_per_image":  6
                           },
     "input":  {
-                  "excel_path":  "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/input/pet_apparel-test.xlsx",
+                  "excel_path":  "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/input/pet_apparel-test2.xlsx",
                   "sheet_name":  "Sheet1"
               },
     "execution":  {

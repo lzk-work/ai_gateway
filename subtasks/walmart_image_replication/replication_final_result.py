@@ -5,7 +5,8 @@ from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 
-OUTPUT_COLUMNS = ["SKU", "处理后主图", *[f"处理后附图{i}" for i in range(1, 7)]]
+MAX_SUB_IMAGES = 10
+OUTPUT_COLUMNS = ["SKU", "处理后主图", *[f"处理后附图{i}" for i in range(1, MAX_SUB_IMAGES + 1)]]
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -29,6 +30,7 @@ def build(image_input: Path, image_results: Path, oss_results: Path, output: Pat
                 item["main_name"] = name
             else:
                 item["sub_names"].append(name)
+    source_book.close()
     successful_images = {
         f"{row.get('sku')}::{row.get('image_name')}"
         for row in read_jsonl(image_results)
@@ -45,10 +47,10 @@ def build(image_input: Path, image_results: Path, oss_results: Path, output: Pat
     for sku, item in grouped.items():
         main_url = uploaded.get(f"{sku}::{item['main_name']}", "")
         urls = [uploaded[f"{sku}::{name}"] for name in item["sub_names"] if f"{sku}::{name}" in uploaded]
-        urls = urls[:6]
+        urls = urls[:MAX_SUB_IMAGES]
         if main_url and len(urls) == len(item["sub_names"]):
             complete += 1
-        rows.append([sku, main_url, *urls, *([""] * (6 - len(urls)))])
+        rows.append([sku, main_url, *urls, *([""] * (MAX_SUB_IMAGES - len(urls)))])
     output.parent.mkdir(parents=True, exist_ok=True)
     workbook = Workbook()
     sheet = workbook.active
@@ -57,4 +59,5 @@ def build(image_input: Path, image_results: Path, oss_results: Path, output: Pat
     for row in rows:
         sheet.append(row)
     workbook.save(output)
+    workbook.close()
     return {"sku_count": len(rows), "complete_skus": complete, "uploaded_images": len(uploaded)}

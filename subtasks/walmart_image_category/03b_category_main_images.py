@@ -106,7 +106,7 @@ def preview() -> None:
         f"本轮将处理: {len(selected)} 行 / {count_skus(selected)} 个 SKU "
         f"(max_records={config.max_records} 个 SKU)"
     )
-    print(f"提示词模式: {config.prompt_mode} | 网关: {config.gateway} | 模型: {config.model} | 并发: {config.concurrency}")
+    print(f"网关: {config.gateway} | 模型: {config.model} | 并发: {config.concurrency}")
     print(f"下载目录: {config.download_dir}")
     if selected:
         print("样例:")

@@ -21,12 +21,9 @@ sys.path.insert(0, str(PROJECT_ROOT / 'src'))
 BATCHES_ROOT = TASK_ROOT / 'batches'
 TASK_CONFIG = TASK_ROOT / 'config.json'
 SCHEMA_VERSION = 3
-PROMPT_IMAGE_TYPES = {
-    'Hero Feature Image', 'Feature Explanation', 'Lifestyle Scene',
-    'Product Detail Showcase', 'Why Choose Us', 'Package & Detail / Trust Image',
-}
+MAX_SUB_IMAGES = 10
 PROMPT_ITEM_FIELDS = {
-    'image_number': int, 'image_type': str, 'visual_purpose': str,
+    'image_number': int, 'visual_purpose': str,
     'consumer_purchase_psychology': str, 'composition_plan': str,
     'product_placement': str, 'background_design': str,
     'photography_style': str, 'english_selling_text': list,
@@ -101,14 +98,8 @@ def task_execution():
 def minimum_new_sub_images(config=None):
     config = config if config is not None else load_task_config()
     value = (config.get('image_selection') or {}).get('minimum_new_sub_images', 4)
-    if isinstance(value, bool):
-        raise ValueError('image_selection.minimum_new_sub_images必须是1到6的整数')
-    try:
-        value = int(value)
-    except (TypeError, ValueError):
-        raise ValueError('image_selection.minimum_new_sub_images必须是1到6的整数') from None
-    if not 1 <= value <= len(PROMPT_IMAGE_TYPES):
-        raise ValueError('image_selection.minimum_new_sub_images必须是1到6的整数')
+    if type(value) is not int or not 1 <= value <= MAX_SUB_IMAGES:
+        raise ValueError('image_selection.minimum_new_sub_images必须是1到10的整数')
     return value
 
 def print_batch_info(batch_name=None):
@@ -401,14 +392,10 @@ def validate_prompt(text, count):
         for field, field_type in PROMPT_ITEM_FIELDS.items():
             if field not in item or not isinstance(item[field], field_type):
                 return None, f'image_plan[{index}].{field}缺失或类型错误'
-        if item['image_type'] not in PROMPT_IMAGE_TYPES:
-            return None, f'image_plan[{index}].image_type不在允许范围'
         if len(item['ai_image_generation_prompt'].strip()) < 80:
             return None, f'image_plan[{index}].ai_image_generation_prompt内容过短'
         if not item['product_accuracy_restrictions'] or not item['walmart_image_restrictions']:
             return None, f'image_plan[{index}]未引用公共限制'
-    if len({item['image_type'] for item in plan}) != len(plan):
-        return None, '图片设计类型重复'
     restrictions = parsed.get('global_prompt_restrictions')
     if not isinstance(restrictions, dict):
         return None, '缺少global_prompt_restrictions对象'
@@ -426,9 +413,11 @@ def validate_prompt(text, count):
 
 def generation_prompt(item, global_restrictions):
     """Build the exact prompt submitted to the image model."""
-    prompt = item['ai_image_generation_prompt'].strip()
-    global_text = json.dumps(global_restrictions, ensure_ascii=False)
-    return f'{prompt}\n\nGlobal Prompt Restrictions:\n{global_text}'
+    from ai_gateway.subtasks.mxapi_generate_images import compose_generation_prompt
+    return compose_generation_prompt(
+        item['image_number'], item['ai_image_generation_prompt'].strip(),
+        item.get('english_selling_text'), global_restrictions,
+    )
 
 def uploaded_generated_url(saved, oss_directory, image_name):
     """Accept current JPEG objects and historical PNG objects for one planned image."""
@@ -529,7 +518,8 @@ def input_rows(records, paths, role):
                 if uploaded_generated_url(saved, r['oss_directory'], t['image_name']):
                     continue
                 rows.append({'sku': r['record_id'], 'reference': [r['reference_main_url'], *r['reference_secondary_urls']],
-                    'image_name': t['image_name'], 'prompt': fixed if role == 'main' else prompts[t['ordinal']]})
+                    'image_name': t['image_name'], 'image_number': t['ordinal'] if role == 'sub' else None,
+                    'prompt': fixed if role == 'main' else prompts[t['ordinal']]})
     return rows
 
 def build_image_input(records, paths, role):
@@ -541,10 +531,10 @@ def build_image_input(records, paths, role):
     wb = Workbook()
     ws = wb.active
     ws.title = 'Sheet1'
-    ws.append(['SKU', *refs, '图片命名', '图片类型', '生成提示词', '下载结果', 'task_id'])
+    ws.append(['SKU', *refs, '图片命名', '图片类型', '生成提示词', '下载结果', 'task_id', '图片编号'])
     for row in rows:
         ws.append([row['sku'], *row['reference'], *([''] * (count - len(row['reference']))), row['image_name'],
-            'Main Image' if role == 'main' else 'Secondary Image', row['prompt'], '', ''])
+            'Main Image' if role == 'main' else 'Secondary Image', row['prompt'], '', '', row['image_number']])
     paths[f'{role}_input'].parent.mkdir(parents=True, exist_ok=True)
     wb.save(paths[f'{role}_input'])
     return refs
@@ -567,12 +557,11 @@ def image_stage(records, paths, role):
     cfg_data['input'] = {'excel_path': str(paths[f'{role}_input']), 'model_results_path': str(paths['model_results']), 'sheet_name': 'Sheet1'}
     cfg_data['output'] = {'excel_path': str(paths[f'{role}_excel']), 'results_path': str(paths[f'{role}_results']),
         'checkpoint_path': str(paths[f'{role}_checkpoint']), 'download_dir': str(paths[f'{role}_download']), 'raw_responses_dir': str(paths[f'{role}_raw'])}
-    cfg_data['prompt_mode'] = 'fixed'
     cfg_data['columns'] = {'sku': 'SKU', 'reference_image': refs[0], 'reference_images': refs, 'image_name': '图片命名',
         'image_type': '图片类型', 'prompt': '生成提示词', 'status': '下载结果', 'task_id': 'task_id'}
     cfg = shared.load_config(TASK_ROOT / 'stages/generate_images/config.json', config_data=cfg_data)
     cfg.provider = provider
-    cfg.desired_count, cfg.image_type_order, cfg.max_records = None, [], None
+    cfg.desired_count, cfg.max_records = None, None
     cfg.concurrency = task_execution().get('image_concurrency', 1)
     cfg.max_regenerations_per_image = load_task_config().get('image_generation', {}).get('max_regenerations_per_image', 2)
     cfg.generate_main_images, cfg.generate_sub_images = role == 'main', role == 'sub'

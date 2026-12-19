@@ -1,4 +1,4 @@
-"""Generate images with MXAPI gpt-image-2 from prepared workbook rows."""
+﻿"""Generate images with MXAPI gpt-image-2 from prepared workbook rows."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import shutil
 import time
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -110,8 +110,6 @@ class MxapiGenerateImagesConfig:
     download_dir: str
     raw_responses_dir: str
     columns: dict[str, str]
-    prompt_mode: str = "buzz"
-    prompt_column: str = "生成提示词"
     max_records: int | None = None
     concurrency: int = 1
     poll_interval_seconds: int = 5
@@ -128,7 +126,8 @@ class MxapiGenerateImagesConfig:
     query_retry_delay_seconds: float = 5.0
     skip_success: bool = True
     poll_existing_task_id: bool = True
-    image_type_order: list[str] = field(default_factory=list)
+    # Batch-level fallback target for callers whose rows do not carry 目标张数.
+    # Category rows carry per-SKU desired_count in the input workbook.
     desired_count: int | None = None
     require_success_results_path: str | None = None
     provider: str = "mxapi"
@@ -216,29 +215,6 @@ def load_config(path: str | Path, *, config_data: dict[str, Any] | None = None) 
         poll_existing_task_id=bool(resume.get("poll_existing_task_id", True)),
         deferred_async=bool(resume.get("deferred_async", False)),
     )
-    config.prompt_mode = str(data.get("prompt_mode", "buzz")).strip().lower()
-    config.prompt_column = str(data.get("prompt_column", "生成提示词")).strip()
-    # 读业务级总配置（subtasks/walmart_image_prompt/config.json）的 image_selection
-    image_type_order: list[str] = []
-    desired_count: int | None = None
-    task_root = project_root / "subtasks" / "walmart_image_prompt"
-    total_cfg_path = task_root / "config.json"
-    if total_cfg_path.exists():
-        try:
-            total_data = json.loads(total_cfg_path.read_text(encoding="utf-8-sig"))
-            selection = total_data.get("image_selection") or {}
-            image_type_order = [str(t).strip() for t in selection.get("image_type_order", []) if str(t).strip()]
-            dc = selection.get("desired_count")
-            desired_count = int(dc) if isinstance(dc, int) and dc > 0 else None
-            generation = total_data.get("image_generation") or {}
-            max_regenerations = int(generation.get("max_regenerations_per_image", 2))
-            if max_regenerations < 0:
-                raise ValueError("image_generation.max_regenerations_per_image must be >= 0")
-            config.max_regenerations_per_image = max_regenerations
-        except Exception:
-            pass
-    config.image_type_order = image_type_order
-    config.desired_count = desired_count
     config.require_success_results_path = data.get("require_success_results_path")
     return config
 
@@ -341,8 +317,13 @@ def run(config: MxapiGenerateImagesConfig) -> list[ImageGenerationRecord]:
     if config.provider == "tuzi":
         gateway_config.api_key()  # Fail before recording submission intent if credentials are absent.
 
-    prompt_map = load_prompt_map(config.model_results_path)
     rows, workbook, sheet, headers = load_work_rows(config)
+    # Fixed-prompt workflows already carry a complete instruction per row.
+    # They have no dependency on unrelated or historical text model outputs.
+    active_rows = [row for row in rows if image_kind_enabled(config, row)]
+    prompt_map = load_prompt_map(config.model_results_path) if any(
+        not str(row.get("prompt") or "").strip() for row in active_rows
+    ) else {}
     checkpoint_store = CheckpointStore(config.checkpoint_path, config.provider)
     existing_records = checkpoint_store.rows()
     if any((r.get("provider") or "mxapi") != config.provider for r in existing_records):
@@ -354,7 +335,6 @@ def run(config: MxapiGenerateImagesConfig) -> list[ImageGenerationRecord]:
     # and completed-SKU fallback candidates are filtered out.  Deriving the
     # target from pending_rows makes a SKU with 4 successes + 2 pending rows
     # appear to have a target of 2, so both pending rows are incorrectly skipped.
-    active_rows = [row for row in rows if image_kind_enabled(config, row)]
     active_keys = {row_key(row) for row in active_rows}
     target_by_sku = sku_targets_from_complete_rows(config, active_rows)
     completed = completed_keys(existing_records, config.max_regenerations_per_image) if config.skip_success else set()
@@ -374,7 +354,7 @@ def run(config: MxapiGenerateImagesConfig) -> list[ImageGenerationRecord]:
         for sku, count in success_count_by_sku.items()
     )
     completed_sku_candidate_count = 0
-    if config.skip_success and config.desired_count:
+    if config.skip_success:
         # Exclude the unused fallback candidates of already-complete SKUs before
         # max_records is applied. Otherwise those rows can consume the SKU limit
         # and starve genuinely incomplete SKUs forever on every resumed run.
@@ -485,6 +465,12 @@ def load_work_rows(config: MxapiGenerateImagesConfig):
     has_image_type = bool(image_type_header) and image_type_header in headers
     prompt_header = config.columns.get("prompt")
     has_prompt = bool(prompt_header) and prompt_header in headers
+    image_number_header = config.columns.get("image_number", "图片编号")
+    has_image_number = bool(image_number_header) and image_number_header in headers
+    desired_header = config.columns.get("desired_count", "目标张数")
+    has_desired = bool(desired_header) and desired_header in headers
+    seen_keys: set[tuple[str, str]] = set()
+    seen_numbers: set[tuple[str, int]] = set()
     for row_number in range(2, sheet.max_row + 1):
         sku = cell_text(sheet, row_number, headers[config.columns["sku"]])
         image_name = cell_text(sheet, row_number, headers[config.columns["image_name"]])
@@ -495,6 +481,32 @@ def load_work_rows(config: MxapiGenerateImagesConfig):
         task_id = cell_text(sheet, row_number, headers[config.columns["task_id"]])
         if not sku or not image_name:
             continue
+        key = (sku.casefold(), image_name.casefold())
+        if key in seen_keys:
+            workbook.close()
+            raise RuntimeError(f"重复图片任务: SKU={sku}, 图片={image_name}, Excel行={row_number}")
+        seen_keys.add(key)
+        filename_number = parse_image_number(image_name)
+        number_value = cell_text(sheet, row_number, headers[image_number_header]) if has_image_number else ""
+        image_number = (
+            parse_positive_int(number_value)
+            if number_value
+            else None
+        )
+        if number_value and (
+            image_number is None or image_number > 10
+            or (filename_number is not None and image_number != filename_number)
+        ):
+            workbook.close()
+            raise RuntimeError(f"图片编号无效或与文件名不一致: SKU={sku}, Excel行={row_number}")
+        if image_number is None:
+            image_number = filename_number
+        if image_number is not None:
+            number_key = (sku.casefold(), image_number)
+            if not 1 <= image_number <= 10 or number_key in seen_numbers:
+                workbook.close()
+                raise RuntimeError(f"图片编号超范围或重复: SKU={sku}, 编号={image_number}, Excel行={row_number}")
+            seen_numbers.add(number_key)
         row = {
             "row_number": row_number,
             "sku": sku,
@@ -502,8 +514,16 @@ def load_work_rows(config: MxapiGenerateImagesConfig):
             "reference_image": reference_image,
             "status": status,
             "task_id": task_id,
-            "image_number": parse_image_number(image_name),
+            "image_number": image_number,
         }
+        if has_desired:
+            desired_value = cell_text(sheet, row_number, headers[desired_header])
+            row_desired = parse_positive_int(desired_value)
+            if desired_value and (row_desired is None or row_desired > 10):
+                workbook.close()
+                raise RuntimeError(f"目标张数无效: SKU={sku}, Excel行={row_number}")
+            if row_desired is not None:
+                row["desired_count"] = row_desired
         if has_image_type:
             row["image_type"] = cell_text(sheet, row_number, headers[image_type_header])
         if has_prompt:
@@ -533,31 +553,53 @@ def count_skus(rows: list[dict[str, Any]]) -> int:
     return len({str(row.get("sku") or "").strip() for row in rows if str(row.get("sku") or "").strip()})
 
 
-def desired_result_count(rows: list[dict[str, Any]], desired_count: int | None) -> int:
+def parse_positive_int(value: Any) -> int | None:
+    if value is None or value == "" or isinstance(value, bool):
+        return None
+    try:
+        number = float(str(value).strip())
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return int(number) if number.is_integer() and number > 0 else None
+
+
+def row_desired_count(row: dict[str, Any]) -> int | None:
+    return parse_positive_int(row.get("desired_count"))
+
+
+def resolve_sku_target(rows: list[dict[str, Any]], default: int | None) -> int:
+    """Per-row 目标张数 > explicit config default > candidate row count."""
+    row_targets = {row_desired_count(row) for row in rows} - {None}
+    if len(row_targets) > 1:
+        raise RuntimeError(f"同一 SKU 的目标张数不一致: {sorted(row_targets)}")
+    if row_targets:
+        target = row_targets.pop()
+    elif isinstance(default, int) and default > 0:
+        target = int(default)
+    else:
+        return len(rows)
+    if target > len(rows):
+        raise RuntimeError(f"图片目标张数 {target} 超过候选行数 {len(rows)}")
+    return target
+
+
+def desired_result_count(rows: list[dict[str, Any]], desired_count: int | None = None) -> int:
     """Return actual target files, distinct from the number of fallback rows."""
-    candidates_by_sku: dict[str, int] = {}
+    rows_by_sku: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
         sku = str(row.get("sku") or "").strip()
         if sku:
-            candidates_by_sku[sku] = candidates_by_sku.get(sku, 0) + 1
-    return sum(
-        min(candidate_count, desired_count) if desired_count else candidate_count
-        for candidate_count in candidates_by_sku.values()
-    )
+            rows_by_sku.setdefault(sku, []).append(row)
+    return sum(resolve_sku_target(sku_rows, desired_count) for sku_rows in rows_by_sku.values())
 
 
 def sku_target_count(config: MxapiGenerateImagesConfig, sku_rows: list[dict[str, Any]]) -> int:
     """Target for the whole SKU, never derived from only its remaining rows."""
-    if config.prompt_mode == "fixed":
-        configured = int(config.desired_count) if config.desired_count else len(sku_rows)
-        return min(configured, len(sku_rows))
-    return int(config.desired_count) if config.desired_count else len(sku_rows)
+    return resolve_sku_target(sku_rows, config.desired_count)
 
 
 def image_kind_enabled(config: MxapiGenerateImagesConfig, row: dict[str, Any]) -> bool:
-    is_main = str(row.get("image_name") or "").startswith("new_main_") or str(
-        row.get("image_type") or ""
-    ).strip() == "Main Image"
+    is_main = str(row.get("image_name") or "").startswith("new_main_")
     return config.generate_main_images if is_main else config.generate_sub_images
 
 
@@ -662,42 +704,80 @@ def apply_checkpoint_to_rows(rows: list[dict[str, Any]], checkpoint_rows: list[d
 
 
 def parse_image_number(image_name: str) -> int | None:
-    match = re.search(r"sub(\d+)", image_name, re.IGNORECASE)
+    match = re.match(r"(?:new_)?sub(\d+)(?:_|$)", str(image_name), re.IGNORECASE)
     return int(match.group(1)) if match else None
+
+
+def compose_generation_prompt(
+    image_number: int,
+    prompt: str,
+    english_selling_text: Any,
+    global_restrictions: Any,
+) -> str:
+    """Assemble the exact prompt sent to the image model for one image_number."""
+    parts: list[str] = []
+    if image_number is not None:
+        parts.append(f"Image Number: {image_number}")
+    if prompt:
+        parts.append(prompt)
+    selling_text = format_selling_text(english_selling_text)
+    if selling_text:
+        parts.append(f"English Selling Text:\n{selling_text}")
+    global_text = format_prompt_part(global_restrictions)
+    if global_text:
+        parts.append(f"Global Prompt Restrictions:\n{global_text}")
+    return "\n\n".join(parts).strip()
+
+
+def format_selling_text(value: Any) -> str:
+    if not value:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, list):
+        lines = [str(item).strip() for item in value if str(item or "").strip()]
+        return "\n".join(f"- {line}" for line in lines)
+    return json.dumps(value, ensure_ascii=False)
 
 
 def load_prompt_map(model_results_path: str | Path) -> dict[str, dict[int, str]]:
     prompt_map: dict[str, dict[int, str]] = {}
     for row in read_jsonl_if_exists(model_results_path):
+        if row.get("status") != "success" or row.get("validation_status") != "passed":
+            continue
         sku = row.get("sku")
         full_output_path = row.get("full_output_path")
         if not sku or not full_output_path:
             continue
-        text = Path(full_output_path).read_text(encoding="utf-8") if Path(full_output_path).exists() else ""
-        parsed, parse_error = extract_json(text)
+        path = Path(full_output_path)
+        if not path.exists():
+            continue
+        parsed, parse_error = extract_json(path.read_text(encoding="utf-8"))
         if parse_error or not isinstance(parsed, dict):
             continue
         global_restrictions = parsed.get("global_prompt_restrictions")
-        global_text = format_prompt_part(global_restrictions)
         item_map: dict[int, str] = {}
         for item in parsed.get("image_plan", []):
             if not isinstance(item, dict):
                 continue
             image_number = item.get("image_number")
-            if not image_number:
-                continue
-            prompt = (
-                item.get("ai_image_generation_prompt")
-                or item.get("image_generation_prompt")
-                or item.get("prompt")
-                or item.get("design_strategy")
-                or ""
+            if type(image_number) is not int or not 1 <= image_number <= 10:
+                raise RuntimeError(f"SKU={sku} contains an invalid image_number")
+            if image_number in item_map:
+                raise RuntimeError(f"SKU={sku} contains duplicate image_number={image_number}")
+            prompt = item.get("ai_image_generation_prompt")
+            if not isinstance(prompt, str) or not prompt.strip():
+                raise RuntimeError(f"SKU={sku}, image_number={image_number} missing generation prompt")
+            item_map[image_number] = compose_generation_prompt(
+                image_number,
+                str(prompt).strip(),
+                item.get("english_selling_text"),
+                global_restrictions,
             )
-            prompt = str(prompt).strip()
-            if global_text:
-                prompt = f"{prompt}\n\nGlobal Prompt Restrictions:\n{global_text}".strip()
-            item_map[int(image_number)] = prompt
-        prompt_map[str(sku).strip()] = item_map
+        normalized_sku = str(sku).strip()
+        if normalized_sku in prompt_map and prompt_map[normalized_sku] != item_map:
+            raise RuntimeError(f"SKU={sku} contains conflicting successful image plans")
+        prompt_map[normalized_sku] = item_map
     return prompt_map
 
 
@@ -721,16 +801,18 @@ def process_rows(
 ) -> list[ImageGenerationRecord]:
     if not rows:
         return []
-    # 按 SKU 分组：SKU 内按 image_type_order 串行，SKU 间并发
+    # 按 SKU 分组：SKU 内按 image_number 串行，SKU 间并发
     by_sku: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
         sku = str(row.get("sku") or "").strip()
         if sku:
             by_sku.setdefault(sku, []).append(row)
-    order_index = {t: i for i, t in enumerate(config.image_type_order)}
-    def sort_key(r: dict[str, Any]) -> int:
-        it = str(r.get("image_type") or "").strip()
-        return order_index.get(it, len(order_index))
+
+    def sort_key(r: dict[str, Any]) -> tuple[int, int, int]:
+        number = r.get("image_number")
+        if isinstance(number, int):
+            return (0, number, int(r.get("row_number") or 0))
+        return (1, 0, int(r.get("row_number") or 0))
 
     concurrency = max(int(config.concurrency or 1), 1)
     concurrency = min(concurrency, max(len(by_sku), 1))
@@ -780,7 +862,7 @@ def process_rows(
                     progress.advance(rec.status, sku)
                     continue
                 print(
-                    f"[{position}/{len(sku_rows)}] 永久失败重试({prev_attempts}/{config.max_permanent_retries}) | SKU={sku} | 类型={row.get('image_type') or '-'}",
+                    f"[{position}/{len(sku_rows)}] 永久失败重试({prev_attempts}/{config.max_permanent_retries}) | SKU={sku} | 编号={row.get('image_number') if row.get('image_number') is not None else '-'}",
                     flush=True,
                 )
             rec = process_one(position, len(sku_rows), row, prompt_map, config, client, checkpoint_store)
@@ -830,15 +912,15 @@ def process_one(
     image_name = row["image_name"]
     image_number = row.get("image_number")
     existing_task_id = (row.get("task_id") or None) if config.poll_existing_task_id else None
-    if config.prompt_mode == "fixed":
-        # 固定提示词模式（主图）：直接取输入 Excel 的「生成提示词」列，不走 BUZZ image_plan
-        prompt = (row.get("prompt") or "").strip()
+    explicit_prompt = str(row.get("prompt") or "").strip()
+    if explicit_prompt:
+        prompt = explicit_prompt
         prompt_error_code = "PromptEmpty"
-        prompt_error_msg = "未找到提示词（fixed 模式请检查输入 Excel 的「生成提示词」列）"
+        prompt_error_msg = "未找到提示词（输入 Excel 的「生成提示词」列为空）"
     else:
-        prompt = prompt_map.get(sku, {}).get(image_number or -1, "")
+        prompt = prompt_map.get(sku, {}).get(image_number if image_number is not None else -1, "")
         prompt_error_code = "PromptNotFound"
-        prompt_error_msg = "未找到对应 image_plan prompt"
+        prompt_error_msg = "未找到对应 image_number 的生成提示词"
     if not prompt:
         record = build_error_record(row, prompt_error_code, prompt_error_msg)
         checkpoint_store.upsert(record)
@@ -877,7 +959,7 @@ def process_one(
                     )
                     checkpoint_store.upsert(record)
                     print(
-                        f"[{index}/{total}] 永久失败(安全策略) 第{prev_attempts + 1}次 | SKU={sku} | 类型={row.get('image_type') or '-'} | 错误={short_error(str(exc))}",
+                        f"[{index}/{total}] 永久失败(安全策略) 第{prev_attempts + 1}次 | SKU={sku} | 编号={row.get('image_number') if row.get('image_number') is not None else '-'} | 错误={short_error(str(exc))}",
                         flush=True,
                     )
                     return record
@@ -1008,7 +1090,7 @@ def process_one(
                 row, error_msg, task_id=task_id, submit_latency_ms=submit_latency_ms, attempts=prev_attempts + 1
             )
             print(
-                f"[{index}/{total}] 永久失败(安全策略) 第{prev_attempts + 1}次 | SKU={sku} | 类型={row.get('image_type') or '-'} | 错误={short_error(error_msg)}",
+                f"[{index}/{total}] 永久失败(安全策略) 第{prev_attempts + 1}次 | SKU={sku} | 编号={row.get('image_number') if row.get('image_number') is not None else '-'} | 错误={short_error(error_msg)}",
                 flush=True,
             )
         else:

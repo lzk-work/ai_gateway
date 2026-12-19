@@ -13,6 +13,8 @@ from typing import Any
 from ai_gateway.models import ImageInput
 from ai_gateway.subtasks.template_renderer import list_placeholders, render_template
 
+MAX_IMAGE_PLAN_COUNT = 10
+
 
 @dataclass(slots=True)
 class WalmartPromptConfig:
@@ -50,6 +52,10 @@ class WalmartPromptConfig:
         default_factory=lambda: {"产品标题": "标题", "产品五点": "五点"}
     )
     include_row_metadata: bool = True
+    # Required contract for the prompt-model stage: number of image_plan items.
+    expected_image_plan_count: int | None = None
+    # Per-SKU successful target carried from stage 01 to every downstream stage.
+    desired_count: int | None = None
 
 
 @dataclass(slots=True)
@@ -88,8 +94,34 @@ def load_config(path: str | Path, *, config_data: dict[str, Any] | None = None) 
             "limits": data.get("limits", {}),
             "placeholder_mapping": data.get("placeholder_mapping", {}),
             "include_row_metadata": data.get("include_row_metadata", True),
+            "expected_image_plan_count": data.get("expected_image_plan_count"),
+            "desired_count": data.get("desired_count"),
         }
-    return WalmartPromptConfig(**data)
+    config = WalmartPromptConfig(**data)
+    validate_plan_targets(config.expected_image_plan_count, config.desired_count)
+    return config
+
+
+def validate_plan_targets(expected_count: Any, desired_count: Any) -> tuple[int | None, int | None]:
+    """Validate the stage-01 plan-count contract (candidates 1..10, target 1..candidates)."""
+    expected = _optional_positive_int(expected_count, "expected_image_plan_count")
+    desired = _optional_positive_int(desired_count, "desired_count")
+    if expected is not None and expected > MAX_IMAGE_PLAN_COUNT:
+        raise ValueError(f"expected_image_plan_count 必须在 1..{MAX_IMAGE_PLAN_COUNT} 之间")
+    if desired is not None:
+        if expected is None:
+            raise ValueError("配置 desired_count 时必须同时配置 expected_image_plan_count")
+        if desired > expected:
+            raise ValueError(f"desired_count 必须在 1..{expected} 之间（不能超过 expected_image_plan_count）")
+    return expected, desired
+
+
+def _optional_positive_int(value: Any, name: str) -> int | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise ValueError(f"{name} 必须是正整数")
+    return value
 
 
 def collect_reference_images(
@@ -119,6 +151,7 @@ def collect_reference_images(
 
 
 def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
+    validate_plan_targets(config.expected_image_plan_count, config.desired_count)
     rows = read_validated_rows(config)
     template = Path(config.prompt_template_path).read_text(encoding="utf-8-sig")
     placeholders = list_placeholders(template)
@@ -155,6 +188,18 @@ def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
         if config.include_row_metadata:
             source_payload["row"] = row
 
+        metadata: dict[str, Any] = {
+            "subtask": config.name,
+            "sku": sku,
+            "source_row_number": row_number,
+        }
+        if config.expected_image_plan_count is not None:
+            metadata["expected_image_plan_count"] = config.expected_image_plan_count
+            source_payload["expected_image_plan_count"] = config.expected_image_plan_count
+        if config.desired_count is not None:
+            metadata["desired_count"] = config.desired_count
+            source_payload["desired_count"] = config.desired_count
+
         records.append(
             WalmartPromptRecord(
                 task_id=task_id,
@@ -175,11 +220,7 @@ def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
                     "images": [
                         asdict(ImageInput(type="url", value=url)) for url in image_urls
                     ],
-                    "metadata": {
-                        "subtask": config.name,
-                        "sku": sku,
-                        "source_row_number": row_number,
-                    },
+                    "metadata": metadata,
                     "context_policy": config.context_policy,
                     "limits": config.limits,
                     "precheck_status": precheck_status,
@@ -192,6 +233,53 @@ def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
 
     write_records(records, config.output_path)
     return records
+
+
+def find_batch_prompt_tasks(path: str | Path) -> Path | None:
+    """Locate the batch's stage-01 ``generated_prompt_tasks.jsonl`` from any artifact path."""
+    current = Path(path).resolve()
+    for parent in [current.parent, *current.parents][:6]:
+        candidate = parent / "01_get_pic_prompt" / "generated_prompt_tasks.jsonl"
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def load_prompt_task_targets(prompt_tasks_path: str | Path | None) -> dict[str, dict[str, int]]:
+    """Read per-SKU ``expected_count`` / ``desired_count`` stamped by stage 01.
+
+    Only complete, valid targets are returned: a legacy task without an explicit
+    ``desired_count`` has no reliable per-SKU target and must not silently fall
+    back to a global candidate count.
+    """
+    if not prompt_tasks_path:
+        return {}
+    path = Path(prompt_tasks_path)
+    if not path.exists():
+        return {}
+    targets: dict[str, dict[str, int]] = {}
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            task = json.loads(line)
+            sku = str(task.get("sku") or "").strip()
+            payload = task.get("source_payload") or {}
+            if not sku or not isinstance(payload, dict):
+                continue
+            expected = payload.get("expected_image_plan_count")
+            desired = payload.get("desired_count")
+            if isinstance(expected, bool) or not isinstance(expected, int):
+                continue
+            if isinstance(desired, bool) or not isinstance(desired, int):
+                continue
+            if not 1 <= expected <= MAX_IMAGE_PLAN_COUNT:
+                continue
+            if not 1 <= desired <= expected:
+                continue
+            targets[sku] = {"expected_count": expected, "desired_count": desired}
+    return targets
 
 
 def validate_unique_skus(

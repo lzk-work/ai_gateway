@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from workflow_common import GENERATE_CONFIG, generation_config_data, image_provider, load_task_config, paths, print_batch_info
 import argparse
@@ -23,7 +23,6 @@ def main() -> None:
     cfg.gateway = cfg.provider
     cfg.max_records = task.get("execution", {}).get("max_records")
     cfg.concurrency = int(task.get("execution", {}).get("image_concurrency", 1))
-    cfg.desired_count = 1 + max(int(task.get("image_generation", {}).get("max_sub_images", 5)), 0)
     cfg.max_regenerations_per_image = int(task.get("image_generation", {}).get("max_regenerations_per_image", 2))
     cfg.generate_main_images = bool(task.get("image_generation", {}).get("generate_main_images", True))
     cfg.generate_sub_images = bool(task.get("image_generation", {}).get("generate_sub_images", True))

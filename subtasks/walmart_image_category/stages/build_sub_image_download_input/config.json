@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "build_sub_image_download_input",
   "description": "根据已成功生成图片方案的 SKU，生成副图下载/上传入参模板。",
   "input": {
@@ -13,6 +13,8 @@
     "template_image_name": "图片命名",
     "template_image_type": "图片类型",
     "template_download_result": "下载结果",
-    "template_task_id": "task_id"
+    "template_task_id": "task_id",
+    "template_image_number": "图片编号",
+    "template_desired_count": "目标张数"
   }
 }

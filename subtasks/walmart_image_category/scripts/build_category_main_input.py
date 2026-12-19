@@ -31,7 +31,7 @@ from category_routing import load_router
 from category_stages import MAIN_IMAGE_ROLE, REQUIRED_ROLES
 
 TASK_ROOT = Path(__file__).resolve().parents[1]
-CONFIG_PATH = TASK_ROOT / "stages" / "build_category_main_input" / "config.json"
+CONFIG_PATH = TASK_ROOT / "stages" / "build_main_image_input" / "config.json"
 
 
 def ensure_column(worksheet, headers: dict[str, int], column_name: str, after_header: str | None) -> tuple[dict[str, int], int | None]:

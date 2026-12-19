@@ -16,6 +16,7 @@ from workflow_common import (
 
 from ai_gateway.subtasks.walmart_call_prompt_model import (
     completed_ids,
+    expected_counts_by_task,
     load_config,
     read_jsonl,
     read_jsonl_if_exists,
@@ -55,7 +56,8 @@ def main() -> None:
 def preview(config, execution, preview_current_excel: bool = False) -> None:
     source_tasks = build_current_prompt_task_preview_rows() if preview_current_excel else read_jsonl(config.input_path)
     existing_rows = read_jsonl_if_exists(config.output_path)
-    completed = completed_ids(existing_rows) if config.skip_success else set()
+    expected_by_task = expected_counts_by_task(source_tasks)
+    completed = completed_ids(existing_rows, expected_by_task) if config.skip_success else set()
     pending = [row for row in source_tasks if source_task_id(row) not in completed]
     skipped = len(source_tasks) - len(pending)
     selected = pending[: config.max_records] if config.max_records and config.max_records > 0 else pending

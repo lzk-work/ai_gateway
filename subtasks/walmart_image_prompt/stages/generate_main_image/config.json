@@ -9,7 +9,6 @@
       "resolution": "1K"
     }
   },
-  "prompt_mode": "fixed",
   "input": {
     "sheet_name": "Sheet1"
   },

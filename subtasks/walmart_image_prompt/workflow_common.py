@@ -1,4 +1,4 @@
-"""Shared helpers for Walmart image-prompt workflow entry scripts."""
+﻿"""Shared helpers for Walmart image-prompt workflow entry scripts."""
 
 from __future__ import annotations
 
@@ -13,6 +13,11 @@ TASK_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = TASK_ROOT.parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 sys.path.insert(0, str(SRC_DIR))
+
+from ai_gateway.subtasks.walmart_get_pic_prompt import (  # noqa: E402
+    find_batch_prompt_tasks,
+    load_prompt_task_targets,
+)
 
 TASK_CONFIG = TASK_ROOT / "config.json"
 GET_PROMPT_CONFIG = TASK_ROOT / "stages" / "get_pic_prompt" / "config.json"
@@ -239,8 +244,17 @@ def apply_batch_to_call_config(config):
     return config
 
 
+def _apply_generation_policy(config):
+    generation = load_task_config().get("image_generation", {})
+    config.max_regenerations_per_image = int(generation.get("max_regenerations_per_image", 2))
+    # Per-SKU targets come from stage-01 tasks and the 目标张数 column, never a global default.
+    config.desired_count = None
+    return config
+
+
 def apply_batch_to_image_config(config):
     apply_image_provider(config)
+    _apply_generation_policy(config)
     config.generate_main_images = False
     config.generate_sub_images = True
     paths = batch_paths()
@@ -296,6 +310,7 @@ def build_main_image_input_config_for_batch() -> dict[str, Any]:
 
 def apply_batch_to_main_image_config(config):
     apply_image_provider(config)
+    _apply_generation_policy(config)
     config.generate_main_images = True
     config.generate_sub_images = False
     paths = batch_paths()
@@ -388,6 +403,13 @@ def build_current_prompt_task_preview_rows() -> list[dict[str, Any]]:
             continue
         sku = str(row.get(config.task_id_column) or f"row-{row_number}").strip()
         task_id = f"{batch_id}:{sku}"
+        metadata = {
+            "sku": sku,
+            "source_row_number": row_number,
+            "expected_image_plan_count": config.expected_image_plan_count,
+        }
+        if config.desired_count is not None:
+            metadata["desired_count"] = config.desired_count
         rows.append(
             {
                 "task_id": task_id,
@@ -396,7 +418,7 @@ def build_current_prompt_task_preview_rows() -> list[dict[str, Any]]:
                 "next_task_payload": {
                     "task_id": task_id,
                     "batch_id": batch_id,
-                    "metadata": {"sku": sku, "source_row_number": row_number},
+                    "metadata": metadata,
                 },
             }
         )

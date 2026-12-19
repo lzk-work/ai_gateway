@@ -1,8 +1,8 @@
-"""Category prompt-suite routing for the isolated Walmart category workflow.
+﻿"""Category prompt-suite routing for the Walmart category workflow.
 
-The router is intentionally local to ``walmart_image_category`` so the stable
-``walmart_image_prompt`` workflow and shared gateway modules keep their current
-behaviour.  It reads user-managed prompt files but never creates or edits them.
+Each suite owns its prompt files plus the number of image-plan candidates
+(1..MAX_IMAGE_PLAN_COUNT) and the per-SKU successful target.  Image identity is
+``image_number``; no category-level image-type catalog is assumed.
 """
 
 from __future__ import annotations
@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
+
+MAX_IMAGE_PLAN_COUNT = 10
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,7 +31,6 @@ class CategoryPromptSuite:
     categories: tuple[str, ...]
     prompts: dict[str, PromptAsset]
     expected_image_plan_count: int
-    image_type_order: tuple[str, ...]
     desired_count: int
 
 
@@ -89,7 +90,7 @@ class CategoryRouter:
 
     def snapshot_data(self) -> dict[str, Any]:
         return {
-            "schema_version": 1,
+            "schema_version": 2,
             "category_column": self.category_column,
             "unmatched_policy": self.unmatched_policy,
             "fallback_suite": self.fallback_suite,
@@ -99,10 +100,7 @@ class CategoryRouter:
                 name: {
                     "categories": list(suite.categories),
                     "expected_image_plan_count": suite.expected_image_plan_count,
-                    "image_selection": {
-                        "image_type_order": list(suite.image_type_order),
-                        "desired_count": suite.desired_count,
-                    },
+                    "desired_count": suite.desired_count,
                     "prompts": {
                         role: {
                             "path": relative_display(asset.path, self.config_path.parent),
@@ -172,22 +170,21 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
                 sha256=hashlib.sha256(content).hexdigest(),
                 text=content.decode("utf-8-sig"),
             )
-        expected_count = int(raw_suite.get("expected_image_plan_count") or 0)
-        image_selection = raw_suite.get("image_selection") or {}
-        image_type_order = tuple(
-            str(item).strip()
-            for item in image_selection.get("image_type_order", [])
-            if str(item).strip()
-        )
-        desired_count = int(image_selection.get("desired_count") or 0)
-        if expected_count <= 0:
-            raise ValueError(f"类目套件 {name!r} 的 expected_image_plan_count 必须大于 0")
-        if len(image_type_order) != expected_count or len(set(image_type_order)) != len(image_type_order):
+        expected_count = raw_suite.get("expected_image_plan_count")
+        if isinstance(expected_count, bool) or not isinstance(expected_count, int):
             raise ValueError(
-                f"类目套件 {name!r} 的 image_type_order 必须包含 "
-                f"{expected_count} 个不重复类型"
+                f"类目套件 {name!r} 的 expected_image_plan_count 必须是 1..{MAX_IMAGE_PLAN_COUNT} 的整数"
             )
-        if desired_count <= 0 or desired_count > expected_count:
+        if not 1 <= expected_count <= MAX_IMAGE_PLAN_COUNT:
+            raise ValueError(
+                f"类目套件 {name!r} 的 expected_image_plan_count 必须在 1..{MAX_IMAGE_PLAN_COUNT} 之间"
+            )
+        desired_count = raw_suite.get("desired_count")
+        if isinstance(desired_count, bool) or not isinstance(desired_count, int):
+            raise ValueError(
+                f"类目套件 {name!r} 的 desired_count 必须是 1..{expected_count} 的整数"
+            )
+        if not 1 <= desired_count <= expected_count:
             raise ValueError(
                 f"类目套件 {name!r} 的 desired_count 必须在 1..{expected_count} 之间"
             )
@@ -196,7 +193,6 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
             categories=categories,
             prompts=prompts,
             expected_image_plan_count=expected_count,
-            image_type_order=image_type_order,
             desired_count=desired_count,
         )
 

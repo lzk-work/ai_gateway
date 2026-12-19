@@ -1,236 +1,143 @@
-# Walmart 按类目专项提示词任务交接文档
+# Walmart 类目专项图片工作流交接文档
 
-## 1. 需求结论
+更新时间：2026-12-19。适用模块：`subtasks/walmart_image_category`。
 
-保留现有 `subtasks/walmart_image_prompt`，继续作为已经稳定运行的通用图片任务。
+## 1. 任务定位
 
-新增同级业务任务：
+类目专项工作流已经建成。保留生产通用任务 `subtasks/walmart_image_prompt`，专项任务拥有独立配置、入口、输入和批次目录，继续复用 `src/ai_gateway` 的公共文本调用、图片客户端、异步轮询、重试以及 OSS 上传实现。
 
-```text
-subtasks/walmart_image_prompt_category
+每行产品根据 Excel 的「类目」匹配一个提示词套件。每套包含副图方案提示词和主图固定提示词。一个 SKU 对应一条文本任务和一条主图任务，副图方案由文本模型动态输出。不同类目可以拥有不同图片类型。
+
+## 2. 新入口和文件位置
+
+| 路径（相对于专项任务目录） | 功能 |
+| --- | --- |
+| `00_category_workflow.py` | 执行全部启用阶段及周期续跑 |
+| `01_category_prompt_tasks.py` | 源数据校验、类目路由、模板渲染 |
+| `02_category_text_model.py` | 文本模型调用、JSON 校验和结果保存 |
+| `03b_category_main_images.py` | 主图入参构建、生成、查询和下载 |
+| `03_category_sub_images.py` | 副图入参构建、生成、查询和下载 |
+| `05b_category_main_upload.py` | 主图 OSS 上传 |
+| `05_category_sub_upload.py` | 副图 OSS 上传 |
+| `06_category_final_result.py` | 根据副图生成和上传结果汇总最终 Excel |
+| `07_category_review.py` | 审核预览 |
+| `99_category_stats.py` | 批次进度统计 |
+| `category_workflow_common.py` | 配置加载、批次路径和阶段参数 |
+| `category_routing.py` | 提示词套件、匹配规则及批次路由快照 |
+| `category_stages.py` | 第01阶段任务构建和类目输出契约 |
+| `category_final_image_result.py` | 最终结果及缺图统计 |
+| `scripts/build_category_main_input.py` | 按类目生成主图入参 |
+| `scripts/build_category_sub_input.py` | 按类目类型和参考图构建副图入参 |
+| `scripts/list_category_text_models.py` | 查询当前配置的文本平台可用模型 |
+| `scripts/category_execution_confirmation.py` | 执行前参数确认 |
+| `scripts/statistics/category_batch_stats.py` | 统计实现 |
+
+入口文件已与通用任务区分；原批次的阶段目录名、产物、checkpoint 协议保留，避免重命名影响续跑。
+
+## 3. 参数归属
+
+| 配置文件 | 参数 | 当前值及含义 |
+| --- | --- | --- |
+| `config.json` | `input.excel_path` | `input/pet_apparel-test.xlsx` |
+| 同上 | `input.sheet_name` | Sheet1 |
+| 同上 | `workflow.text_reference_image_count` | 5，文本分析额外参考图 |
+| 同上 | `workflow.sub_image_reference_count` | 5，实际副图生图额外参考图 |
+| 同上 | `workflow.reference_image_columns` | 可选，自定义参考列顺序，默认副图参考1至副图参考10 |
+| 同上 | `image_provider` | tuzi，主副图共用的生图平台，可配置为其他受支持平台 |
+| 同上 | `execution.concurrency` / `image_concurrency` / `oss_concurrency` | 3 / 10 / 15 |
+| 同上 | `image_generation.max_regenerations_per_image` | 6 |
+| 同上 | `scheduler.interval_seconds` | 600 秒 |
+| `prompt_profiles.json` 对应套件 | `expected_image_plan_count` | 6，文本模型应输出的候选数量 |
+| 同上 | `image_selection.desired_count` | 5，成功生成副图的每 SKU 目标 |
+| 同上 | `image_selection.image_type_order` | 类目各自的副图类型顺序 |
+| `stages/call_prompt_model/config.json` | `execution.gateway.name` | tuzi_text，独立于生图平台 |
+| 同上 | `execution.model` | gpt-6.1-terra，responses API |
+| `stages/generate_main_image/config.json`、`stages/generate_sub_images/config.json` | `execution.model` | gpt-image-2.5-1k，1:1、1K，主副图可以分别设置 |
+
+主图每 SKU 生成一张。副图默认六个候选、五张成功目标，第六个候选在前面失败时补位。若要生成六张副图，调整对应套件的 `desired_count` 为 6，并使用新批次；候选数量须与业务模板输出契约一致。
+
+参考图数量指原主图之外的额外参考图，合法范围 0–10。两项数量配置独立，旧的 BUZZ 专用命名和副图阶段冗余 `image_count` 已移除。
+
+## 4. 类目与提示词资产
+
+| 类目 | 套件键 | 候选数 / 成功目标 |
+| --- | --- | --- |
+| False Nails | false_nails | 6 / 5 |
+| Hot-Air Brushes | hot_air_brushes | 6 / 5 |
+| Christmas Socks | christmas_socks | 6 / 5 |
+| Pet Apparel | pet_apparel | 6 / 5 |
+
+每个类目存放在 `prompts/<suite>/` 下，文件名为 `image_plan_prompt.txt` 和 `main_image_prompt.txt`。路由配置采用 `suites`、`categories`、`prompts` 结构，角色分别为 `image_plan` 和 `main_image`。
+
+配置的类目列为「类目」，匹配时去除首尾空白并忽略大小写，可配置 aliases。目前 unmatched_policy=error，fallback_suite=null，未匹配直接停止。
+
+增加业务类目前，检查业务方附件的主副图角色、输出格式、全部占位符、候选编号和图片类型。提示词正文及相关配置受 AGENTS.md 的保护，必须先列明具体拟变更并取得用户批准；框架仅在运行时渲染用户已提供的占位符。文案优化属于独立任务。
+
+## 5. Excel 入参和请求协议
+
+Pet Apparel 当前入参包含 SKU、类目、规格、标题、五点、描述、主图和多列副图参考。第01阶段将模板中已有的占位符按 Excel 列名或显式映射替换，配置支持通用新增字段。每条任务保留原始 SKU、task_id、source_category、prompt_suite、模板路径和 SHA-256，下一阶段元数据还包含候选数、类型顺序和目标数。
+
+- 文本模型接收渲染后的方案提示词、原主图和配置数量的额外参考图，按实际平台转换为 Responses 或 Chat Completions 请求。
+- 主图接收命中类目的固定主图提示词和原主图，当前没有行字段渲染或额外参考图功能。
+- 副图使用模型输出的每项生图指令及全局限制，构建各候选行。生图请求包含原主图及配置的额外参考图；额外链接去重并跳过空值。TUZI 使用多个 multipart input_reference 字段，MXAPI 适配层使用 reference_images 数组。
+- 第02阶段校验 JSON 和候选数，第03阶段进一步校验每个候选的编号、类型顺序和非空生图指令。编号连续从 1 开始，现有最终结果协议最多六个副图位置。
+- 最终结果对多图参考列表取首张原主图链接，避免将列表字符串写入单图列。
+
+多类目批次当前要求候选数和成功目标数一致；不同图片类型可以分别路由。共享生图引擎仍使用一份批次级排序，类型部分重叠而优先级不同的混合批次需要额外验证。数量不一致的类目应分批次运行。
+
+## 6. 批次冻结和续跑
+
+批次名取输入 Excel 文件名。首次第01阶段运行写入：
+
+`batches/<批次名>/01_get_pic_prompt/prompt_profile_snapshot.json`
+
+快照保存类目映射、别名、fallback 策略、模板路径与哈希、候选数量及目标数量。第01阶段正式重跑会校验快照一致性，路由或模板发生变化时停止；应通过总流程预检避免未完成校验时启动后续付费阶段。历史成功记录按 task_id 或对应 SKU 图片键跳过，异步任务保留平台 task_id 查询。
+
+配置路径下的 `input/`、`batches/` 是业务数据和运行产物，按现有 Git 忽略规则管理。维护者不可随意删除 checkpoint 或历史结果。
+
+## 7. 运行和验证命令
+
+从项目根目录执行：
+
+```powershell
+python subtasks/walmart_image_category/00_category_workflow.py --dry-run
+python subtasks/walmart_image_category/01_category_prompt_tasks.py --dry-run
+python subtasks/walmart_image_category/99_category_stats.py
 ```
 
-新任务沿用现有完整流程，只在第 01 阶段根据 Excel 中的类目字段选择对应的提示词模板。后续文本模型调用、主图生成、副图生成、异步查询、断点续跑、OSS 上传、最终结果和审核预览保持现有数据协议。
+实际执行一轮使用 `python subtasks/walmart_image_category/00_category_workflow.py --once`；正式执行前确认网关、入参、数量、上传开关和批次目录。默认 scheduler 允许周期续跑。
 
-当前文档只确定架构和交接步骤，不创建、复制或修改任何提示词文件。专项提示词正文必须由用户逐套确认后再加入。
+## 8. 当前交接状态（2026-12-19）
 
-## 2. 为什么建立同级任务
+当前 Pet Apparel 批次 `pet_apparel-test`，源文件 50 个唯一 SKU。
 
-不直接改造现有 `walmart_image_prompt`，原因如下：
+| 项目 | 本地日志/预检结果 |
+| --- | --- |
+| 类目匹配 | 50 / 50，无未匹配 |
+| 第02阶段有效结果 | 50 / 50 |
+| 主图成功 | 50 / 50 |
+| 副图候选 | 300 |
+| 副图成功 | 250，50 个 SKU 全部达到目标 |
+| 副图实际待补 | 0 |
+| 副图 OSS 上传 | 0 / 250，待上传 250 |
+| 最终副图结果表 | 0 个 SKU 达标 |
 
-1. 现有通用任务已经用于生产批次，保持不动可以避免类目路由改造影响续跑。
-2. 新任务需要独立的配置、输入、批次和提示词目录，避免两个任务写入同一批次。
-3. 两个任务仍然复用 `src/ai_gateway` 下的公共客户端和处理引擎，不复制底层实现，后续修复只维护一份。
-4. 如果专项提示词效果不理想，可以随时切回通用任务，不需要迁移历史批次。
+总配置的主图与副图 OSS 上传开关当前均为 false；若需交付 OSS URL，需业务确认开启两个上传阶段。上传关闭且最终结果生成开启时，不能依赖周期调度自动达标停止，应使用 --once 或显式调整开关。
 
-## 3. 建议目录
+2026-12-18 曾以 50 个真实入参模拟 50 条文本请求、50 条主图请求及 300 条副图候选请求；TUZI multipart 中每张额外参考图均有独立字段，模拟未调用外部 API。当时额外参考图配置为 4，当前已改为 5。12月19日重命名和参数整理后，全流程 dry-run 通过，能够读取既有成功记录。未再次执行真实生图请求。
 
-```text
-subtasks/
-├─ walmart_image_prompt/                 # 现有通用任务，保持不变
-└─ walmart_image_prompt_category/        # 新增按类目任务
-   ├─ 00_full_workflow.py
-   ├─ 01_generate_prompt_tasks.py
-   ├─ 02_call_prompt_model.py
-   ├─ 03_generate_and_download_images.py
-   ├─ 03b_generate_main_images.py
-   ├─ 05_upload_oss.py
-   ├─ 05b_upload_main_oss.py
-   ├─ 06_build_final_image_result.py
-   ├─ 07_export_review.py
-   ├─ 99_batch_stats.py
-   ├─ workflow_common.py
-   ├─ config.json
-   ├─ prompt_profiles.json
-   ├─ prompts/                           # 用户批准后再建立模板文件
-   ├─ stages/
-   ├─ templates/
-   ├─ input/                             # 不纳入 Git 的业务输入
-   └─ batches/                           # 不纳入 Git 的运行结果
-```
+## 9. 待关注
 
-入口脚本可以从现有任务复制后仅调整任务名和本任务路径。公共业务实现继续从 `src/ai_gateway` 导入。
+- 主图提示词的高分辨率要求与当前 1K 实际生图模型存在差异。需要结合平台支持情况和业务要求决定配置，提示词正文不可自行修改。
+- Pet Apparel 的规格、描述与标题、五点已经通过真实 Excel 占位符渲染检查。主图仍只依赖原主图及固定提示词，涉及独立 SKU 规格和额外参考视角时需要单独评估。
+- 参考图缺失情况下，图片请求可能低于配置的额外参考图数量；没有真实生图效果的再次验证。
+- 混合类目不同排序及不同候选/目标数量的完整运行能力、历史快照对后续阶段独立启动的防护仍需专项回归。
+- 当前未执行完整自动化回归套件。已有真实批次的本地成功日志不等于已完成 OSS 上传或终验。
 
-## 4. 类目提示词路由配置
+## 10. Git 记录
 
-建议在新任务根目录使用 `prompt_profiles.json` 管理路由。配置只保存类目匹配规则和模板路径，不保存提示词正文。
+- `e895fa0` 新增 Walmart 类目专项图片工作流。
+- `ba0b0a3` 整理图像工作流配置与文本任务模块（包含当前独立入口及通用参数命名）。
 
-目标结构：
-
-```json
-{
-  "category_column": "类目",
-  "fallback_profile": "general",
-  "unmatched_policy": "use_fallback",
-  "profiles": {
-    "general": {
-      "template_path": "prompts/general.txt",
-      "categories": []
-    },
-    "example_category": {
-      "template_path": "prompts/example_category.txt",
-      "categories": [
-        "示例类目"
-      ]
-    }
-  }
-}
-```
-
-上述文件名和类目值仅用于说明配置结构，不代表已批准创建对应提示词资产。
-
-建议支持以下匹配规则：
-
-- 类目精确匹配，作为默认且优先级最高的方式；
-- 类目别名映射，解决源数据名称不完全一致；
-- 未匹配时使用通用提示词；
-- 可配置为未匹配直接失败，防止专项任务误用通用提示词。
-
-第一版不建议加入模糊匹配、关键词猜测或模型自动分类。错误选择模板的风险高于人工维护映射的成本。
-
-## 5. 第 01 阶段改造
-
-现有逻辑是：
-
-```text
-读取一个 prompt_template_path
-→ 对所有 Excel 行渲染同一模板
-→ 写入 generated_prompt_tasks.jsonl
-```
-
-新逻辑应为：
-
-```text
-读取并校验 prompt_profiles.json
-→ 读取 Excel 每一行的类目
-→ 解析该行对应的 prompt_profile
-→ 读取并渲染该 profile 的模板
-→ 写入 generated_prompt_tasks.jsonl
-```
-
-每条任务除现有字段外，增加以下元数据：
-
-```json
-{
-  "source_category": "原始类目值",
-  "prompt_profile": "命中的配置名称",
-  "prompt_template_path": "实际使用的相对路径",
-  "prompt_template_sha256": "模板内容哈希"
-}
-```
-
-这些字段用于审计和续跑，不改变给模型的提示词正文。
-
-## 6. 批次冻结与断点续跑
-
-新任务必须在批次第一次运行时保存一份路由快照：
-
-```text
-batches/<批次名>/01_get_pic_prompt/prompt_profile_snapshot.json
-```
-
-快照至少记录：
-
-- 类目字段名；
-- 类目到 profile 的映射；
-- 每个模板的相对路径；
-- 每个模板的 SHA-256；
-- fallback 和 unmatched 策略；
-- 创建时间。
-
-同一批次续跑时：
-
-1. 配置与快照一致：正常续跑；
-2. 路由规则或模板哈希发生变化：默认停止并提示使用新批次；
-3. 不允许静默使用新提示词覆盖旧批次，否则同一批次会混入不同策略的结果。
-
-历史成功结果继续按现有 `skip_success` 规则跳过。
-
-## 7. 后续阶段兼容性
-
-第 02 阶段仍读取标准的 `generated_prompt_tasks.jsonl`，无需感知类目路由。
-
-以下阶段原则上不需要业务逻辑改造：
-
-- 文本模型调用及 JSON 校验；
-- 主图固定提示词生成；
-- 副图生成输入构建；
-- TUZI 异步提交、查询和下载；
-- 断点续跑和任务 ID 保留；
-- OSS 上传与图片压缩；
-- 最终图片结果；
-- 审核预览及 Excel 自动分卷；
-- 批次统计。
-
-为方便排查，可以在最终结果和审核预览中增加只读列 `prompt_profile` 和 `source_category`，但这不是第一版上线的必要条件。
-
-## 8. 配置校验要求
-
-启动前必须完成以下校验：
-
-1. Excel 存在类目列；
-2. 每个 profile 都引用一个存在的模板；
-3. 模板中的占位符都能由 Excel 列或显式映射提供；
-4. 同一个类目不能同时属于多个 profile；
-5. fallback profile 必须存在；
-6. `unmatched_policy=error` 时，必须在调用 API 前列出全部未匹配类目；
-7. 预览模式必须显示每个 profile 的 SKU 数量和未匹配数量；
-8. 校验失败时不得产生付费 API 请求。
-
-框架不得自动向模板追加标题、五点、描述、类目或其他字段。模板缺少所需占位符时应停止并请求用户确认具体模板修改。
-
-## 9. 建议控制台输出
-
-```text
-=== 01 按类目生成提示词任务 ===
-有效 SKU: 3000
-类目字段: 类目
-命中 general: 1800
-命中 patio_furniture: 700
-命中 seasonal_decor: 500
-未匹配: 0
-路由快照: .../prompt_profile_snapshot.json
-已生成任务: 3000
-```
-
-每条模型调用仍保持现有输出，不需要额外打印整段提示词。
-
-## 10. 测试清单
-
-实施时至少增加以下自动化测试：
-
-- 单一类目命中指定 profile；
-- 多类目在同一批次分别使用不同模板；
-- 类目别名命中正确 profile；
-- 未匹配类目使用 fallback；
-- 未匹配策略为 error 时不产生任务；
-- 重复类目映射启动失败；
-- 模板不存在启动失败；
-- 模板占位符缺失启动失败；
-- 路由快照相同时可断点续跑；
-- 模板或映射变化时旧批次拒绝续跑；
-- 新任务的输出能够被现有第 02 至第 07 阶段读取；
-- 现有 `walmart_image_prompt` 测试保持通过。
-
-## 11. 实施顺序
-
-1. 用户确认新任务目录名和类目字段名；
-2. 建立新任务外壳、独立配置和独立批次路径；
-3. 实现 profile 配置解析、精确匹配和启动校验；
-4. 实现第 01 阶段按行路由及批次快照；
-5. 接通现有第 02 至第 07 阶段；
-6. 增加预览统计和测试；
-7. 用户逐套提供并批准专项提示词正文；
-8. 将已批准模板加入新任务并进行小批量效果验证；
-9. 验证通过后再运行正式批次。
-
-## 12. 当前交接状态
-
-- 架构方案：已确定；
-- 现有通用任务：保持不变；
-- 新任务代码：尚未创建；
-- 专项提示词资产：尚未创建；
-- 生产配置：尚未切换；
-- 真实 API 调用：未执行；
-- 下一步所需输入：新任务目录名、Excel 类目字段名、第一套专项提示词及其适用类目。
+本交接文件和模块 README 应随实际配置、阶段协议和验证结论同步维护。
 

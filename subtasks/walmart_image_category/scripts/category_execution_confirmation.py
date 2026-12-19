@@ -40,9 +40,14 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     excel_path = input_config.get("excel_path", "")
     sheet_name = input_config.get("sheet_name") or "active"
     task_count = count_input_rows()
-    from category_workflow_common import current_category_image_selection, reference_image_count
+    from category_workflow_common import PROMPT_PROFILES_CONFIG, reference_image_count
+    from category_stages import REQUIRED_ROLES
 
-    selection = current_category_image_selection()
+    router = load_router(PROMPT_PROFILES_CONFIG, required_roles=REQUIRED_ROLES)
+    suite_summary = " | ".join(
+        f"{name}(候选{suite.expected_image_plan_count}/目标{suite.desired_count})"
+        for name, suite in router.suites.items()
+    )
 
     call_config = read_json(CALL_MODEL_CONFIG)
     image_config = read_json(GENERATE_IMAGES_CONFIG)
@@ -60,7 +65,7 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     print(f"入参Excel: {excel_path}")
     print(f"Sheet: {sheet_name}")
     print(f"Excel有效任务数: {task_count}")
-    print(f"每SKU主图目标: 1 张 | 副图候选: {len(selection['image_type_order'])} 张 | 副图目标: {selection['desired_count']} 张")
+    print(f"每SKU主图目标: 1 张 | 副图按类目套件: {suite_summary}")
     print(f"文本分析额外参考图: {reference_image_count('text_reference_image_count')} 张 | 副图生图额外参考图: {reference_image_count('sub_image_reference_count')} 张")
     print(f"业务 max_records: {execution.get('max_records')}")
     print(f"统一生图平台: {provider}（主图/副图共用，不自动切换）")

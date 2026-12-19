@@ -39,7 +39,6 @@ from workflow_common import (  # noqa: E402
 
 THUMB_SIZE = 400          # 缩略图最长边（px）
 JPEG_QUALITY = 75         # JPEG 压缩质量
-MAIN_TYPE = "Main Image"  # 主图结果记录的 image_type
 # 源表入参列名（用于读取 标题 / 五点）
 SRC_SKU_COL = "SKU"
 SRC_TITLE_COL = "标题"
@@ -118,8 +117,9 @@ def collect_by_sku(records: list[dict], is_main: bool) -> dict[str, list[dict]]:
         sku = str(rec.get("sku") or "").strip()
         if not sku:
             continue
-        # 主图文件里的记为主图；副图文件里的记为副图（按 image_number 排序）
-        if is_main != (str(rec.get("image_type") or "").strip() == MAIN_TYPE):
+        # 主图/副图按图片命名区分（new_main_ / new_sub{n}_），不依赖 image_type
+        rec_is_main = str(rec.get("image_name") or "").strip().startswith("new_main_")
+        if is_main != rec_is_main:
             continue
         grouped.setdefault(sku, []).append(rec)
     for sku in grouped:

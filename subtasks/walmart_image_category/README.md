@@ -9,15 +9,14 @@
 | 参数 | 文件 | 作用 |
 | --- | --- | --- |
 | `expected_image_plan_count` | `prompt_profiles.json` | 每 SKU 的候选副图方案数 |
-| `image_selection.desired_count` | `prompt_profiles.json` | 每 SKU 实际成功副图目标，达到后停止补图 |
-| `image_selection.image_type_order` | `prompt_profiles.json` | 类目自己的候选类型和优先级 |
+| `desired_count` | `prompt_profiles.json` | 每 SKU 实际成功副图目标，达到后停止补图 |
 | `workflow.text_reference_image_count` | `config.json` | 文本模型额外参考图数 |
 | `workflow.sub_image_reference_count` | `config.json` | 副图生图额外参考图数 |
 | `workflow.reference_image_columns` | `config.json`（可选） | 参考图源列顺序，默认副图参考1至副图参考10 |
 | `image_provider` | `config.json` | 主图和副图生图网关 |
 | `execution.gateway.name` | `stages/call_prompt_model/config.json` | 文本模型网关 |
 
-主图每 SKU 一张。额外参考图数量不含原主图，范围为 0–10。当前 Pet Apparel 规划 6 张副图，目标 5 张；将对应类目 desired_count 调为 6 可生成全部候选。已有批次的路由快照会校验配置一致性，修改目标后应使用独立批次。
+主图每 SKU 一张。额外参考图数量不含原主图，范围为 0–10。每个类目候选副图数量为 1–10，目标数不超过候选数；图片以连续编号定位和排序，图片类型为可选展示信息。同批次支持各 SKU 不同的目标。当前 Pet Apparel 规划 6 张副图，目标 5 张；将对应类目 desired_count 调为 6 可生成全部候选。已有批次的路由快照会校验配置一致性，修改目标后应使用独立批次。
 
 ## 独立入口
 

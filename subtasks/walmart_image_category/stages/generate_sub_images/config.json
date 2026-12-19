@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "generate_sub_images",
   "description": "读取成功 SKU 的副图入参模板；TUZI 每轮查询已有任务、下载已完成结果并批量补交缺口。",
   "execution": {
@@ -18,7 +18,9 @@
     "image_name": "图片命名",
     "image_type": "图片类型",
     "status": "下载结果",
-    "task_id": "task_id"
+    "task_id": "task_id",
+    "image_number": "图片编号",
+    "desired_count": "目标张数"
   },
   "limits": {
     "poll_interval_seconds": 10,
