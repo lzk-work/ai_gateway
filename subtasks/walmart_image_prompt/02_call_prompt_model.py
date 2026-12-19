@@ -38,7 +38,7 @@ def main() -> None:
     execution = task_execution()
     config = apply_batch_to_call_config(load_stage_config(CALL_MODEL_CONFIG, load_config))
     config.max_records = execution.get("max_records")
-    config.concurrency = execution.get("concurrency", 1)
+    config.concurrency = execution.get("text_concurrency", 1)
     print_batch_info()
     if args.dry_run:
         preview(config, execution, preview_current_excel=args.preview_current_excel)

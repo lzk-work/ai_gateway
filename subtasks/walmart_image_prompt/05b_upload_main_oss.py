@@ -26,8 +26,7 @@ def main() -> None:
     execution = task_execution()
     config = apply_batch_to_main_oss_config(load_stage_config(UPLOAD_MAIN_CONFIG, load_config), args.batch_name)
     config.max_records = execution.get("max_records")
-    config.concurrency = execution.get("oss_concurrency", execution.get("concurrency", 1))
-    config.batch_size = execution.get("oss_batch_size", config.batch_size)
+    config.concurrency = execution.get("oss_concurrency", 1)
 
     if args.dry_run:
         preview(config)

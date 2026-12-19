@@ -1,0 +1,43 @@
+{
+  "commands": {
+    "dry_run": "python .\\subtasks\\text_to_text\\run.py --task logistics_attributes --dry-run",
+    "run": "python .\\subtasks\\text_to_text\\run.py --task logistics_attributes",
+    "resume": "python .\\subtasks\\text_to_text\\run.py --task logistics_attributes --latest",
+    "retry_failed": "python .\\subtasks\\text_to_text\\run.py --task logistics_attributes --latest --retry-failed"
+  },
+  "task": {"name": "logistics_attributes", "version": "1.0.0", "description": "商品运输属性初筛"},
+  "input": {
+    "type": "excel",
+    "default_path": "input/物流属性-261216.xlsx",
+    "header_row": 1,
+    "required_placeholders": ["店铺", "平台SKU"],
+    "image_url_columns": ["主图链接"]
+  },
+  "prompt": {
+    "template": "logistics_v2.txt"
+  },
+  "gateway": {
+    "api_mode": "responses",
+    "name": "gptzzz",
+    "model": "codex-auto-review",
+    "max_tokens": 4096,
+    "temperature": 0.1,
+    "key_pool": [
+      {"name": "A", "api_key_env": "GPTZZZ_API_KEY_LZK", "concurrency": 10}
+    ]
+  },
+  "execution": {
+    "concurrency": 10,
+    "request_start_interval_seconds": 1,
+    "retry_delay_seconds": 3,
+    "validation_retry_count": 1,
+    "max_rounds": 3,
+    "round_retry_delay_seconds": 60,
+    "auto_retry_statuses": ["api_transient_failed", "validation_failed"]
+  },
+  "response": {
+    "type": "json",
+    "fields": ["store", "platform_sku", "variant_status", "variant_note", "main_image_available", "attributes", "details", "review_items", "final_result"],
+    "validator": "validator.py"
+  }
+}

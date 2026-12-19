@@ -24,6 +24,8 @@ Do not change:
 
 Do not add imaginary features.
 
+If the redesigned image includes overlay text, use English only. Base the wording on the provided product information. Do not copy non-English overlay text from the reference images. Preserve existing permanent markings on the product as shown.
+
 Remove any:
 - brand names
 - trademarks

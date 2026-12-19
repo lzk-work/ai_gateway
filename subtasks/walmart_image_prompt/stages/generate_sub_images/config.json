@@ -3,7 +3,7 @@
   "description": "读取成功 SKU 的副图入参模板；TUZI 每轮查询已有任务、下载已完成结果并批量补交缺口。",
   "execution": {
     "model": {
-      "name": "gpt-image-2-1k",
+      "name": "gpt-image-2.5-1k",
       "aspect_ratio": "1:1",
       "quality": "low",
       "resolution": "1K"

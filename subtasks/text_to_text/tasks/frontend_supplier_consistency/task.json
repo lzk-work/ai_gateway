@@ -41,13 +41,12 @@
     "max_tokens": 4096,
     "temperature": 0.1,
     "key_pool": [
-      {"name": "A", "api_key_env": "GPTZZZ_API_KEY_DYH", "concurrency": 6},
       {"name": "B", "api_key_env": "GPTZZZ_API_KEY_LZK", "concurrency": 6},
-      {"name": "C", "api_key_env": "GPTZZZ_API_KEY_LIMIT_3", "concurrency": 3}
+      {"name": "C", "api_key_env": "GPTZZZ_API_KEY_LIMIT_3", "concurrency": 6}
     ]
   },
   "execution": {
-    "concurrency": 15,
+    "concurrency": 20,
     "request_start_interval_seconds": 1,
     "validation_retry_count": 1,
     "max_rounds": 3,

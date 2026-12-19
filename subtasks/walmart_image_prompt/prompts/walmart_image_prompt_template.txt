@@ -290,6 +290,7 @@ An ordinary viewer must immediately recognize the generated person as a differen
       "Ensure the image follows Walmart listing image standards."
     ],
     "text_compliance_requirement": [
+      "All added on-image text must be in English. Reproduce only the wording listed in `english_selling_text` for this image, exactly as provided. Do not translate it, add extra copy, or reproduce non-English overlay text from the reference images. Preserve existing permanent markings on the product as shown.",
       "Any text in the image must avoid trademarked words, brand names, competitor names, copyrighted terms, and unauthorized claims.",
       "Use only generic product benefit descriptions based on real product features.",
       "If a person appears, use a clearly different fictional model who cannot be recognized as the reference person.",

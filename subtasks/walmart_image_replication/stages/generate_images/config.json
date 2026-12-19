@@ -3,7 +3,7 @@
   "description": "使用主图和对应副图两张参考图异步生成复刻副图。",
   "execution": {
     "model": {
-      "name": "gpt-image-2-1k",
+      "name": "gpt-image-2.5-1k",
       "aspect_ratio": "1:1",
       "quality": "low",
       "resolution": "1K",

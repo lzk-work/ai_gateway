@@ -1,6 +1,14 @@
 # Walmart文案优化任务
 
-本任务读取 `input/source.xlsx` 的 `五点入参` 工作表。提示词按 Excel 表头占位符逐行渲染，保存的提示词模板不会被程序修改。
+本任务按 Excel 的 `类目` 列为每行选择提示词。提示词按 Excel 表头占位符逐行渲染，保存的提示词模板不会被程序修改。
+
+当前已配置类目：
+
+- `False Nails` → `prompts/False Nails.txt`
+- `Hot-Air Brushes` → `prompts/Hot-Air Brushes.txt`
+- `Christmas Socks` → `prompts/Christmas Socks.txt`
+
+所有类目共用同一套表头：`类目`、`标题`、`描述`、`五点`、`颜色`、`材质`、`单个数量`、`中文报关名`。后四个核验字段允许单元格为空，但表头必须存在（引擎启动时会对**所有**已配置模板校验表头，缺任一列全部无法启动）。`类目` 列的值必须与上表键名逐字一致。未配置的类目会标记为 `input_invalid`，不会调用 API。
 
 ## 预检
 

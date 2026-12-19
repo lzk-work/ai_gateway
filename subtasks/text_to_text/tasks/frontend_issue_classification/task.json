@@ -25,15 +25,15 @@
   "gateway": {
     "api_mode": "responses",
     "name": "gptzzz",
-    "model": "gpt-6-luna",
+    "model": "codex-auto-review",
     "max_tokens": 4096,
     "temperature": 0.1,
     "key_pool": [
-      {"name": "A", "api_key_env": "GPTZZZ_API_KEY_LZK", "concurrency": 6}
+      {"name": "A", "api_key_env": "GPTZZZ_API_KEY_LZK", "concurrency": 10}
     ]
   },
   "execution": {
-    "concurrency": 6,
+    "concurrency": 10,
     "max_rounds": 3,
     "validation_retry_count": 1,
     "auto_retry_statuses": [

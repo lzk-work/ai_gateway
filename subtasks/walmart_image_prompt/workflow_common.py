@@ -116,7 +116,7 @@ def load_stage_data(path: str | Path) -> dict[str, Any]:
             "oss_excel", "oss_results", "oss_checkpoint")
         outputs.update(zip(("excel_path", "results_path", "checkpoint_path"), (str(paths[key]) for key in keys)))
         data["oss"].update(load_task_config()["oss"])
-        data["limits"]["max_workers"] = task_execution().get("oss_concurrency", task_execution().get("concurrency", 1))
+        data.setdefault("limits", {})["max_workers"] = task_execution().get("oss_concurrency", 1)
     elif stage in {"build_main_image_input", "build_sub_image_download_input"}:
         inputs.update(source_excel_path=source["excel_path"], source_sheet_name=source.get("sheet_name", "Sheet1"))
         main = stage == "build_main_image_input"
@@ -214,13 +214,13 @@ def apply_batch_to_prompt_config(config):
         config.input_excel = input_config["excel_path"]
     if input_config.get("sheet_name"):
         config.sheet_name = input_config["sheet_name"]
-    # BUZZ 副图参考数量(sub_image_count)唯一来源：总配置 workflow.buzz_sub_image_count
+    # 文本模型额外参考副图数量(sub_image_count)唯一来源：总配置 workflow.text_reference_image_count
     # （stage 配置不再保留该字段，避免两处不一致）
     workflow = load_task_config().get("workflow", {})
-    if "buzz_sub_image_count" in workflow and workflow["buzz_sub_image_count"] is not None:
-        config.sub_image_count = int(workflow["buzz_sub_image_count"])
-    if workflow.get("buzz_sub_reference_columns"):
-        config.sub_reference_columns = list(workflow["buzz_sub_reference_columns"])
+    if "text_reference_image_count" in workflow and workflow["text_reference_image_count"] is not None:
+        config.sub_image_count = int(workflow["text_reference_image_count"])
+    if workflow.get("text_reference_image_columns"):
+        config.sub_reference_columns = list(workflow["text_reference_image_columns"])
     paths = batch_paths()
     config.output_path = str(paths["prompt_tasks"])
     config.batch_id = batch_name_from_input()
@@ -375,15 +375,14 @@ def preflight_text_model(call_config) -> None:
 
 
 def build_current_prompt_task_preview_rows() -> list[dict[str, Any]]:
-    from ai_gateway.subtasks.walmart_get_pic_prompt import _is_empty_row, load_config, read_excel_rows, validate_required_columns
+    from ai_gateway.subtasks.walmart_get_pic_prompt import _is_empty_row, load_config, read_validated_rows
 
     config = apply_batch_to_prompt_config(load_stage_config(GET_PROMPT_CONFIG, load_config))
     if not Path(config.input_excel).exists():
         return []
     batch_id = batch_name_from_input()
     rows = []
-    validate_required_columns(config)
-    excel_rows = read_excel_rows(config.input_excel, config.sheet_name)
+    excel_rows = read_validated_rows(config)
     for row_number, row in excel_rows:
         if _is_empty_row(row):
             continue

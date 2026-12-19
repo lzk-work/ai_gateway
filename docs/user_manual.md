@@ -31,14 +31,14 @@ ALIYUN_OSS_DEFAULT_PREFIX=images
 - `input.excel_path`：输入 Excel；文件名决定批次名。
 - `input.sheet_name`：默认 `Sheet1`。
 - `execution.max_records`：本次最多处理的未成功 SKU 数。
-- `execution.concurrency`：BUZZ 并发。
-- `execution.image_concurrency`：MXAPI 并发。
+- `execution.text_concurrency`：所选文本模型并发。
+- `execution.image_concurrency`：所选生图平台并发。
 - `execution.oss_concurrency`：OSS 上传并发。
 - `workflow.*`：阶段开关。
-- `workflow.buzz_sub_image_count`：给 BUZZ 的副图参考张数。
+- `workflow.text_reference_image_count`：给所选文本模型的额外参考副图张数。
 - `oss.*`：OSS key 规则。
 
-当前阶段配置为：BUZZ 首选 `gpt-5.6-luna`、候选 `gpt-5.4`、非流式；MXAPI 使用 `gpt-image-2`，生成参数为 1:1、low、1K。以后以各阶段 `config.json` 的实际值为准。
+文本模型网关、模型和请求模式以调用文本模型阶段配置为准。生图平台由总配置 image_provider 指定，主图和副图的模型参数由各自阶段配置指定。
 
 输入 Excel 至少应有 `SKU`、`标题`、`五点`、`主图`，可选 `副图参考1` 至 `副图参考10`。
 
@@ -69,10 +69,10 @@ python subtasks/walmart_image_prompt/00_full_workflow.py
 
 总流程实际顺序：
 
-1. 01 生成 BUZZ 提示词任务。
-2. 02 调 BUZZ 生成并校验 6 张副图方案。
-3. 03b 调 MXAPI 生成优化主图。
-4. 03 调 MXAPI 生成 6 张副图；开启主图生成时，只处理主图成功的 SKU。
+1. 01 生成文本模型提示词任务。
+2. 02 调所选文本模型生成并校验 6 套副图方案。
+3. 03b 调所选生图平台生成优化主图。
+4. 03 调所选生图平台，按 image_selection.desired_count 生成副图。主图和副图独立处理。
 5. 05b 上传主图 OSS。
 6. 05 上传副图 OSS。
 7. 06 生成副图结果表。

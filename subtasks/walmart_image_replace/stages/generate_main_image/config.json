@@ -3,7 +3,7 @@
   "description": "Replacement generate_main_image; dynamic persisted per-product plan.",
   "execution": {
     "model": {
-      "name": "gpt-image-2-1k",
+      "name": "gpt-image-2.5-1k",
       "aspect_ratio": "1:1",
       "quality": "low",
       "resolution": "1K"

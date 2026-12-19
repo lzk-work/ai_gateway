@@ -195,7 +195,7 @@ def preview(config: OssUploadConfig) -> None:
         f"本次将上传: {len(selected)} 行 / {count_skus(selected)} 个 SKU "
         f"(max_records={config.max_records} 个 SKU)"
     )
-    print(f"并发: {config.concurrency} | batch_size: {config.batch_size} | overwrite: {config.overwrite}")
+    print(f"并发: {config.concurrency} | overwrite: {config.overwrite}")
     if selected:
         print("样例:")
         for index, row in enumerate(selected[:5], start=1):

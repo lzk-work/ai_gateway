@@ -26,7 +26,7 @@ from workflow_common import (
 
 from ai_gateway.config.loader import load_app_config, load_local_env
 from ai_gateway.retry_policy import gateway_max_attempts
-from ai_gateway.subtasks.walmart_get_pic_prompt import _is_empty_row, load_config, read_excel_rows, validate_required_columns
+from ai_gateway.subtasks.walmart_get_pic_prompt import _is_empty_row, load_config, read_validated_rows
 
 
 def print_execution_confirmation(dry_run: bool = False) -> bool:
@@ -94,7 +94,7 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     print(f"模型: {model.get('name')}")
     print(f"候选模型: {', '.join(model.get('candidates', [])) or '无'}")
     print(f"api_mode: {model.get('api_mode', 'auto')} | stream: {model.get('stream')} | max_tokens: {model.get('max_tokens')} | temperature: {model.get('temperature')}")
-    print(f"并发: {execution.get('concurrency', 1)} | 启动模型预检: {execution.get('preflight_model', True)}")
+    print(f"文本模型并发: {execution.get('text_concurrency', 1)} | 启动模型预检: {execution.get('preflight_model', True)}")
     print(f"结果日志: {paths['model_results']}")
     print(f"完整输出: {paths['full_outputs']}")
 
@@ -105,7 +105,7 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
         "模型参数: "
         f"{main_model.get('name')} | "
         f"aspect_ratio={main_model.get('aspect_ratio')} | "
-        f"quality={main_model.get('quality')} | "
+        f"quality={main_model.get('quality') if provider == 'mxapi' else '平台默认（未发送）'} | "
         f"resolution={main_model.get('resolution')} | "
         f"size={main_model.get('size') or ('按比例映射' if provider == 'tuzi' else '不适用')}"
     )
@@ -130,11 +130,11 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
         "模型参数: "
         f"{image_model.get('name')} | "
         f"aspect_ratio={image_model.get('aspect_ratio')} | "
-        f"quality={image_model.get('quality')} | "
+        f"quality={image_model.get('quality') if provider == 'mxapi' else '平台默认（未发送）'} | "
         f"resolution={image_model.get('resolution')} | "
         f"size={image_model.get('size') or ('按比例映射' if provider == 'tuzi' else '不适用')}"
     )
-    print(f"图片并发: {execution.get('image_concurrency', execution.get('concurrency', 1))}")
+    print(f"图片并发: {execution.get('image_concurrency', 1)}")
     print(f"下载目录: {paths['download_dir']}")
     print(f"图片结果: {paths['image_excel']}")
 
@@ -155,7 +155,7 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     print(f"OSS Endpoint: {endpoint}")
     print(f"OSS对象路径模板: {full_key_template}")
     print(f"overwrite: {oss.get('overwrite')}")
-    print(f"上传并发: {execution.get('oss_concurrency', execution.get('concurrency', 1))} | batch_size: {execution.get('oss_batch_size')}")
+    print(f"上传并发: {execution.get('oss_concurrency', 1)}")
     print(f"上传结果: {paths['oss_excel']}")
 
     print("\n--- 06 最终图片结果表 ---")
@@ -185,8 +185,7 @@ def count_input_rows() -> int:
     config = apply_batch_to_prompt_config(config)
     if not Path(config.input_excel).exists():
         return 0
-    validate_required_columns(config)
-    return sum(1 for _, row in read_excel_rows(config.input_excel, config.sheet_name) if not _is_empty_row(row))
+    return sum(1 for _, row in read_validated_rows(config) if not _is_empty_row(row))
 
 
 def read_json(path: str | Path) -> dict[str, Any]:

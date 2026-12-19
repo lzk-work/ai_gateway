@@ -14,9 +14,8 @@ from ai_gateway.subtasks.walmart_get_pic_prompt import (
     collect_reference_images,
     load_config,
     precheck_task,
-    read_excel_rows,
+    read_validated_rows,
     run,
-    validate_required_columns,
 )
 
 
@@ -28,7 +27,7 @@ def main() -> None:
     print("\n=== 01 生成提示词任务 ===")
     config = apply_batch_to_prompt_config(load_stage_config(GET_PROMPT_CONFIG, load_config))
     print_batch_info()
-    print(f"副图参考数量(buzz_sub_image_count): {config.sub_image_count}")
+    print(f"文本模型额外参考副图数量(text_reference_image_count): {config.sub_image_count}")
     if args.dry_run:
         preview(config)
         return
@@ -42,8 +41,7 @@ def preview(config) -> None:
         print(f"Excel 不存在: {config.input_excel}")
         print("请确认 stages/get_pic_prompt/config.json 中的 input.excel_path 是否指向当前批次入参文件。")
         return
-    validate_required_columns(config)
-    all_rows = read_excel_rows(config.input_excel, config.sheet_name)
+    all_rows = read_validated_rows(config)
     rows = [(row_number, row) for row_number, row in all_rows if not _is_empty_row(row)]
     template = Path(config.prompt_template_path).read_text(encoding="utf-8-sig")
     passed = 0
@@ -70,7 +68,7 @@ def preview(config) -> None:
     print(f"Excel: {config.input_excel}")
     print(f"Sheet: {config.sheet_name or 'active'}")
     print(f"有效数据行: {len(rows)} | 预检通过: {passed} | 预检失败: {failed}")
-    print(f"副图参考数量(buzz_sub_image_count): {config.sub_image_count}")
+    print(f"文本模型额外参考副图数量(text_reference_image_count): {config.sub_image_count}")
     print(f"输出位置: {config.output_path}")
     if samples:
         print("样例:")

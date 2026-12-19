@@ -50,7 +50,7 @@ def main() -> None:
     execution = task_execution()
     config = apply_batch_to_image_config(load_stage_config(GENERATE_IMAGES_CONFIG, load_config))
     config.max_records = execution.get("max_records")
-    config.concurrency = execution.get("image_concurrency", execution.get("concurrency", 1))
+    config.concurrency = execution.get("image_concurrency", 1)
     records = run(config)
     success_count = sum(1 for item in records if item.status == "success")
     blocked_count = sum(1 for item in records if item.status == "blocked")
@@ -74,7 +74,7 @@ def preview() -> None:
     config = load_stage_config(GENERATE_IMAGES_CONFIG, load_config)
     config = apply_batch_to_image_config(config)
     config.max_records = execution.get("max_records")
-    config.concurrency = execution.get("image_concurrency", execution.get("concurrency", 1))
+    config.concurrency = execution.get("image_concurrency", 1)
     input_path = Path(config.input_excel_path)
     if not input_path.exists():
         print(f"图片入参 Excel 不存在: {input_path}")

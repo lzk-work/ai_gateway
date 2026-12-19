@@ -17,7 +17,7 @@
   ├─ 01 组装每个 SKU 的多模态提示词任务
   ├─ 02 调用所选文本模型平台，生成并校验 6 张副图方案
   ├─ 03b 用固定提示词调用选定生图平台，生成 1 张优化主图
-  ├─ 03 根据 BUZZ 方案调用选定生图平台，生成 6 张副图
+  ├─ 03 根据文本模型方案调用选定生图平台，按目标数生成副图
   ├─ 05b 上传生成主图到阿里云 OSS
   ├─ 05 上传生成副图到阿里云 OSS
   └─ 06 生成副图结果表
@@ -32,7 +32,7 @@
 | 文件 | 作用 | 是否包含在总流程 |
 | --- | --- | --- |
 | `00_full_workflow.py` | 按根配置开关串联各阶段，并按 scheduler 周期续跑 | 是 |
-| `01_generate_prompt_tasks.py` | Excel 转 BUZZ 任务 JSONL | 是 |
+| `01_generate_prompt_tasks.py` | Excel 转文本模型任务 JSONL | 是 |
 | `02_call_prompt_model.py` | 调用所选文本平台并校验 6 项 `image_plan` | 是 |
 | `03b_generate_main_images.py` | 构造并生成优化主图 | 是 |
 | `03_generate_and_download_images.py` | 构造并生成 6 张副图 | 是 |
@@ -52,24 +52,26 @@
 
 - `input.excel_path`、`input.sheet_name`：本批输入；Excel 文件名决定批次名。
 - `execution.max_records`：每次最多处理的未成功 SKU 数。
-- `execution.concurrency`：BUZZ 并发。
-- `execution.image_concurrency`：MXAPI 主图和副图并发。
+- `execution.text_concurrency`：所选文本模型并发。
+- `execution.image_concurrency`：所选生图平台的主图和副图并发。
 - `execution.oss_concurrency`：OSS 上传并发。
 - `execution.preflight_model`：正式调用文本模型前查询所选网关的 `/v1/models`。
-- `workflow.buzz_sub_image_count`：除主图外，最多带给 BUZZ 的副图参考数量；当前为 4。
+- `workflow.text_reference_image_count`：除主图外，最多带给所选文本模型的参考副图数量；当前为 4。
 - `image_selection.desired_count`：最终副图目标数；当前为 5。
-- `scheduler.interval_seconds`：整轮重试间隔；当前 10800 秒（3 小时）。
+- `scheduler.interval_seconds`：整轮重试间隔，以总配置中的秒数为准。
 - `scheduler.enabled`：是否在一轮结束后自动等待并从 01 重新开始；`max_cycles=null` 表示不限制轮数。
 - oss.key_template：主图和副图共用的 OSS 对象 key 规则；无效的 oss.prefix 已删除。
 
 模型参数以阶段配置为准：
 
-- BUZZ 首选模型：`gpt-5.6-luna`；候选模型：`gpt-5.4`；`stream=false`；`max_tokens=12000`。
-- MXAPI 模型：`gpt-image-2`；`1:1`、`low`、`1K`。
+- 文本模型网关、模型和接口模式由 `stages/call_prompt_model/config.json` 指定。
+- 生图平台由总配置 `image_provider` 指定，主图和副图模型分别由对应阶段配置指定。
 
 根配置中的所有流程开关当前均为 true。正式运行会调用所选文本平台、生图平台和 OSS，消耗额度/产生上传；执行前应先运行 --dry-run。
 
 ## 输入 Excel
+
+同一批次内 `SKU` 是产品唯一业务标识，不能为空且必须唯一。程序在第 01 阶段正式执行和 `--dry-run` 预览时，按去除首尾空格且忽略大小写的方式完成一次源头校验；发现空值或重复会列出 Excel 行号，并在生成任务或发起付费 API 请求前停止。通过校验后，每个 SKU 只生成一个唯一 `task_id`。第 02 阶段只按 `task_id` 管理任务和断点续跑，不再使用 SKU 进行第二套隐式去重。
 
 默认 Sheet 为 `Sheet1`。01 阶段至少需要：
 
@@ -78,7 +80,7 @@
 - `五点`
 - `主图`
 
-还支持 `副图参考1` 到 `副图参考10`。实际最多取多少张由 `workflow.buzz_sub_image_count` 控制；当前取 4 张，加上主图后每个 BUZZ 任务最多携带 5 张图片。阶段限制 `max_images_per_task=11` 为主图加最多 10 张副图参考预留。
+还支持 `副图参考1` 到 `副图参考10`。实际最多取多少张由 `workflow.text_reference_image_count` 控制；当前取 4 张，加上主图后每个文本模型任务最多携带 5 张图片。阶段限制 `max_images_per_task=11` 为主图加最多 10 张副图参考预留。如需覆盖阶段默认参考副图列，可通过 `workflow.text_reference_image_columns` 指定列名列表。
 
 ## 批次与输出
 

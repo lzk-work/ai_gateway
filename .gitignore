@@ -17,3 +17,7 @@ exports/
 
 # Subtask-local query and benchmark outputs
 subtasks/*/scripts/output/
+
+# Local supplier query credentials and exported data
+subtasks/text_to_text/tasks/frontend_supplier_consistency/get_data/supplier_spec_export.toml
+subtasks/text_to_text/tasks/frontend_supplier_consistency/get_data/output/

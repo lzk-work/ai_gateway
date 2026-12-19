@@ -26,7 +26,7 @@ class WalmartPromptConfig:
     title_column: str = "标题"
     bullet_column: str = "五点"
     image_columns: list[str] = field(default_factory=lambda: ["主图"])
-    # 副图参考列（可选，最多 10 个，如「副图参考1」…「副图参考10」）。BUZZ 调用时在主图之外，
+    # 副图参考列（可选，最多 10 个，如「副图参考1」…「副图参考10」）。文本模型调用时在主图之外，
     # 额外把前 sub_image_count 张非空的副图参考图作为参考图传给模型（n 由参数配置）。
     sub_reference_columns: list[str] = field(default_factory=list)
     sub_image_count: int = 0
@@ -98,7 +98,7 @@ def collect_reference_images(
     sub_reference_columns: list[str],
     sub_image_count: int,
 ) -> list[str]:
-    """收集 BUZZ 参考图 URL：先主图列（image_columns），再追加前 sub_image_count 张非空的副图参考列。
+    """收集文本模型参考图 URL：先主图列（image_columns），再追加前 sub_image_count 张非空的副图参考列。
 
     副图参考列可选、可不全：某 SKU 副图参考不足 n 张时，用实际有的即可，不报错。
     顺序保证主图在前，副图参考按列顺序（副图参考1、副图参考2…）在后。
@@ -119,8 +119,7 @@ def collect_reference_images(
 
 
 def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
-    validate_required_columns(config)
-    rows = read_excel_rows(config.input_excel, config.sheet_name)
+    rows = read_validated_rows(config)
     template = Path(config.prompt_template_path).read_text(encoding="utf-8-sig")
     placeholders = list_placeholders(template)
     records: list[WalmartPromptRecord] = []
@@ -193,6 +192,51 @@ def run(config: WalmartPromptConfig) -> list[WalmartPromptRecord]:
 
     write_records(records, config.output_path)
     return records
+
+
+def validate_unique_skus(
+    rows: list[tuple[int, dict[str, Any]]],
+    config: WalmartPromptConfig,
+) -> None:
+    """Reject duplicate business SKUs before any task or paid request is created.
+
+    Downstream artifacts use SKU as a business key and as part of a Windows
+    filename.  Comparison is therefore whitespace-trimmed and case-insensitive.
+    Fully empty rows are ignored. A non-empty business row must have a SKU.
+    """
+    occurrences: dict[str, list[tuple[int, str]]] = {}
+    missing_rows: list[int] = []
+    for row_number, row in rows:
+        if _is_empty_row(row):
+            continue
+        raw_sku = row.get(config.task_id_column)
+        sku = str(raw_sku).strip() if raw_sku is not None else ""
+        if not sku:
+            missing_rows.append(row_number)
+            continue
+        occurrences.setdefault(sku.casefold(), []).append((row_number, sku))
+
+    duplicates = [items for items in occurrences.values() if len(items) > 1]
+    if not missing_rows and not duplicates:
+        return
+    problems: list[str] = []
+    if missing_rows:
+        problems.append("SKU为空，Excel行=" + ",".join(map(str, missing_rows)))
+    problems.extend(
+        f"SKU={items[0][1]!r}，Excel行={','.join(str(row_number) for row_number, _ in items)}"
+        for items in duplicates
+    )
+    raise RuntimeError(
+        "Excel SKU 唯一性校验失败，已停止生成任务: " + "; ".join(problems)
+    )
+
+
+def read_validated_rows(config: WalmartPromptConfig) -> list[tuple[int, dict[str, Any]]]:
+    """Single input boundary used by execution, previews, and summaries."""
+    validate_required_columns(config)
+    rows = read_excel_rows(config.input_excel, config.sheet_name)
+    validate_unique_skus(rows, config)
+    return rows
 
 
 def validate_required_columns(config: WalmartPromptConfig) -> None:

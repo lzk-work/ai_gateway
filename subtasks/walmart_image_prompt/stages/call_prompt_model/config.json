@@ -3,14 +3,12 @@
   "description": "业务任务 walmart_image_prompt 的第二阶段：读取第一阶段生成的任务，调用所选 OpenAI 兼容网关，校验 JSON，并写出 JSONL 与 Excel 结果。",
   "execution": {
     "gateway": {
-      "name": "tuzi_text"
+      "name": "gptzzz"
     },
     "model": {
-      "name": "gpt-6.1-terra",
-      "api_mode": "responses",
-      "candidates": [
-        "gpt-6-luna"
-      ],
+      "name": "gpt-6-luna",
+      "api_mode": "chat_completions",
+      "candidates": [],
       "refresh_on_error": false,
       "stream": false,
       "max_tokens": 12000,
@@ -22,7 +20,7 @@
     "retry_delay_seconds": 30
   },
   "limits": {
-    "request_start_interval_seconds": 2
+    "request_start_interval_seconds": 1
   },
   "resume": {
     "skip_success": true

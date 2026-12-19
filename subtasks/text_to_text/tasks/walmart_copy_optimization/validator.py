@@ -4,7 +4,19 @@ import re
 from typing import Any
 
 
-SUCCESS_FIELDS = [
+# 旧类目模板（False Nails / Hot-Air Brushes / Christmas Socks）输出含 title_en；
+# 货源信息模板输出不含 title_en。两种字段顺序都合法。
+SUCCESS_FIELDS_WITH_TITLE = [
+    "status",
+    "title_en",
+    "product_description",
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+]
+SUCCESS_FIELDS_WITHOUT_TITLE = [
     "status",
     "product_description",
     "feature_1",
@@ -44,7 +56,8 @@ def validate(source: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
 
     if status != "success":
         raise ValueError("status只能为success或fail")
-    if list(parsed) != SUCCESS_FIELDS:
+    fields = list(parsed)
+    if fields not in (SUCCESS_FIELDS_WITH_TITLE, SUCCESS_FIELDS_WITHOUT_TITLE):
         raise ValueError("success响应字段名称或顺序不符合提示词要求")
 
     paragraphs = parsed["product_description"]
@@ -54,10 +67,13 @@ def validate(source: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
         _validate_generated_text(value, f"product_description[{index}]")
         for index, value in enumerate(paragraphs, start=1)
     ]
-    result: dict[str, Any] = {
-        "status": "success",
-        "product_description": "\n\n".join(clean_paragraphs),
-    }
+    result: dict[str, Any] = {"status": "success"}
+    if fields == SUCCESS_FIELDS_WITH_TITLE:
+        title_en = _validate_generated_text(parsed["title_en"], "title_en")
+        if len(title_en) > 200:
+            raise ValueError("title_en不得超过200个字符")
+        result["title_en"] = title_en
+    result["product_description"] = "\n\n".join(clean_paragraphs)
     for field in FEATURE_FIELDS:
         result[field] = _validate_generated_text(parsed[field], field)
     return result

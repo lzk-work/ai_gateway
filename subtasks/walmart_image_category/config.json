@@ -38,14 +38,14 @@
                        "max_cycles":  null
                    },
     "workflow":  {
-                     "buzz_sub_image_count":  4,
-                     "image_sub_reference_count":  4,
+                     "text_reference_image_count":  5,
+                     "sub_image_reference_count":  5,
                      "generate_prompt_tasks":  true,
                      "call_prompt_model":  true,
                      "generate_main_image":  true,
-                     "upload_main_image":  true,
+                     "upload_main_image":  false,
                      "generate_and_download_images":  true,
-                     "upload_oss":  true,
+                     "upload_oss":  false,
                      "build_final_result":  true
                  }
 }

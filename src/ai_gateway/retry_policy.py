@@ -47,6 +47,15 @@ HTTP_STATUS_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# ``requests.raise_for_status`` formats errors as, for example,
+# ``503 Server Error`` rather than ``HTTP 503``. Match only a status followed
+# by a known HTTP error phrase so digits inside opaque request IDs remain inert.
+REQUESTS_HTTP_STATUS_PATTERN = re.compile(
+    r"\b([1-5]\d{2})\s+(?:client\s+error|server\s+error|service\s+unavailable|"
+    r"bad\s+gateway|gateway\s+timeout)\b",
+    re.IGNORECASE,
+)
+
 
 def gateway_max_attempts(gateway) -> int:
     """Single contract: max_retries is additional retries, excluding the first call."""
@@ -65,6 +74,8 @@ def is_retryable_error(error_code: str | None, error_message: str | None) -> boo
     # for strings such as "400" or "403" also matches opaque request IDs and
     # can turn a retryable 5xx response into a permanent failure.
     status_match = HTTP_STATUS_PATTERN.search(text)
+    if status_match is None:
+        status_match = REQUESTS_HTTP_STATUS_PATTERN.search(text)
     status = int(status_match.group(1)) if status_match else None
     if status is None:
         code_text = str(error_code or "").strip()

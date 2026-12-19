@@ -1,4 +1,10 @@
 {
+  "commands": {
+    "dry_run": "python .\\subtasks\\text_to_text\\run.py --task prohibited_compliance_review --dry-run",
+    "run": "python .\\subtasks\\text_to_text\\run.py --task prohibited_compliance_review",
+    "resume": "python .\\subtasks\\text_to_text\\run.py --task prohibited_compliance_review --latest",
+    "retry_failed": "python .\\subtasks\\text_to_text\\run.py --task prohibited_compliance_review --latest --retry-failed"
+  },
   "task": {
     "name": "prohibited_compliance_review",
     "version": "1.0.0",
@@ -6,7 +12,7 @@
   },
   "input": {
     "type": "excel",
-    "default_path": "input/禁售合规入参261115-1.xlsx",
+    "default_path": "input/禁售合规入参261119.xlsx",
     "sheet_name": null,
     "header_row": 1,
     "required_placeholders": ["SKU", "标题", "描述", "五点"],
@@ -17,7 +23,7 @@
     "template": "prompt.txt"
   },
   "gateway": {
-    "name": "tuzi_text",
+    "name": "gptzzz",
     "model": "gpt-6-luna",
     "max_tokens": 2000,
     "temperature": 0.1,

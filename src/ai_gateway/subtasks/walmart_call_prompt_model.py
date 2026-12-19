@@ -290,6 +290,7 @@ def run(config: WalmartCallPromptModelConfig) -> list[ModelCallRecord]:
     )
 
     source_tasks = read_jsonl(config.input_path)
+    validate_unique_task_ids(source_tasks)
     existing_rows = read_jsonl_if_exists(config.output_path)
     existing_rows, recovered_count = recover_valid_full_outputs(
         existing_rows,
@@ -303,12 +304,10 @@ def run(config: WalmartCallPromptModelConfig) -> list[ModelCallRecord]:
         existing_rows = read_jsonl_if_exists(config.output_path)
         safe_print(f"恢复已落盘但未汇总的有效结果: {recovered_count} 条")
     completed_task_ids = completed_ids(existing_rows) if config.skip_success else set()
-    completed_skus = completed_sku_ids(existing_rows) if config.skip_success else set()
     pending_tasks = [
         source_task
         for source_task in source_tasks
         if source_task_id(source_task) not in completed_task_ids
-        and source_task_sku(source_task) not in completed_skus
     ]
     skipped_count = len(source_tasks) - len(pending_tasks)
     if config.max_records and config.max_records > 0:
@@ -531,15 +530,29 @@ def completed_ids(rows: list[dict[str, Any]]) -> set[str]:
     return ids
 
 
-def completed_sku_ids(rows: list[dict[str, Any]]) -> set[str]:
-    skus: set[str] = set()
-    for row in rows:
-        if not is_completed_row(row):
-            continue
-        sku = row.get("sku")
-        if sku:
-            skus.add(str(sku))
-    return skus
+def validate_unique_task_ids(source_tasks: list[dict[str, Any]]) -> None:
+    """Enforce the task-file identity contract before model execution."""
+    task_rows: dict[str, list[int]] = {}
+    missing_rows: list[int] = []
+    for position, source_task in enumerate(source_tasks, start=1):
+        task_id = source_task_id(source_task).strip()
+        if task_id:
+            task_rows.setdefault(task_id, []).append(position)
+        else:
+            missing_rows.append(position)
+
+    duplicate_tasks = {key: rows for key, rows in task_rows.items() if len(rows) > 1}
+    if not missing_rows and not duplicate_tasks:
+        return
+
+    details = (["task_id为空，任务行 " + ",".join(map(str, missing_rows))] if missing_rows else []) + [
+        f"task_id={task_id!r} 位于任务行 {','.join(map(str, rows))}"
+        for task_id, rows in duplicate_tasks.items()
+    ]
+    raise RuntimeError(
+        "提示词任务 task_id 唯一性校验失败，已停止文本模型调用: "
+        + "; ".join(details)
+    )
 
 
 def is_completed_row(row: dict[str, Any]) -> bool:

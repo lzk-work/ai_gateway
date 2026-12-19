@@ -34,7 +34,7 @@ gateways:
     # 客户端会自动拼接 /v1/chat/completions 或 /v1/responses。
     type: openai
     base_url: https://gptzzz.ai
-    api_key_env: GPTZZZ_API_KEY
+    api_key_env: GPTZZZ_API_KEY_LZK
     auth_header: Authorization
     timeout_seconds: 360
     max_retries: 2
@@ -42,7 +42,7 @@ gateways:
     # GPTZZZ 国内加速线路，账号/Key/余额/模型与主站相同。
     type: openai
     base_url: https://cn.gptzzz.ai
-    api_key_env: GPTZZZ_API_KEY
+    api_key_env: GPTZZZ_API_KEY_LZK
     auth_header: Authorization
     timeout_seconds: 360
     max_retries: 2

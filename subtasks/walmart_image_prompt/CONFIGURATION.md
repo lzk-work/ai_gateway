@@ -8,8 +8,8 @@
 |---|---|
 | 主图、副图统一平台 | [业务总配置](config.json) 的 image_provider |
 | 源 Excel、源 Sheet | 总配置 input |
-| 阶段开关、BUZZ 参考副图数量 | 总配置 workflow |
-| SKU 上限、BUZZ/生图/OSS 并发 | 总配置 execution |
+| 阶段开关、文本模型参考副图数量 | 总配置 workflow |
+| SKU 上限、文本模型/生图/OSS 并发 | 总配置 execution（text_concurrency、image_concurrency、oss_concurrency） |
 | 整轮重试开关、间隔、轮数上限 | 总配置 scheduler |
 | 副图类型顺序、目标数量 | 总配置 image_selection |
 | 每张图片明确失败后的重新生成上限 | 总配置 image_generation.max_regenerations_per_image |
@@ -35,7 +35,7 @@
 
 两者使用同一平台，但提示词来源和列映射不同，且可以分别设置模型参数、等待时间、下载重试。主图使用固定提示词，副图使用 BUZZ 的 image_plan，因此不合并为一个阶段。
 
-对兔子，execution.model.size 可显式指定输出尺寸；没有 size 时，由 aspect_ratio 与 resolution=1K 映射。对 MXAPI，仍使用 aspect_ratio、quality、resolution，模型由端点体现。具体差异见 [兔子](../../gateways/TUZI/README.md) 和 [MXAPI](../../gateways/MXAPI/README.md)。
+对兔子，execution.model.size 可显式指定输出尺寸；没有 size 时，由 aspect_ratio 与 resolution=1K 映射。当前兔子 multipart 请求不发送 quality，由平台决定质量；保留该参数供 MXAPI 切换使用。对 MXAPI，仍使用 aspect_ratio、quality、resolution，模型由端点体现。具体差异见 [兔子](../../gateways/TUZI/README.md) 和 [MXAPI](../../gateways/MXAPI/README.md)。
 
 ## 已删除的歧义配置
 
@@ -56,7 +56,7 @@
 
 重试次数统一，不代表所有错误都强制重试或三个协议返回相同。BUZZ 保留错误分类及协议兼容回退，图片生成保留任务 ID 续查。上限按执行器的一次调用周期计算；用户重新续跑会重新获得预算，BUZZ 一轮内的协议兼容回退不属于新增重试轮次。图片下载、OSS 上传和已确认任务失败后的业务重提不与 API 提交重试混为一谈。
 - 副图入参 image_count 在没有启用 image_selection 时作为全量模式数量；启用选图时按类型候选及目标数处理。
-- 上传 limits.batch_size 仍有效；可选的总配置 execution.oss_batch_size 会统一覆盖两个阶段。
+- 上传按 execution.oss_concurrency 控制并发。原 limits.batch_size 和 execution.oss_batch_size 未参与实际分批，已从本任务配置与入口移除。
 - configs/models.yaml 是共享模型注册表，不是本业务生图参数入口，不应为本业务清理而删除其他调用方需要的注册信息。
 
 ## 运行与兼容
