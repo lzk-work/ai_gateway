@@ -1,1394 +1,1394 @@
 {
   "3D Glasses": {
     "directory": "3d_glasses",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "3D Printers": {
     "directory": "3d_printers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Analog-to-Digital Converters": {
     "directory": "analog_to_digital_converters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Answering Machines & Caller ID": {
     "directory": "answering_machines_caller_id",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Antenna Mounts & Brackets": {
     "directory": "antenna_mounts_brackets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Antennas": {
     "directory": "antennas",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Arcade Game Systems": {
     "directory": "arcade_game_systems",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Armband Phone Cases": {
     "directory": "armband_phone_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Audio & Video Receivers": {
     "directory": "audio_video_receivers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Audio Conferencing Phones": {
     "directory": "audio_conferencing_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Audio Power Amplifiers": {
     "directory": "audio_power_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Audio Turntables": {
     "directory": "audio_turntables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Audio/Video Cables": {
     "directory": "audio_video_cables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Barcode Scanners": {
     "directory": "barcode_scanners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Battery Backups": {
     "directory": "battery_backups",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Battery Holders": {
     "directory": "battery_holders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Battery Size Converters": {
     "directory": "battery_size_converters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Battery Storage Cases": {
     "directory": "battery_storage_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Battery Testers": {
     "directory": "battery_testers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Binoculars": {
     "directory": "binoculars",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Binoculars Cases": {
     "directory": "binoculars_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Blank Audio Tapes": {
     "directory": "blank_audio_tapes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Blank Video Tapes": {
     "directory": "blank_video_tapes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Blu Ray & DVD Players": {
     "directory": "blu_ray_dvd_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Boomboxes": {
     "directory": "boomboxes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Button Cell Batteries": {
     "directory": "button_cell_batteries",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable Connectors": {
     "directory": "cable_connectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable Covers": {
     "directory": "cable_covers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable Organizers": {
     "directory": "cable_organizers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable Splitters": {
     "directory": "cable_splitters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable Tie Guns": {
     "directory": "cable_tie_guns",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cable TV Boxes": {
     "directory": "cable_tv_boxes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Capacitors": {
     "directory": "capacitors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Car Mounts": {
     "directory": "car_mounts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cassette Tape Head Cleaners": {
     "directory": "cassette_tape_head_cleaners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "CB Radios & Scanners": {
     "directory": "cb_radios_scanners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "CD Players": {
     "directory": "cd_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phone Cases": {
     "directory": "cell_phone_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phone Parts": {
     "directory": "cell_phone_parts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phone Radiation Guards": {
     "directory": "cell_phone_radiation_guards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phone Signal Boosters": {
     "directory": "cell_phone_signal_boosters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phone Tool Kits": {
     "directory": "cell_phone_tool_kits",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Phones": {
     "directory": "cell_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cell Service Prepaid Refills": {
     "directory": "cell_service_prepaid_refills",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Collimation Tools": {
     "directory": "collimation_tools",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Compact Stereos": {
     "directory": "compact_stereos",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Compressed Air Dusters": {
     "directory": "compressed_air_dusters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Cables": {
     "directory": "computer_cables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Cases": {
     "directory": "computer_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Cooling": {
     "directory": "computer_cooling",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Keyboard & Mouse Sets": {
     "directory": "computer_keyboard_mouse_sets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Keyboard Trays": {
     "directory": "computer_keyboard_trays",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Keyboards": {
     "directory": "computer_keyboards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Mice": {
     "directory": "computer_mice",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Monitor Covers": {
     "directory": "computer_monitor_covers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Monitors": {
     "directory": "computer_monitors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Patch Panels": {
     "directory": "computer_patch_panels",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Port Cards": {
     "directory": "computer_port_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Power Supplies": {
     "directory": "computer_power_supplies",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Rack Hardware & Accessories": {
     "directory": "computer_rack_hardware_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Racks & Mounts": {
     "directory": "computer_racks_mounts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Replacement Parts": {
     "directory": "computer_replacement_parts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Scanners": {
     "directory": "computer_scanners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Servers": {
     "directory": "computer_servers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Speakers": {
     "directory": "computer_speakers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer System Testers": {
     "directory": "computer_system_testers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Tape Drives": {
     "directory": "computer_tape_drives",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Computer Video Cards": {
     "directory": "computer_video_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Copiers": {
     "directory": "copiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Corded Phones": {
     "directory": "corded_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Corded/Cordless Phone Combos": {
     "directory": "corded_cordless_phone_combos",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Cordless Phones": {
     "directory": "cordless_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Counter-Surveillance & Debugging Equipment": {
     "directory": "counter_surveillance_debugging_equipment",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Crypto Hardware Wallets": {
     "directory": "crypto_hardware_wallets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Data Backup Media": {
     "directory": "data_backup_media",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "DC-to-DC Converters": {
     "directory": "dc_to_dc_converters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Decade Boxes": {
     "directory": "decade_boxes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Desktop Computers": {
     "directory": "desktop_computers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Device-Specific Electronics Batteries": {
     "directory": "device_specific_electronics_batteries",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Device-Specific Electronics Chargers": {
     "directory": "device_specific_electronics_chargers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Audio Players": {
     "directory": "digital_audio_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Disc Cleaners": {
     "directory": "digital_disc_cleaners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Disc Title Printers": {
     "directory": "digital_disc_title_printers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Microscopes": {
     "directory": "digital_microscopes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Pens": {
     "directory": "digital_pens",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Photo Frames": {
     "directory": "digital_photo_frames",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital Video Recorders": {
     "directory": "digital_video_recorders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Digital-to-Analog Converters": {
     "directory": "digital_to_analog_converters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Diodes": {
     "directory": "diodes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Disc & Tape Storage": {
     "directory": "disc_tape_storage",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Disc Repairers": {
     "directory": "disc_repairers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Disk Arrays": {
     "directory": "disk_arrays",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Distribution Amplifiers": {
     "directory": "distribution_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Drive Bay Caddies": {
     "directory": "drive_bay_caddies",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Dummy Cell Phones": {
     "directory": "dummy_cell_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "DVD/VCR Player Combos": {
     "directory": "dvd_vcr_player_combos",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "E-Book Readers": {
     "directory": "e_book_readers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Earbud Covers": {
     "directory": "earbud_covers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Earbud Straps": {
     "directory": "earbud_straps",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Earbud Tips": {
     "directory": "earbud_tips",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electromagnets": {
     "directory": "electromagnets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electron Microscopes": {
     "directory": "electron_microscopes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronic Dictionaries & Translators": {
     "directory": "electronic_dictionaries_translators",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronic Oscillators": {
     "directory": "electronic_oscillators",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronic Touchpads": {
     "directory": "electronic_touchpads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Carrying Cases": {
     "directory": "electronics_carrying_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Cleaning Brushes": {
     "directory": "electronics_cleaning_brushes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Cleaning Cloths": {
     "directory": "electronics_cleaning_cloths",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Cleaning Kits": {
     "directory": "electronics_cleaning_kits",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Docks & Cradles": {
     "directory": "electronics_docks_cradles",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Film Protectors": {
     "directory": "electronics_film_protectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Hand Straps": {
     "directory": "electronics_hand_straps",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Port Dust Covers": {
     "directory": "electronics_port_dust_covers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Repair Suction Screen Removers": {
     "directory": "electronics_repair_suction_screen_removers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Electronics Stands": {
     "directory": "electronics_stands",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Equalizers": {
     "directory": "equalizers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Fax Machines": {
     "directory": "fax_machines",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Fingerprint Readers": {
     "directory": "fingerprint_readers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Flash Drives": {
     "directory": "flash_drives",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Flash Memory": {
     "directory": "flash_memory",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Floppy Disk Drives": {
     "directory": "floppy_disk_drives",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Floppy Disks": {
     "directory": "floppy_disks",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "FM Transmitters": {
     "directory": "fm_transmitters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "General Purpose Batteries": {
     "directory": "general_purpose_batteries",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "General Purpose Battery Chargers": {
     "directory": "general_purpose_battery_chargers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "GPS Antennas": {
     "directory": "gps_antennas",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "GPS Chartplotters": {
     "directory": "gps_chartplotters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "GPS Devices": {
     "directory": "gps_devices",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "GPS Software": {
     "directory": "gps_software",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Graphics Tablets": {
     "directory": "graphics_tablets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Ham Radio Amplifiers": {
     "directory": "ham_radio_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Ham Radio Power Supplies": {
     "directory": "ham_radio_power_supplies",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Ham Radio Receivers": {
     "directory": "ham_radio_receivers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Ham Radio Transceivers": {
     "directory": "ham_radio_transceivers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Ham Radio Transmitters": {
     "directory": "ham_radio_transmitters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Hard Drives": {
     "directory": "hard_drives",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headphone Amplifiers": {
     "directory": "headphone_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headphone Cases": {
     "directory": "headphone_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headphone Cord Winders": {
     "directory": "headphone_cord_winders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headphones": {
     "directory": "headphones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headset Adapters": {
     "directory": "headset_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Headsets": {
     "directory": "headsets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Home Assistants": {
     "directory": "home_assistants",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Home Speakers & Subwoofers": {
     "directory": "home_speakers_subwoofers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Home Theater Systems": {
     "directory": "home_theater_systems",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Inductors": {
     "directory": "inductors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Intercoms": {
     "directory": "intercoms",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Jukeboxes": {
     "directory": "jukeboxes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Karaoke Song Cartridges": {
     "directory": "karaoke_song_cartridges",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Keyboard Protectors": {
     "directory": "keyboard_protectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "KVM Switches": {
     "directory": "kvm_switches",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Computers": {
     "directory": "laptop_computers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Cooling Pads": {
     "directory": "laptop_cooling_pads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Docking Stations": {
     "directory": "laptop_docking_stations",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Replacement Keyboards": {
     "directory": "laptop_replacement_keyboards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Replacement Screens": {
     "directory": "laptop_replacement_screens",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Security Locks": {
     "directory": "laptop_security_locks",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Laptop Shells": {
     "directory": "laptop_shells",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Line Conditioners": {
     "directory": "line_conditioners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Loupes": {
     "directory": "loupes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Magnetic Stripe Readers": {
     "directory": "magnetic_stripe_readers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Magnifying Glasses": {
     "directory": "magnifying_glasses",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Marine Radios": {
     "directory": "marine_radios",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Media Duplicators": {
     "directory": "media_duplicators",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Memory Card Adapters": {
     "directory": "memory_card_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Memory Card Holders": {
     "directory": "memory_card_holders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Memory Card Readers": {
     "directory": "memory_card_readers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microcontrollers": {
     "directory": "microcontrollers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Blank Slides": {
     "directory": "microscope_blank_slides",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Cases": {
     "directory": "microscope_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Eyepiece Cameras": {
     "directory": "microscope_eyepiece_cameras",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Eyepieces": {
     "directory": "microscope_eyepieces",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Mechanical Stages": {
     "directory": "microscope_mechanical_stages",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Parts": {
     "directory": "microscope_parts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Prepared Slides": {
     "directory": "microscope_prepared_slides",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Slide Cover Slips": {
     "directory": "microscope_slide_cover_slips",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Microscope Slide Holders": {
     "directory": "microscope_slide_holders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Mini Projectors": {
     "directory": "mini_projectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "MiniDisc Players": {
     "directory": "minidisc_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Modems": {
     "directory": "modems",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Monoculars": {
     "directory": "monoculars",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Morse Code Keyers": {
     "directory": "morse_code_keyers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Motherboard & CPU Combos": {
     "directory": "motherboard_cpu_combos",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Motherboards": {
     "directory": "motherboards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Mouse Pads": {
     "directory": "mouse_pads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Multimedia Projectors": {
     "directory": "multimedia_projectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Adapters": {
     "directory": "network_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Cables": {
     "directory": "network_cables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Cards": {
     "directory": "network_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Hubs": {
     "directory": "network_hubs",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Router Memory": {
     "directory": "network_router_memory",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Routers": {
     "directory": "network_routers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Security Devices": {
     "directory": "network_security_devices",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Switch Modules": {
     "directory": "network_switch_modules",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Switches": {
     "directory": "network_switches",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network Testers": {
     "directory": "network_testers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Network-Attached Storage Servers": {
     "directory": "network_attached_storage_servers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Networking Load Balancers": {
     "directory": "networking_load_balancers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Night Vision Goggles": {
     "directory": "night_vision_goggles",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Op Amps": {
     "directory": "op_amps",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Opera Glasses": {
     "directory": "opera_glasses",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Optical Disk Drives": {
     "directory": "optical_disk_drives",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Optical Lens Cleaners": {
     "directory": "optical_lens_cleaners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Optical Recording Media": {
     "directory": "optical_recording_media",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Optics Cases": {
     "directory": "optics_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Cell Phone Accessories": {
     "directory": "other_cell_phone_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Computer Accessories": {
     "directory": "other_computer_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Electronic Components & Accessories": {
     "directory": "other_electronic_components_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Home Audio Accessories": {
     "directory": "other_home_audio_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Microscope Accessories": {
     "directory": "other_microscope_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Optics Accessories": {
     "directory": "other_optics_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other Projector Accessories": {
     "directory": "other_projector_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Other TV & Video Accessories": {
     "directory": "other_tv_video_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Overhead Projectors": {
     "directory": "overhead_projectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Pagers": {
     "directory": "pagers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "PBX Phone Systems": {
     "directory": "pbx_phone_systems",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "PDAs": {
     "directory": "pdas",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Permanent Magnets": {
     "directory": "permanent_magnets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Personal Alarms": {
     "directory": "personal_alarms",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Phone Amplifiers": {
     "directory": "phone_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Phone Grips": {
     "directory": "phone_grips",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Phone Jacks": {
     "directory": "phone_jacks",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Phone Shoulder Rests": {
     "directory": "phone_shoulder_rests",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Photo Printers": {
     "directory": "photo_printers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Portable Blu Ray & DVD Players": {
     "directory": "portable_blu_ray_dvd_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Portable Power Packs": {
     "directory": "portable_power_packs",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Portable Radios": {
     "directory": "portable_radios",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Portable Speakers": {
     "directory": "portable_speakers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Potentiometers": {
     "directory": "potentiometers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Adapters": {
     "directory": "power_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Cables": {
     "directory": "power_cables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Distribution Units": {
     "directory": "power_distribution_units",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Entry Modules": {
     "directory": "power_entry_modules",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Tool Batteries": {
     "directory": "power_tool_batteries",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Tool Chargers": {
     "directory": "power_tool_chargers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Power Transformers": {
     "directory": "power_transformers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Preamplifiers": {
     "directory": "preamplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Prepaid Calling Cards": {
     "directory": "prepaid_calling_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Print Servers": {
     "directory": "print_servers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Printers & All-in-Ones": {
     "directory": "printers_all_in_ones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Processors": {
     "directory": "processors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector & Tripod Skirts": {
     "directory": "projector_tripod_skirts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Bags & Cases": {
     "directory": "projector_bags_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Lenses": {
     "directory": "projector_lenses",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Mounts": {
     "directory": "projector_mounts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Replacement Lamps": {
     "directory": "projector_replacement_lamps",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Screen Stands": {
     "directory": "projector_screen_stands",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Projector Screens": {
     "directory": "projector_screens",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Radio Antennas": {
     "directory": "radio_antennas",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Radio Communication Antenna Tuners": {
     "directory": "radio_communication_antenna_tuners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Radio Communication Earpieces & Headsets": {
     "directory": "radio_communication_earpieces_headsets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Radio Communication Microphones": {
     "directory": "radio_communication_microphones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Radio Communication Speakers": {
     "directory": "radio_communication_speakers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "RAM Memory": {
     "directory": "ram_memory",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Rangefinders": {
     "directory": "rangefinders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Remote Controls": {
     "directory": "remote_controls",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Resistors": {
     "directory": "resistors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Riflescope Cases": {
     "directory": "riflescope_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Riflescope Mounts, Rings & Bases": {
     "directory": "riflescope_mounts_rings_bases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Satellite LNB Downconverters": {
     "directory": "satellite_lnb_downconverters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Satellite Multiswitches": {
     "directory": "satellite_multiswitches",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Satellite TV Receivers": {
     "directory": "satellite_tv_receivers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Scan Converters": {
     "directory": "scan_converters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Screen Privacy Filters": {
     "directory": "screen_privacy_filters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Security Alarms": {
     "directory": "security_alarms",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Signal Repeaters": {
     "directory": "signal_repeaters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "SIM Card Backup Devices": {
     "directory": "sim_card_backup_devices",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "SIM Card Holders": {
     "directory": "sim_card_holders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "SIM Card Readers": {
     "directory": "sim_card_readers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "SIM Cards": {
     "directory": "sim_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Cell Phones": {
     "directory": "skins_for_cell_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Headphones": {
     "directory": "skins_for_headphones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Laptops": {
     "directory": "skins_for_laptops",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Phone Grips": {
     "directory": "skins_for_phone_grips",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Tablets": {
     "directory": "skins_for_tablets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for Video Games": {
     "directory": "skins_for_video_games",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Skins for VR Headsets": {
     "directory": "skins_for_vr_headsets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Slide Projector Trays": {
     "directory": "slide_projector_trays",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Slide Projectors": {
     "directory": "slide_projectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Smart Watches": {
     "directory": "smart_watches",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Sound Bars": {
     "directory": "sound_bars",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Sound Cards": {
     "directory": "sound_cards",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Speaker Mounts & Brackets": {
     "directory": "speaker_mounts_brackets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Spotting Scope Eyepieces": {
     "directory": "spotting_scope_eyepieces",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Standard Optical Microscopes": {
     "directory": "standard_optical_microscopes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Streaming Media Players": {
     "directory": "streaming_media_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Stylus Pens": {
     "directory": "stylus_pens",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Surge Suppressors": {
     "directory": "surge_suppressors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Surveillance Video Recorders & Players": {
     "directory": "surveillance_video_recorders_players",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Tablet Computer Stands": {
     "directory": "tablet_computer_stands",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Tablet Computers": {
     "directory": "tablet_computers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Tablet Holders, Carriers & Cases": {
     "directory": "tablet_holders_carriers_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telephone Cables": {
     "directory": "telephone_cables",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Adapters": {
     "directory": "telescope_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Cases": {
     "directory": "telescope_cases",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Eyepiece & Filter Sets": {
     "directory": "telescope_eyepiece_filter_sets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Eyepieces": {
     "directory": "telescope_eyepieces",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Filters": {
     "directory": "telescope_filters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Mirrors": {
     "directory": "telescope_mirrors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescope Mounts": {
     "directory": "telescope_mounts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Telescopes": {
     "directory": "telescopes",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Television Signal Amplifiers": {
     "directory": "television_signal_amplifiers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Televisions": {
     "directory": "televisions",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Terminal Blocks": {
     "directory": "terminal_blocks",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Thin Clients": {
     "directory": "thin_clients",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Tonearms": {
     "directory": "tonearms",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Tracking Devices": {
     "directory": "tracking_devices",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Travel Plug Adapters": {
     "directory": "travel_plug_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Turntable Cartridge Styli": {
     "directory": "turntable_cartridge_styli",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Turntable Cartridges": {
     "directory": "turntable_cartridges",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Turntable Platter Mats": {
     "directory": "turntable_platter_mats",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "TV & Monitor Mounts": {
     "directory": "tv_monitor_mounts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "TV Antennas": {
     "directory": "tv_antennas",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "TV Tuners": {
     "directory": "tv_tuners",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "TV/DVD Player Combos": {
     "directory": "tv_dvd_player_combos",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Two-Way Radios": {
     "directory": "two_way_radios",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Uninterruptible Power Supplies": {
     "directory": "uninterruptible_power_supplies",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "USB Hubs": {
     "directory": "usb_hubs",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "USB Lights": {
     "directory": "usb_lights",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "USB Wi-Fi Adapters": {
     "directory": "usb_wi_fi_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "VCRs": {
     "directory": "vcrs",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Capture Devices": {
     "directory": "video_capture_devices",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Editing Systems": {
     "directory": "video_editing_systems",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Accessories": {
     "directory": "video_game_accessories",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Console Keypads": {
     "directory": "video_game_console_keypads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Console Parts": {
     "directory": "video_game_console_parts",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Console Plug-in Cams": {
     "directory": "video_game_console_plug_in_cams",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Consoles": {
     "directory": "video_game_consoles",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Controllers": {
     "directory": "video_game_controllers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Game Dance Pads": {
     "directory": "video_game_dance_pads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Monitors": {
     "directory": "video_monitors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Projectors": {
     "directory": "video_projectors",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Video Switchers": {
     "directory": "video_switchers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Viewfinders": {
     "directory": "viewfinders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Voice Recorders": {
     "directory": "voice_recorders",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "VoIP Phone Adapters": {
     "directory": "voip_phone_adapters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "VoIP Phones": {
     "directory": "voip_phones",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Voltage Regulator Integrated Circuits": {
     "directory": "voltage_regulator_integrated_circuits",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "VR Headsets": {
     "directory": "vr_headsets",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wattmeters": {
     "directory": "wattmeters",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Weather Stations": {
     "directory": "weather_stations",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Webcam Privacy Covers": {
     "directory": "webcam_privacy_covers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Webcams": {
     "directory": "webcams",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wireless Access Points": {
     "directory": "wireless_access_points",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wireless Keypads": {
     "directory": "wireless_keypads",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wireless Phone Jacks": {
     "directory": "wireless_phone_jacks",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wireless Repeaters & Transceivers": {
     "directory": "wireless_repeaters_transceivers",
-    "version": "261221_1"
+    "version": "261221_2"
   },
   "Wrist Rests": {
     "directory": "wrist_rests",
-    "version": "261221_1"
+    "version": "261221_2"
   }
 }
