@@ -331,6 +331,10 @@ def run(config: MxapiGenerateImagesConfig) -> list[ImageGenerationRecord]:
     if any(r.get("status") == "submission_unknown" for r in existing_records):
         print("警告: 存在未取得任务ID的历史提交，将按提交上限重试，可能重复生成或扣费。", flush=True)
     rows = apply_checkpoint_to_rows(rows, existing_records)
+    # Rebuild the active view from the checkpoint-enriched rows.  Keeping
+    # the pre-merge list here discards restored task IDs and resubmits every
+    # pending image when a cycle or process restarts.
+    active_rows = [row for row in rows if image_kind_enabled(config, row)]
     # Preserve each SKU's target from the complete input before successful rows
     # and completed-SKU fallback candidates are filtered out.  Deriving the
     # target from pending_rows makes a SKU with 4 successes + 2 pending rows

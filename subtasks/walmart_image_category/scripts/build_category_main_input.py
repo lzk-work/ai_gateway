@@ -72,7 +72,7 @@ def run(config: dict[str, Any]) -> None:
     source_headers = header_map(source_ws)
     require_headers(
         source_headers,
-        [columns["source_sku"], columns["source_main_image"], router.category_column],
+        [columns["source_sku"], columns["source_main_image"], router.primary_category_column, router.category_column],
         "source Excel",
     )
 
@@ -106,6 +106,7 @@ def run(config: dict[str, Any]) -> None:
     sku_col = source_headers[columns["source_sku"]]
     main_image_col = source_headers[columns["source_main_image"]]
     category_col = source_headers[router.category_column]
+    primary_category_col = source_headers[router.primary_category_column]
     style_row = 2
     output_row = 2
     generated_skus: list[str] = []
@@ -135,7 +136,7 @@ def run(config: dict[str, Any]) -> None:
             continue
         generated_skus.append(sku)
         category = source_ws.cell(row_idx, category_col).value
-        suite = router.resolve(category)
+        suite = router.resolve(category, source_ws.cell(row_idx, primary_category_col).value)
         fixed_prompt = suite.prompts[MAIN_IMAGE_ROLE].text.strip()
 
         copy_row_style(template_ws, style_row, output_row)

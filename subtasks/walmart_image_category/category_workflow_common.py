@@ -13,7 +13,8 @@ TASK_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = TASK_ROOT.parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 sys.path.insert(0, str(SRC_DIR))
-from ai_gateway.subtasks.walmart_get_pic_prompt import find_batch_prompt_tasks, load_prompt_task_targets
+from ai_gateway.subtasks.walmart_get_pic_prompt import find_batch_prompt_tasks
+from ai_gateway.subtasks.walmart_call_prompt_model import inspect_result_text
 
 TASK_CONFIG = TASK_ROOT / "config.json"
 GET_PROMPT_CONFIG = TASK_ROOT / "stages" / "get_pic_prompt" / "config.json"
@@ -27,6 +28,38 @@ UPLOAD_MAIN_CONFIG = TASK_ROOT / "stages" / "upload_main_image" / "config.json"
 PREFLIGHT_MODELS_OUTPUT = TASK_ROOT / "scripts" / "output" / "available_text_models.json"
 BATCHES_ROOT = TASK_ROOT / "batches"
 PROMPT_PROFILES_CONFIG = TASK_ROOT / "prompt_profiles.json"
+
+
+def load_prompt_task_targets(prompt_tasks_path: str | Path | None) -> dict[str, dict[str, int]]:
+    """Join frozen batch targets with the validated response's actual candidate count."""
+    if not prompt_tasks_path or not Path(prompt_tasks_path).is_file():
+        return {}
+    path = Path(prompt_tasks_path)
+    targets = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        task = json.loads(line)
+        payload = task.get("source_payload") or {}
+        desired = payload.get("desired_count")
+        if type(desired) is int and 1 <= desired <= 10:
+            targets[str(task["sku"])] = {"expected_count": 0, "desired_count": desired}
+    results = path.parent.parent / "02_call_prompt_model" / "model_results.jsonl"
+    if results.is_file():
+        for line in results.read_text(encoding="utf-8-sig").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            sku = str(row.get("sku") or "")
+            if sku not in targets or row.get("status") != "success" or row.get("validation_status") != "passed":
+                continue
+            full = Path(row.get("full_output_path") or "")
+            if not full.is_file():
+                continue
+            _, count, error = inspect_result_text(full.read_text(encoding="utf-8-sig"), 0)
+            if not error:
+                targets[sku] = {"expected_count": count, "desired_count": min(targets[sku]["desired_count"], count)}
+    return targets
 
 
 def load_task_config() -> dict[str, Any]:
@@ -429,7 +462,7 @@ def build_current_prompt_task_preview_rows() -> list[dict[str, Any]]:
     for row_number, row in excel_rows:
         sku = str(row.get(config.task_id_column) or f"row-{row_number}").strip()
         task_id = f"{batch_id}:{sku}"
-        suite = router.resolve(row.get(router.category_column))
+        suite = router.resolve_row(row)
         rows.append(
             {
                 "task_id": task_id,

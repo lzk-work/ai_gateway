@@ -1,0 +1,830 @@
+{
+  "3D Puzzles": {
+    "directory": "3d_puzzles",
+    "version": "261221_1"
+  },
+  "Abacuses": {
+    "directory": "abacuses",
+    "version": "261221_1"
+  },
+  "Action Figure Accessories": {
+    "directory": "action_figure_accessories",
+    "version": "261221_1"
+  },
+  "Action Figure Sets": {
+    "directory": "action_figure_sets",
+    "version": "261221_1"
+  },
+  "Action Figures": {
+    "directory": "action_figures",
+    "version": "261221_1"
+  },
+  "Air Hockey Pucks": {
+    "directory": "air_hockey_pucks",
+    "version": "261221_1"
+  },
+  "Air Hockey Sets": {
+    "directory": "air_hockey_sets",
+    "version": "261221_1"
+  },
+  "Alphabet Toys": {
+    "directory": "alphabet_toys",
+    "version": "261221_1"
+  },
+  "Anatomy Models": {
+    "directory": "anatomy_models",
+    "version": "261221_1"
+  },
+  "Ant Farms": {
+    "directory": "ant_farms",
+    "version": "261221_1"
+  },
+  "Arcade Pinball Machines": {
+    "directory": "arcade_pinball_machines",
+    "version": "261221_1"
+  },
+  "Arcade Video Game Machines": {
+    "directory": "arcade_video_game_machines",
+    "version": "261221_1"
+  },
+  "Assembly & Disassembly Puzzles": {
+    "directory": "assembly_disassembly_puzzles",
+    "version": "261221_1"
+  },
+  "Astrolabes": {
+    "directory": "astrolabes",
+    "version": "261221_1"
+  },
+  "Balance Bikes": {
+    "directory": "balance_bikes",
+    "version": "261221_1"
+  },
+  "Ball Pit Balls": {
+    "directory": "ball_pit_balls",
+    "version": "261221_1"
+  },
+  "Ball Pits": {
+    "directory": "ball_pits",
+    "version": "261221_1"
+  },
+  "Bath Toy Storage": {
+    "directory": "bath_toy_storage",
+    "version": "261221_1"
+  },
+  "Bath Toys": {
+    "directory": "bath_toys",
+    "version": "261221_1"
+  },
+  "Battling Tops": {
+    "directory": "battling_tops",
+    "version": "261221_1"
+  },
+  "Beanbag Toss Game Sets": {
+    "directory": "beanbag_toss_game_sets",
+    "version": "261221_1"
+  },
+  "Beanbags": {
+    "directory": "beanbags",
+    "version": "261221_1"
+  },
+  "Bingo Sets": {
+    "directory": "bingo_sets",
+    "version": "261221_1"
+  },
+  "Blasters & Foam Play": {
+    "directory": "blasters_foam_play",
+    "version": "261221_1"
+  },
+  "Board Games": {
+    "directory": "board_games",
+    "version": "261221_1"
+  },
+  "Bobbleheads": {
+    "directory": "bobbleheads",
+    "version": "261221_1"
+  },
+  "Bocce Sets": {
+    "directory": "bocce_sets",
+    "version": "261221_1"
+  },
+  "Boomerangs": {
+    "directory": "boomerangs",
+    "version": "261221_1"
+  },
+  "Bubble Blowing Solution": {
+    "directory": "bubble_blowing_solution",
+    "version": "261221_1"
+  },
+  "Bubble Blowing Toys": {
+    "directory": "bubble_blowing_toys",
+    "version": "261221_1"
+  },
+  "Bug Collecting Kits": {
+    "directory": "bug_collecting_kits",
+    "version": "261221_1"
+  },
+  "Card Games": {
+    "directory": "card_games",
+    "version": "261221_1"
+  },
+  "Card Shufflers": {
+    "directory": "card_shufflers",
+    "version": "261221_1"
+  },
+  "Chemistry Experiment Kits": {
+    "directory": "chemistry_experiment_kits",
+    "version": "261221_1"
+  },
+  "Chess Boards & Chess Game Sets": {
+    "directory": "chess_boards_chess_game_sets",
+    "version": "261221_1"
+  },
+  "Chess Pieces": {
+    "directory": "chess_pieces",
+    "version": "261221_1"
+  },
+  "Coiled Spring Toys": {
+    "directory": "coiled_spring_toys",
+    "version": "261221_1"
+  },
+  "Combination Table Games": {
+    "directory": "combination_table_games",
+    "version": "261221_1"
+  },
+  "Construction Set Toys": {
+    "directory": "construction_set_toys",
+    "version": "261221_1"
+  },
+  "Crawl Tubes": {
+    "directory": "crawl_tubes",
+    "version": "261221_1"
+  },
+  "Croquet Sets": {
+    "directory": "croquet_sets",
+    "version": "261221_1"
+  },
+  "Dice": {
+    "directory": "dice",
+    "version": "261221_1"
+  },
+  "Dice Games": {
+    "directory": "dice_games",
+    "version": "261221_1"
+  },
+  "Doll Accessories": {
+    "directory": "doll_accessories",
+    "version": "261221_1"
+  },
+  "Doll Clothing": {
+    "directory": "doll_clothing",
+    "version": "261221_1"
+  },
+  "Doll Furniture": {
+    "directory": "doll_furniture",
+    "version": "261221_1"
+  },
+  "Doll Playsets": {
+    "directory": "doll_playsets",
+    "version": "261221_1"
+  },
+  "Doll Strollers": {
+    "directory": "doll_strollers",
+    "version": "261221_1"
+  },
+  "Dollhouse Accessories": {
+    "directory": "dollhouse_accessories",
+    "version": "261221_1"
+  },
+  "Dollhouse Furniture": {
+    "directory": "dollhouse_furniture",
+    "version": "261221_1"
+  },
+  "Dollhouses": {
+    "directory": "dollhouses",
+    "version": "261221_1"
+  },
+  "Dolls": {
+    "directory": "dolls",
+    "version": "261221_1"
+  },
+  "Dreidels": {
+    "directory": "dreidels",
+    "version": "261221_1"
+  },
+  "Educational Orbiters": {
+    "directory": "educational_orbiters",
+    "version": "261221_1"
+  },
+  "Electronic Basketball": {
+    "directory": "electronic_basketball",
+    "version": "261221_1"
+  },
+  "Electronic Learning Systems": {
+    "directory": "electronic_learning_systems",
+    "version": "261221_1"
+  },
+  "Electronic Pets": {
+    "directory": "electronic_pets",
+    "version": "261221_1"
+  },
+  "Fidget Spinners": {
+    "directory": "fidget_spinners",
+    "version": "261221_1"
+  },
+  "Floor Games": {
+    "directory": "floor_games",
+    "version": "261221_1"
+  },
+  "Flying Discs": {
+    "directory": "flying_discs",
+    "version": "261221_1"
+  },
+  "Foosball Balls": {
+    "directory": "foosball_balls",
+    "version": "261221_1"
+  },
+  "Foosball Tables": {
+    "directory": "foosball_tables",
+    "version": "261221_1"
+  },
+  "Foot Bags": {
+    "directory": "foot_bags",
+    "version": "261221_1"
+  },
+  "Game Add-On": {
+    "directory": "game_add_on",
+    "version": "261221_1"
+  },
+  "Game Replacement Parts": {
+    "directory": "game_replacement_parts",
+    "version": "261221_1"
+  },
+  "Gymnastics Parachutes": {
+    "directory": "gymnastics_parachutes",
+    "version": "261221_1"
+  },
+  "Handheld Pinball Games": {
+    "directory": "handheld_pinball_games",
+    "version": "261221_1"
+  },
+  "Handheld Video Games": {
+    "directory": "handheld_video_games",
+    "version": "261221_1"
+  },
+  "Horseshoe Games": {
+    "directory": "horseshoe_games",
+    "version": "261221_1"
+  },
+  "Hourglass Timers": {
+    "directory": "hourglass_timers",
+    "version": "261221_1"
+  },
+  "Hula Hoops": {
+    "directory": "hula_hoops",
+    "version": "261221_1"
+  },
+  "Inflatable Bouncers": {
+    "directory": "inflatable_bouncers",
+    "version": "261221_1"
+  },
+  "Interlocking Block Building Sets": {
+    "directory": "interlocking_block_building_sets",
+    "version": "261221_1"
+  },
+  "Jigsaw Puzzles": {
+    "directory": "jigsaw_puzzles",
+    "version": "261221_1"
+  },
+  "Juggling Toys": {
+    "directory": "juggling_toys",
+    "version": "261221_1"
+  },
+  "Kaleidoscopes": {
+    "directory": "kaleidoscopes",
+    "version": "261221_1"
+  },
+  "Kites": {
+    "directory": "kites",
+    "version": "261221_1"
+  },
+  "Ladder Ball Sets": {
+    "directory": "ladder_ball_sets",
+    "version": "261221_1"
+  },
+  "Landing Pads": {
+    "directory": "landing_pads",
+    "version": "261221_1"
+  },
+  "Lawn Dart Sets": {
+    "directory": "lawn_dart_sets",
+    "version": "261221_1"
+  },
+  "Lawn Games": {
+    "directory": "lawn_games",
+    "version": "261221_1"
+  },
+  "Lawn Water Slides": {
+    "directory": "lawn_water_slides",
+    "version": "261221_1"
+  },
+  "Living Animal Kits": {
+    "directory": "living_animal_kits",
+    "version": "261221_1"
+  },
+  "Magic Tricks": {
+    "directory": "magic_tricks",
+    "version": "261221_1"
+  },
+  "Magnetic Toys": {
+    "directory": "magnetic_toys",
+    "version": "261221_1"
+  },
+  "Marble Runs": {
+    "directory": "marble_runs",
+    "version": "261221_1"
+  },
+  "Marbles": {
+    "directory": "marbles",
+    "version": "261221_1"
+  },
+  "Mathematics & Counting Toys": {
+    "directory": "mathematics_counting_toys",
+    "version": "261221_1"
+  },
+  "Model Building Kits": {
+    "directory": "model_building_kits",
+    "version": "261221_1"
+  },
+  "Model Train Locomotives": {
+    "directory": "model_train_locomotives",
+    "version": "261221_1"
+  },
+  "Model Train Rolling Stock": {
+    "directory": "model_train_rolling_stock",
+    "version": "261221_1"
+  },
+  "Model Train Scenery": {
+    "directory": "model_train_scenery",
+    "version": "261221_1"
+  },
+  "Model Train Sets": {
+    "directory": "model_train_sets",
+    "version": "261221_1"
+  },
+  "Model Train Track": {
+    "directory": "model_train_track",
+    "version": "261221_1"
+  },
+  "Novelty & Gag Toys": {
+    "directory": "novelty_gag_toys",
+    "version": "261221_1"
+  },
+  "Other Games": {
+    "directory": "other_games",
+    "version": "261221_1"
+  },
+  "Other Learning & Educational Toys": {
+    "directory": "other_learning_educational_toys",
+    "version": "261221_1"
+  },
+  "Other Pretend Play Toys": {
+    "directory": "other_pretend_play_toys",
+    "version": "261221_1"
+  },
+  "Outdoor Playsets": {
+    "directory": "outdoor_playsets",
+    "version": "261221_1"
+  },
+  "Pickle Ball Equipment": {
+    "directory": "pickle_ball_equipment",
+    "version": "261221_1"
+  },
+  "Pinwheels & Wind Spinners": {
+    "directory": "pinwheels_wind_spinners",
+    "version": "261221_1"
+  },
+  "Play Cash Registers": {
+    "directory": "play_cash_registers",
+    "version": "261221_1"
+  },
+  "Play Construction Toys & Tools": {
+    "directory": "play_construction_toys_tools",
+    "version": "261221_1"
+  },
+  "Play Cooking & Baking Toys": {
+    "directory": "play_cooking_baking_toys",
+    "version": "261221_1"
+  },
+  "Play Food": {
+    "directory": "play_food",
+    "version": "261221_1"
+  },
+  "Play Gardening Tools": {
+    "directory": "play_gardening_tools",
+    "version": "261221_1"
+  },
+  "Play Housekeeping Toys": {
+    "directory": "play_housekeeping_toys",
+    "version": "261221_1"
+  },
+  "Play Kitchen Appliances": {
+    "directory": "play_kitchen_appliances",
+    "version": "261221_1"
+  },
+  "Play Kitchens": {
+    "directory": "play_kitchens",
+    "version": "261221_1"
+  },
+  "Play Medical Toys": {
+    "directory": "play_medical_toys",
+    "version": "261221_1"
+  },
+  "Play Money": {
+    "directory": "play_money",
+    "version": "261221_1"
+  },
+  "Play Parachutes": {
+    "directory": "play_parachutes",
+    "version": "261221_1"
+  },
+  "Play Shopping Baskets": {
+    "directory": "play_shopping_baskets",
+    "version": "261221_1"
+  },
+  "Play Shopping Carts": {
+    "directory": "play_shopping_carts",
+    "version": "261221_1"
+  },
+  "Play Tea Sets & Dishes": {
+    "directory": "play_tea_sets_dishes",
+    "version": "261221_1"
+  },
+  "Play Tents": {
+    "directory": "play_tents",
+    "version": "261221_1"
+  },
+  "Play Vehicles": {
+    "directory": "play_vehicles",
+    "version": "261221_1"
+  },
+  "Playground Balance Beams": {
+    "directory": "playground_balance_beams",
+    "version": "261221_1"
+  },
+  "Playground Balls": {
+    "directory": "playground_balls",
+    "version": "261221_1"
+  },
+  "Playground Climbers": {
+    "directory": "playground_climbers",
+    "version": "261221_1"
+  },
+  "Playground Merry-Go-Rounds": {
+    "directory": "playground_merry_go_rounds",
+    "version": "261221_1"
+  },
+  "Playground Slides": {
+    "directory": "playground_slides",
+    "version": "261221_1"
+  },
+  "Playhouses": {
+    "directory": "playhouses",
+    "version": "261221_1"
+  },
+  "Pogo Sticks": {
+    "directory": "pogo_sticks",
+    "version": "261221_1"
+  },
+  "Poker Buttons": {
+    "directory": "poker_buttons",
+    "version": "261221_1"
+  },
+  "Poker Chips": {
+    "directory": "poker_chips",
+    "version": "261221_1"
+  },
+  "Poker Sets": {
+    "directory": "poker_sets",
+    "version": "261221_1"
+  },
+  "Pool Toys & Floats": {
+    "directory": "pool_toys_floats",
+    "version": "261221_1"
+  },
+  "Powered Ride-Ons": {
+    "directory": "powered_ride_ons",
+    "version": "261221_1"
+  },
+  "Prisms": {
+    "directory": "prisms",
+    "version": "261221_1"
+  },
+  "Puppet Theaters": {
+    "directory": "puppet_theaters",
+    "version": "261221_1"
+  },
+  "Puppets": {
+    "directory": "puppets",
+    "version": "261221_1"
+  },
+  "Push & Pedal Ride-Ons": {
+    "directory": "push_pedal_ride_ons",
+    "version": "261221_1"
+  },
+  "Push & Pull Toys": {
+    "directory": "push_pull_toys",
+    "version": "261221_1"
+  },
+  "Puzzle Cubes": {
+    "directory": "puzzle_cubes",
+    "version": "261221_1"
+  },
+  "Puzzle Glue": {
+    "directory": "puzzle_glue",
+    "version": "261221_1"
+  },
+  "Puzzle Mats": {
+    "directory": "puzzle_mats",
+    "version": "261221_1"
+  },
+  "Puzzle Play Mats": {
+    "directory": "puzzle_play_mats",
+    "version": "261221_1"
+  },
+  "Puzzle Replacement Parts & Accessories": {
+    "directory": "puzzle_replacement_parts_accessories",
+    "version": "261221_1"
+  },
+  "Puzzle Sorting Trays": {
+    "directory": "puzzle_sorting_trays",
+    "version": "261221_1"
+  },
+  "Radio Control Airplanes": {
+    "directory": "radio_control_airplanes",
+    "version": "261221_1"
+  },
+  "Radio Control Boats & Watercraft": {
+    "directory": "radio_control_boats_watercraft",
+    "version": "261221_1"
+  },
+  "Radio Control Cars": {
+    "directory": "radio_control_cars",
+    "version": "261221_1"
+  },
+  "Radio Control Helicopters": {
+    "directory": "radio_control_helicopters",
+    "version": "261221_1"
+  },
+  "Radio Control Tanks": {
+    "directory": "radio_control_tanks",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Batteries": {
+    "directory": "radio_control_vehicle_batteries",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Battery Chargers": {
+    "directory": "radio_control_vehicle_battery_chargers",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Engines": {
+    "directory": "radio_control_vehicle_engines",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Motors": {
+    "directory": "radio_control_vehicle_motors",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Servos": {
+    "directory": "radio_control_vehicle_servos",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Speed Controls": {
+    "directory": "radio_control_vehicle_speed_controls",
+    "version": "261221_1"
+  },
+  "Radio Control Vehicle Transmitters": {
+    "directory": "radio_control_vehicle_transmitters",
+    "version": "261221_1"
+  },
+  "Radiometers": {
+    "directory": "radiometers",
+    "version": "261221_1"
+  },
+  "Robot Toys": {
+    "directory": "robot_toys",
+    "version": "261221_1"
+  },
+  "Rocking & Spring Ride-Ons": {
+    "directory": "rocking_spring_ride_ons",
+    "version": "261221_1"
+  },
+  "Rod Hockey": {
+    "directory": "rod_hockey",
+    "version": "261221_1"
+  },
+  "Roulette Wheels": {
+    "directory": "roulette_wheels",
+    "version": "261221_1"
+  },
+  "Sand & Water Tables": {
+    "directory": "sand_water_tables",
+    "version": "261221_1"
+  },
+  "Sand Toys": {
+    "directory": "sand_toys",
+    "version": "261221_1"
+  },
+  "Sandboxes": {
+    "directory": "sandboxes",
+    "version": "261221_1"
+  },
+  "Science Models & Kits": {
+    "directory": "science_models_kits",
+    "version": "261221_1"
+  },
+  "Science Sets": {
+    "directory": "science_sets",
+    "version": "261221_1"
+  },
+  "Seesaws": {
+    "directory": "seesaws",
+    "version": "261221_1"
+  },
+  "Shape Sorting Toys": {
+    "directory": "shape_sorting_toys",
+    "version": "261221_1"
+  },
+  "Skee-Ball Games": {
+    "directory": "skee_ball_games",
+    "version": "261221_1"
+  },
+  "Slime": {
+    "directory": "slime",
+    "version": "261221_1"
+  },
+  "Slot Car Replacement Parts": {
+    "directory": "slot_car_replacement_parts",
+    "version": "261221_1"
+  },
+  "Slot Car Sets": {
+    "directory": "slot_car_sets",
+    "version": "261221_1"
+  },
+  "Slot Car Track": {
+    "directory": "slot_car_track",
+    "version": "261221_1"
+  },
+  "Slot Cars": {
+    "directory": "slot_cars",
+    "version": "261221_1"
+  },
+  "Solar System Toys": {
+    "directory": "solar_system_toys",
+    "version": "261221_1"
+  },
+  "Space Hoppers": {
+    "directory": "space_hoppers",
+    "version": "261221_1"
+  },
+  "Spinning Tops": {
+    "directory": "spinning_tops",
+    "version": "261221_1"
+  },
+  "Splash Pads": {
+    "directory": "splash_pads",
+    "version": "261221_1"
+  },
+  "Stacking & Nesting Toys": {
+    "directory": "stacking_nesting_toys",
+    "version": "261221_1"
+  },
+  "Stacking Games": {
+    "directory": "stacking_games",
+    "version": "261221_1"
+  },
+  "Standard Playing Card Decks": {
+    "directory": "standard_playing_card_decks",
+    "version": "261221_1"
+  },
+  "Stick Horses": {
+    "directory": "stick_horses",
+    "version": "261221_1"
+  },
+  "Stuffed Animals & Plush Toys": {
+    "directory": "stuffed_animals_plush_toys",
+    "version": "261221_1"
+  },
+  "Swing Set Accessories": {
+    "directory": "swing_set_accessories",
+    "version": "261221_1"
+  },
+  "Swing Sets": {
+    "directory": "swing_sets",
+    "version": "261221_1"
+  },
+  "Target Toss Games": {
+    "directory": "target_toss_games",
+    "version": "261221_1"
+  },
+  "Tetherball Equipment": {
+    "directory": "tetherball_equipment",
+    "version": "261221_1"
+  },
+  "Tile Games": {
+    "directory": "tile_games",
+    "version": "261221_1"
+  },
+  "Toy Balls": {
+    "directory": "toy_balls",
+    "version": "261221_1"
+  },
+  "Toy Billiards": {
+    "directory": "toy_billiards",
+    "version": "261221_1"
+  },
+  "Toy Blocks": {
+    "directory": "toy_blocks",
+    "version": "261221_1"
+  },
+  "Toy Cameras": {
+    "directory": "toy_cameras",
+    "version": "261221_1"
+  },
+  "Toy Doodle Tablets": {
+    "directory": "toy_doodle_tablets",
+    "version": "261221_1"
+  },
+  "Toy Handcuffs": {
+    "directory": "toy_handcuffs",
+    "version": "261221_1"
+  },
+  "Toy Jacks": {
+    "directory": "toy_jacks",
+    "version": "261221_1"
+  },
+  "Toy Mazes": {
+    "directory": "toy_mazes",
+    "version": "261221_1"
+  },
+  "Toy Musical Instruments": {
+    "directory": "toy_musical_instruments",
+    "version": "261221_1"
+  },
+  "Toy Phones": {
+    "directory": "toy_phones",
+    "version": "261221_1"
+  },
+  "Toy Replacement Parts & Accessories": {
+    "directory": "toy_replacement_parts_accessories",
+    "version": "261221_1"
+  },
+  "Toy Sports Equipment": {
+    "directory": "toy_sports_equipment",
+    "version": "261221_1"
+  },
+  "Toy Viewfinders": {
+    "directory": "toy_viewfinders",
+    "version": "261221_1"
+  },
+  "Trading Card Games": {
+    "directory": "trading_card_games",
+    "version": "261221_1"
+  },
+  "Tricycles": {
+    "directory": "tricycles",
+    "version": "261221_1"
+  },
+  "Vehicle Playsets": {
+    "directory": "vehicle_playsets",
+    "version": "261221_1"
+  },
+  "Vinyl Figures": {
+    "directory": "vinyl_figures",
+    "version": "261221_1"
+  },
+  "Wagons": {
+    "directory": "wagons",
+    "version": "261221_1"
+  },
+  "Walking Stilts": {
+    "directory": "walking_stilts",
+    "version": "261221_1"
+  },
+  "Water Balloons": {
+    "directory": "water_balloons",
+    "version": "261221_1"
+  },
+  "Water Guns": {
+    "directory": "water_guns",
+    "version": "261221_1"
+  },
+  "Wind-Up Toys": {
+    "directory": "wind_up_toys",
+    "version": "261221_1"
+  },
+  "Yo-Yos": {
+    "directory": "yo_yos",
+    "version": "261221_1"
+  }
+}

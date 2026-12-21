@@ -1,52 +1,6 @@
 {
-  "category_column": "类目",
-  "unmatched_policy": "error",
-  "fallback_suite": null,
-  "aliases": {},
-  "suites": {
-    "false_nails": {
-      "categories": [
-        "False Nails"
-      ],
-      "expected_image_plan_count": 6,
-      "prompts": {
-        "image_plan": "prompts/false_nails/image_plan_prompt.txt",
-        "main_image": "prompts/false_nails/main_image_prompt.txt"
-      },
-      "desired_count": 5
-    },
-    "hot_air_brushes": {
-      "categories": [
-        "Hot-Air Brushes"
-      ],
-      "expected_image_plan_count": 6,
-      "prompts": {
-        "image_plan": "prompts/hot_air_brushes/image_plan_prompt.txt",
-        "main_image": "prompts/hot_air_brushes/main_image_prompt.txt"
-      },
-      "desired_count": 5
-    },
-    "pet_apparel": {
-      "categories": [
-        "Pet Apparel"
-      ],
-      "expected_image_plan_count": 6,
-      "prompts": {
-        "image_plan": "prompts/pet_apparel/image_plan_prompt.txt",
-        "main_image": "prompts/pet_apparel/main_image_prompt.txt"
-      },
-      "desired_count": 5
-    },
-    "christmas_socks": {
-      "categories": [
-        "Christmas Socks"
-      ],
-      "expected_image_plan_count": 6,
-      "prompts": {
-        "image_plan": "prompts/christmas_socks/image_plan_prompt.txt",
-        "main_image": "prompts/christmas_socks/main_image_prompt.txt"
-      },
-      "desired_count": 5
-    }
-  }
+  "primary_category_column": "一级类目",
+  "category_column": "三级类目",
+  "category_index_dir": "category_index",
+  "unmatched_policy": "error"
 }

@@ -1,0 +1,1346 @@
+{
+  "Academic & Judicial Robes": {
+    "directory": "academic_judicial_robes",
+    "version": "261221_1"
+  },
+  "Adhesive Body Art": {
+    "directory": "adhesive_body_art",
+    "version": "261221_1"
+  },
+  "Anklets": {
+    "directory": "anklets",
+    "version": "261221_1"
+  },
+  "Arm Warmers": {
+    "directory": "arm_warmers",
+    "version": "261221_1"
+  },
+  "Athletic Boots": {
+    "directory": "athletic_boots",
+    "version": "261221_1"
+  },
+  "Athletic Cleats": {
+    "directory": "athletic_cleats",
+    "version": "261221_1"
+  },
+  "Athletic Compression Sleeves": {
+    "directory": "athletic_compression_sleeves",
+    "version": "261221_1"
+  },
+  "Athletic Compression Socks": {
+    "directory": "athletic_compression_socks",
+    "version": "261221_1"
+  },
+  "Athletic Glove Liners": {
+    "directory": "athletic_glove_liners",
+    "version": "261221_1"
+  },
+  "Athletic Gloves": {
+    "directory": "athletic_gloves",
+    "version": "261221_1"
+  },
+  "Athletic Jackets": {
+    "directory": "athletic_jackets",
+    "version": "261221_1"
+  },
+  "Athletic Outfit Sets": {
+    "directory": "athletic_outfit_sets",
+    "version": "261221_1"
+  },
+  "Athletic Pants": {
+    "directory": "athletic_pants",
+    "version": "261221_1"
+  },
+  "Athletic Rash Guards": {
+    "directory": "athletic_rash_guards",
+    "version": "261221_1"
+  },
+  "Athletic Shirts & Tops": {
+    "directory": "athletic_shirts_tops",
+    "version": "261221_1"
+  },
+  "Athletic Shoes": {
+    "directory": "athletic_shoes",
+    "version": "261221_1"
+  },
+  "Athletic Shorts": {
+    "directory": "athletic_shorts",
+    "version": "261221_1"
+  },
+  "Athletic Sweatshirts": {
+    "directory": "athletic_sweatshirts",
+    "version": "261221_1"
+  },
+  "Athletic Uniform Sets": {
+    "directory": "athletic_uniform_sets",
+    "version": "261221_1"
+  },
+  "Baby Bodysuit Extenders": {
+    "directory": "baby_bodysuit_extenders",
+    "version": "261221_1"
+  },
+  "Baby Bodysuits & One-Pieces": {
+    "directory": "baby_bodysuits_one_pieces",
+    "version": "261221_1"
+  },
+  "Baby Layette & Gift Sets": {
+    "directory": "baby_layette_gift_sets",
+    "version": "261221_1"
+  },
+  "Baby Sleepsacks": {
+    "directory": "baby_sleepsacks",
+    "version": "261221_1"
+  },
+  "Backpacks": {
+    "directory": "backpacks",
+    "version": "261221_1"
+  },
+  "Bag Charms": {
+    "directory": "bag_charms",
+    "version": "261221_1"
+  },
+  "Balaclavas": {
+    "directory": "balaclavas",
+    "version": "261221_1"
+  },
+  "Ballet Slippers": {
+    "directory": "ballet_slippers",
+    "version": "261221_1"
+  },
+  "Bandanas": {
+    "directory": "bandanas",
+    "version": "261221_1"
+  },
+  "Baptism Gowns & Outfits": {
+    "directory": "baptism_gowns_outfits",
+    "version": "261221_1"
+  },
+  "Base Layers": {
+    "directory": "base_layers",
+    "version": "261221_1"
+  },
+  "Baseball Cleats": {
+    "directory": "baseball_cleats",
+    "version": "261221_1"
+  },
+  "Belly Button Rings": {
+    "directory": "belly_button_rings",
+    "version": "261221_1"
+  },
+  "Belt Buckles": {
+    "directory": "belt_buckles",
+    "version": "261221_1"
+  },
+  "Belts": {
+    "directory": "belts",
+    "version": "261221_1"
+  },
+  "Bib Snow Pants": {
+    "directory": "bib_snow_pants",
+    "version": "261221_1"
+  },
+  "Bikini & Tankini Tops": {
+    "directory": "bikini_tankini_tops",
+    "version": "261221_1"
+  },
+  "Blouses & Tops": {
+    "directory": "blouses_tops",
+    "version": "261221_1"
+  },
+  "Body Chains": {
+    "directory": "body_chains",
+    "version": "261221_1"
+  },
+  "Body Piercing Jewelry": {
+    "directory": "body_piercing_jewelry",
+    "version": "261221_1"
+  },
+  "Body Piercing Jewelry Parts": {
+    "directory": "body_piercing_jewelry_parts",
+    "version": "261221_1"
+  },
+  "Body Piercing Retainers": {
+    "directory": "body_piercing_retainers",
+    "version": "261221_1"
+  },
+  "Body Shaping Tapes": {
+    "directory": "body_shaping_tapes",
+    "version": "261221_1"
+  },
+  "Bodysuits": {
+    "directory": "bodysuits",
+    "version": "261221_1"
+  },
+  "Bolo Ties": {
+    "directory": "bolo_ties",
+    "version": "261221_1"
+  },
+  "Boots": {
+    "directory": "boots",
+    "version": "261221_1"
+  },
+  "Boots - Ankle Boots": {
+    "directory": "boots_ankle_boots",
+    "version": "261221_1"
+  },
+  "Boots - Cowboy Boots": {
+    "directory": "boots_cowboy_boots",
+    "version": "261221_1"
+  },
+  "Boots - Rain Boots": {
+    "directory": "boots_rain_boots",
+    "version": "261221_1"
+  },
+  "Bra Back Adapters": {
+    "directory": "bra_back_adapters",
+    "version": "261221_1"
+  },
+  "Bra Extenders": {
+    "directory": "bra_extenders",
+    "version": "261221_1"
+  },
+  "Bra Inserts": {
+    "directory": "bra_inserts",
+    "version": "261221_1"
+  },
+  "Bra Strap Cushions": {
+    "directory": "bra_strap_cushions",
+    "version": "261221_1"
+  },
+  "Bra Straps": {
+    "directory": "bra_straps",
+    "version": "261221_1"
+  },
+  "Bracelet & Necklace Extenders": {
+    "directory": "bracelet_necklace_extenders",
+    "version": "261221_1"
+  },
+  "Bracelet Charms": {
+    "directory": "bracelet_charms",
+    "version": "261221_1"
+  },
+  "Bracelets": {
+    "directory": "bracelets",
+    "version": "261221_1"
+  },
+  "Bras": {
+    "directory": "bras",
+    "version": "261221_1"
+  },
+  "Breast Forms": {
+    "directory": "breast_forms",
+    "version": "261221_1"
+  },
+  "Breast Tape": {
+    "directory": "breast_tape",
+    "version": "261221_1"
+  },
+  "Briefcases": {
+    "directory": "briefcases",
+    "version": "261221_1"
+  },
+  "Business & Credit Card Cases": {
+    "directory": "business_credit_card_cases",
+    "version": "261221_1"
+  },
+  "Button Pins": {
+    "directory": "button_pins",
+    "version": "261221_1"
+  },
+  "Button-Up Shirts": {
+    "directory": "button_up_shirts",
+    "version": "261221_1"
+  },
+  "Capes & Cloaks": {
+    "directory": "capes_cloaks",
+    "version": "261221_1"
+  },
+  "Capris": {
+    "directory": "capris",
+    "version": "261221_1"
+  },
+  "Casual & Dress Shoes": {
+    "directory": "casual_dress_shoes",
+    "version": "261221_1"
+  },
+  "Catsuits": {
+    "directory": "catsuits",
+    "version": "261221_1"
+  },
+  "Checkbook Covers": {
+    "directory": "checkbook_covers",
+    "version": "261221_1"
+  },
+  "Chef Whites": {
+    "directory": "chef_whites",
+    "version": "261221_1"
+  },
+  "Class Rings": {
+    "directory": "class_rings",
+    "version": "261221_1"
+  },
+  "Cleat Cleaners": {
+    "directory": "cleat_cleaners",
+    "version": "261221_1"
+  },
+  "Cleat Covers": {
+    "directory": "cleat_covers",
+    "version": "261221_1"
+  },
+  "Clothing Collars": {
+    "directory": "clothing_collars",
+    "version": "261221_1"
+  },
+  "Coin Purses": {
+    "directory": "coin_purses",
+    "version": "261221_1"
+  },
+  "Collar Tips": {
+    "directory": "collar_tips",
+    "version": "261221_1"
+  },
+  "Corsets & Bustiers": {
+    "directory": "corsets_bustiers",
+    "version": "261221_1"
+  },
+  "Credit Card Holders": {
+    "directory": "credit_card_holders",
+    "version": "261221_1"
+  },
+  "Cufflinks": {
+    "directory": "cufflinks",
+    "version": "261221_1"
+  },
+  "Cummerbund & Bow Tie Sets": {
+    "directory": "cummerbund_bow_tie_sets",
+    "version": "261221_1"
+  },
+  "Cummerbunds": {
+    "directory": "cummerbunds",
+    "version": "261221_1"
+  },
+  "Dance Shoes": {
+    "directory": "dance_shoes",
+    "version": "261221_1"
+  },
+  "Dress Shirts": {
+    "directory": "dress_shirts",
+    "version": "261221_1"
+  },
+  "Dresses": {
+    "directory": "dresses",
+    "version": "261221_1"
+  },
+  "Duffel Bags": {
+    "directory": "duffel_bags",
+    "version": "261221_1"
+  },
+  "Ear Piercing Kits": {
+    "directory": "ear_piercing_kits",
+    "version": "261221_1"
+  },
+  "Ear Warmers": {
+    "directory": "ear_warmers",
+    "version": "261221_1"
+  },
+  "Earrings": {
+    "directory": "earrings",
+    "version": "261221_1"
+  },
+  "Engagement & Wedding Ring Sets": {
+    "directory": "engagement_wedding_ring_sets",
+    "version": "261221_1"
+  },
+  "Engagement Rings": {
+    "directory": "engagement_rings",
+    "version": "261221_1"
+  },
+  "Eyeglass Chains & Cords": {
+    "directory": "eyeglass_chains_cords",
+    "version": "261221_1"
+  },
+  "Fanny Packs": {
+    "directory": "fanny_packs",
+    "version": "261221_1"
+  },
+  "Fascinators": {
+    "directory": "fascinators",
+    "version": "261221_1"
+  },
+  "Fashion Jackets": {
+    "directory": "fashion_jackets",
+    "version": "261221_1"
+  },
+  "Feather Extensions": {
+    "directory": "feather_extensions",
+    "version": "261221_1"
+  },
+  "Fire Hoods": {
+    "directory": "fire_hoods",
+    "version": "261221_1"
+  },
+  "Fishing Wader Boots": {
+    "directory": "fishing_wader_boots",
+    "version": "261221_1"
+  },
+  "Fitness Swimsuits": {
+    "directory": "fitness_swimsuits",
+    "version": "261221_1"
+  },
+  "Flight Suits": {
+    "directory": "flight_suits",
+    "version": "261221_1"
+  },
+  "Football Replacement Cleats": {
+    "directory": "football_replacement_cleats",
+    "version": "261221_1"
+  },
+  "Gaiters": {
+    "directory": "gaiters",
+    "version": "261221_1"
+  },
+  "Garment Bags": {
+    "directory": "garment_bags",
+    "version": "261221_1"
+  },
+  "Garter Belts": {
+    "directory": "garter_belts",
+    "version": "261221_1"
+  },
+  "Garters": {
+    "directory": "garters",
+    "version": "261221_1"
+  },
+  "Gem Scales": {
+    "directory": "gem_scales",
+    "version": "261221_1"
+  },
+  "Gloves & Mittens": {
+    "directory": "gloves_mittens",
+    "version": "261221_1"
+  },
+  "Golf Watches": {
+    "directory": "golf_watches",
+    "version": "261221_1"
+  },
+  "Gown Preservation Kits": {
+    "directory": "gown_preservation_kits",
+    "version": "261221_1"
+  },
+  "Grillz": {
+    "directory": "grillz",
+    "version": "261221_1"
+  },
+  "Hand Fans": {
+    "directory": "hand_fans",
+    "version": "261221_1"
+  },
+  "Handbag Hook Hangers": {
+    "directory": "handbag_hook_hangers",
+    "version": "261221_1"
+  },
+  "Handbag Organizers & Inserts": {
+    "directory": "handbag_organizers_inserts",
+    "version": "261221_1"
+  },
+  "Handbags": {
+    "directory": "handbags",
+    "version": "261221_1"
+  },
+  "Handkerchiefs": {
+    "directory": "handkerchiefs",
+    "version": "261221_1"
+  },
+  "Hat Boxes": {
+    "directory": "hat_boxes",
+    "version": "261221_1"
+  },
+  "Hat, Scarf & Glove Sets": {
+    "directory": "hat_scarf_glove_sets",
+    "version": "261221_1"
+  },
+  "Hats": {
+    "directory": "hats",
+    "version": "261221_1"
+  },
+  "High Heel Protectors": {
+    "directory": "high_heel_protectors",
+    "version": "261221_1"
+  },
+  "Hospital Gowns": {
+    "directory": "hospital_gowns",
+    "version": "261221_1"
+  },
+  "Jeans": {
+    "directory": "jeans",
+    "version": "261221_1"
+  },
+  "Jewelry Boxes": {
+    "directory": "jewelry_boxes",
+    "version": "261221_1"
+  },
+  "Jewelry Cards": {
+    "directory": "jewelry_cards",
+    "version": "261221_1"
+  },
+  "Jewelry Cleaner": {
+    "directory": "jewelry_cleaner",
+    "version": "261221_1"
+  },
+  "Jewelry Cleaning Machines": {
+    "directory": "jewelry_cleaning_machines",
+    "version": "261221_1"
+  },
+  "Jewelry Displays": {
+    "directory": "jewelry_displays",
+    "version": "261221_1"
+  },
+  "Jewelry Holders & Organizers": {
+    "directory": "jewelry_holders_organizers",
+    "version": "261221_1"
+  },
+  "Jewelry Polishing Cloths": {
+    "directory": "jewelry_polishing_cloths",
+    "version": "261221_1"
+  },
+  "Jumpsuits": {
+    "directory": "jumpsuits",
+    "version": "261221_1"
+  },
+  "Key Cases": {
+    "directory": "key_cases",
+    "version": "261221_1"
+  },
+  "Keychains": {
+    "directory": "keychains",
+    "version": "261221_1"
+  },
+  "Lab Coats": {
+    "directory": "lab_coats",
+    "version": "261221_1"
+  },
+  "Lacrosse Cleats": {
+    "directory": "lacrosse_cleats",
+    "version": "261221_1"
+  },
+  "Laptop Bags": {
+    "directory": "laptop_bags",
+    "version": "261221_1"
+  },
+  "Laptop Cases": {
+    "directory": "laptop_cases",
+    "version": "261221_1"
+  },
+  "Laptop Sleeves": {
+    "directory": "laptop_sleeves",
+    "version": "261221_1"
+  },
+  "Leather & Suede Care": {
+    "directory": "leather_suede_care",
+    "version": "261221_1"
+  },
+  "Leather & Suede Dye": {
+    "directory": "leather_suede_dye",
+    "version": "261221_1"
+  },
+  "Leg Warmers": {
+    "directory": "leg_warmers",
+    "version": "261221_1"
+  },
+  "Leggings": {
+    "directory": "leggings",
+    "version": "261221_1"
+  },
+  "Lifeguard Swimsuits": {
+    "directory": "lifeguard_swimsuits",
+    "version": "261221_1"
+  },
+  "Lingerie Camisoles": {
+    "directory": "lingerie_camisoles",
+    "version": "261221_1"
+  },
+  "Lingerie Sets": {
+    "directory": "lingerie_sets",
+    "version": "261221_1"
+  },
+  "Long Underwear": {
+    "directory": "long_underwear",
+    "version": "261221_1"
+  },
+  "Loose Beads": {
+    "directory": "loose_beads",
+    "version": "261221_1"
+  },
+  "Loose Gemstones": {
+    "directory": "loose_gemstones",
+    "version": "261221_1"
+  },
+  "Loose Pearls": {
+    "directory": "loose_pearls",
+    "version": "261221_1"
+  },
+  "Luggage & Luggage Sets": {
+    "directory": "luggage_luggage_sets",
+    "version": "261221_1"
+  },
+  "Luggage Carts": {
+    "directory": "luggage_carts",
+    "version": "261221_1"
+  },
+  "Luggage Handle Wraps": {
+    "directory": "luggage_handle_wraps",
+    "version": "261221_1"
+  },
+  "Luggage Locks": {
+    "directory": "luggage_locks",
+    "version": "261221_1"
+  },
+  "Luggage Racks": {
+    "directory": "luggage_racks",
+    "version": "261221_1"
+  },
+  "Luggage Scales": {
+    "directory": "luggage_scales",
+    "version": "261221_1"
+  },
+  "Luggage Straps": {
+    "directory": "luggage_straps",
+    "version": "261221_1"
+  },
+  "Luggage Tags": {
+    "directory": "luggage_tags",
+    "version": "261221_1"
+  },
+  "Maternity Belly Prosthetics": {
+    "directory": "maternity_belly_prosthetics",
+    "version": "261221_1"
+  },
+  "Maternity Support Belts": {
+    "directory": "maternity_support_belts",
+    "version": "261221_1"
+  },
+  "Messenger & Shoulder Bags": {
+    "directory": "messenger_shoulder_bags",
+    "version": "261221_1"
+  },
+  "Military Uniforms": {
+    "directory": "military_uniforms",
+    "version": "261221_1"
+  },
+  "Mixed Piece Jewelry Sets": {
+    "directory": "mixed_piece_jewelry_sets",
+    "version": "261221_1"
+  },
+  "Money Belts": {
+    "directory": "money_belts",
+    "version": "261221_1"
+  },
+  "Money Clips": {
+    "directory": "money_clips",
+    "version": "261221_1"
+  },
+  "Necklace Pendants": {
+    "directory": "necklace_pendants",
+    "version": "261221_1"
+  },
+  "Necklaces": {
+    "directory": "necklaces",
+    "version": "261221_1"
+  },
+  "Neckties": {
+    "directory": "neckties",
+    "version": "261221_1"
+  },
+  "Nightgowns & Sleepshirts": {
+    "directory": "nightgowns_sleepshirts",
+    "version": "261221_1"
+  },
+  "Nipple Covers": {
+    "directory": "nipple_covers",
+    "version": "261221_1"
+  },
+  "Nipple Rings": {
+    "directory": "nipple_rings",
+    "version": "261221_1"
+  },
+  "Nose Rings": {
+    "directory": "nose_rings",
+    "version": "261221_1"
+  },
+  "Novelty Charms": {
+    "directory": "novelty_charms",
+    "version": "261221_1"
+  },
+  "Nurse Watches": {
+    "directory": "nurse_watches",
+    "version": "261221_1"
+  },
+  "One-Piece Swimsuits": {
+    "directory": "one_piece_swimsuits",
+    "version": "261221_1"
+  },
+  "Other Travel Accessories": {
+    "directory": "other_travel_accessories",
+    "version": "261221_1"
+  },
+  "Other Underwear & Lingerie Accessories": {
+    "directory": "other_underwear_lingerie_accessories",
+    "version": "261221_1"
+  },
+  "Other Worn Fashion Accessories": {
+    "directory": "other_worn_fashion_accessories",
+    "version": "261221_1"
+  },
+  "Outerwear Coats": {
+    "directory": "outerwear_coats",
+    "version": "261221_1"
+  },
+  "Outerwear Jackets": {
+    "directory": "outerwear_jackets",
+    "version": "261221_1"
+  },
+  "Outerwear Vests": {
+    "directory": "outerwear_vests",
+    "version": "261221_1"
+  },
+  "Outfit Sets": {
+    "directory": "outfit_sets",
+    "version": "261221_1"
+  },
+  "Overalls": {
+    "directory": "overalls",
+    "version": "261221_1"
+  },
+  "Packing Organizers, Cubes & Folders": {
+    "directory": "packing_organizers_cubes_folders",
+    "version": "261221_1"
+  },
+  "Pajamas": {
+    "directory": "pajamas",
+    "version": "261221_1"
+  },
+  "Pant Suits": {
+    "directory": "pant_suits",
+    "version": "261221_1"
+  },
+  "Panties": {
+    "directory": "panties",
+    "version": "261221_1"
+  },
+  "Pants": {
+    "directory": "pants",
+    "version": "261221_1"
+  },
+  "Pantyhose & Tights": {
+    "directory": "pantyhose_tights",
+    "version": "261221_1"
+  },
+  "Parasols": {
+    "directory": "parasols",
+    "version": "261221_1"
+  },
+  "Passport Holders": {
+    "directory": "passport_holders",
+    "version": "261221_1"
+  },
+  "Pins & Brooches": {
+    "directory": "pins_brooches",
+    "version": "261221_1"
+  },
+  "Pocket Watch Chains": {
+    "directory": "pocket_watch_chains",
+    "version": "261221_1"
+  },
+  "Pocket Watches": {
+    "directory": "pocket_watches",
+    "version": "261221_1"
+  },
+  "Polos": {
+    "directory": "polos",
+    "version": "261221_1"
+  },
+  "Postpartum Support Belts": {
+    "directory": "postpartum_support_belts",
+    "version": "261221_1"
+  },
+  "Purse Handles": {
+    "directory": "purse_handles",
+    "version": "261221_1"
+  },
+  "Rain Coats": {
+    "directory": "rain_coats",
+    "version": "261221_1"
+  },
+  "Rain Suits": {
+    "directory": "rain_suits",
+    "version": "261221_1"
+  },
+  "Rain Umbrellas": {
+    "directory": "rain_umbrellas",
+    "version": "261221_1"
+  },
+  "Refillable Travel Bottles": {
+    "directory": "refillable_travel_bottles",
+    "version": "261221_1"
+  },
+  "Religious Vestments": {
+    "directory": "religious_vestments",
+    "version": "261221_1"
+  },
+  "Reusable Eco Bags": {
+    "directory": "reusable_eco_bags",
+    "version": "261221_1"
+  },
+  "Reusable Training Pants": {
+    "directory": "reusable_training_pants",
+    "version": "261221_1"
+  },
+  "Ring Enhancers": {
+    "directory": "ring_enhancers",
+    "version": "261221_1"
+  },
+  "Ring Settings": {
+    "directory": "ring_settings",
+    "version": "261221_1"
+  },
+  "Ring Sizers": {
+    "directory": "ring_sizers",
+    "version": "261221_1"
+  },
+  "Rings": {
+    "directory": "rings",
+    "version": "261221_1"
+  },
+  "Rompers": {
+    "directory": "rompers",
+    "version": "261221_1"
+  },
+  "Rosaries & Prayer Beads": {
+    "directory": "rosaries_prayer_beads",
+    "version": "261221_1"
+  },
+  "Rugbys": {
+    "directory": "rugbys",
+    "version": "261221_1"
+  },
+  "Running Belts": {
+    "directory": "running_belts",
+    "version": "261221_1"
+  },
+  "Safety Shoes & Boots": {
+    "directory": "safety_shoes_boots",
+    "version": "261221_1"
+  },
+  "Sandals": {
+    "directory": "sandals",
+    "version": "261221_1"
+  },
+  "Sashes": {
+    "directory": "sashes",
+    "version": "261221_1"
+  },
+  "Scarf Rings": {
+    "directory": "scarf_rings",
+    "version": "261221_1"
+  },
+  "Scouting Uniforms": {
+    "directory": "scouting_uniforms",
+    "version": "261221_1"
+  },
+  "Scrimmage Vests": {
+    "directory": "scrimmage_vests",
+    "version": "261221_1"
+  },
+  "Scrub Bottoms": {
+    "directory": "scrub_bottoms",
+    "version": "261221_1"
+  },
+  "Scrub Jackets": {
+    "directory": "scrub_jackets",
+    "version": "261221_1"
+  },
+  "Scrub Sets": {
+    "directory": "scrub_sets",
+    "version": "261221_1"
+  },
+  "Scrub Tops": {
+    "directory": "scrub_tops",
+    "version": "261221_1"
+  },
+  "Shapewear": {
+    "directory": "shapewear",
+    "version": "261221_1"
+  },
+  "Shapewear Bodysuits": {
+    "directory": "shapewear_bodysuits",
+    "version": "261221_1"
+  },
+  "Shapewear Camisoles": {
+    "directory": "shapewear_camisoles",
+    "version": "261221_1"
+  },
+  "Shapewear Panties": {
+    "directory": "shapewear_panties",
+    "version": "261221_1"
+  },
+  "Shapewear Slips": {
+    "directory": "shapewear_slips",
+    "version": "261221_1"
+  },
+  "Shirt Studs": {
+    "directory": "shirt_studs",
+    "version": "261221_1"
+  },
+  "Shoe Bags": {
+    "directory": "shoe_bags",
+    "version": "261221_1"
+  },
+  "Shoe Brushes": {
+    "directory": "shoe_brushes",
+    "version": "261221_1"
+  },
+  "Shoe Care Kits": {
+    "directory": "shoe_care_kits",
+    "version": "261221_1"
+  },
+  "Shoe Cleaners": {
+    "directory": "shoe_cleaners",
+    "version": "261221_1"
+  },
+  "Shoe Decoration Charms": {
+    "directory": "shoe_decoration_charms",
+    "version": "261221_1"
+  },
+  "Shoe Dryers": {
+    "directory": "shoe_dryers",
+    "version": "261221_1"
+  },
+  "Shoe Horns & Boot Jacks": {
+    "directory": "shoe_horns_boot_jacks",
+    "version": "261221_1"
+  },
+  "Shoe Ice & Snow Grips": {
+    "directory": "shoe_ice_snow_grips",
+    "version": "261221_1"
+  },
+  "Shoe Insoles & Inserts": {
+    "directory": "shoe_insoles_inserts",
+    "version": "261221_1"
+  },
+  "Shoe Measuring Devices": {
+    "directory": "shoe_measuring_devices",
+    "version": "261221_1"
+  },
+  "Shoe Odor Control": {
+    "directory": "shoe_odor_control",
+    "version": "261221_1"
+  },
+  "Shoe Polish": {
+    "directory": "shoe_polish",
+    "version": "261221_1"
+  },
+  "Shoe Repair Glue": {
+    "directory": "shoe_repair_glue",
+    "version": "261221_1"
+  },
+  "Shoe Replacement Soles & Heels": {
+    "directory": "shoe_replacement_soles_heels",
+    "version": "261221_1"
+  },
+  "Shoe Trees & Boot Shapers": {
+    "directory": "shoe_trees_boot_shapers",
+    "version": "261221_1"
+  },
+  "Shoelaces": {
+    "directory": "shoelaces",
+    "version": "261221_1"
+  },
+  "Shorts": {
+    "directory": "shorts",
+    "version": "261221_1"
+  },
+  "Shrugs & Boleros": {
+    "directory": "shrugs_boleros",
+    "version": "261221_1"
+  },
+  "Ski Jackets": {
+    "directory": "ski_jackets",
+    "version": "261221_1"
+  },
+  "Ski Pants": {
+    "directory": "ski_pants",
+    "version": "261221_1"
+  },
+  "Skirt Suits": {
+    "directory": "skirt_suits",
+    "version": "261221_1"
+  },
+  "Skirts": {
+    "directory": "skirts",
+    "version": "261221_1"
+  },
+  "Skorts": {
+    "directory": "skorts",
+    "version": "261221_1"
+  },
+  "Sleepwear Robes & Bathrobes": {
+    "directory": "sleepwear_robes_bathrobes",
+    "version": "261221_1"
+  },
+  "Slippers": {
+    "directory": "slippers",
+    "version": "261221_1"
+  },
+  "Slips": {
+    "directory": "slips",
+    "version": "261221_1"
+  },
+  "Snow Jackets": {
+    "directory": "snow_jackets",
+    "version": "261221_1"
+  },
+  "Snow Pants": {
+    "directory": "snow_pants",
+    "version": "261221_1"
+  },
+  "Snowboard Pants": {
+    "directory": "snowboard_pants",
+    "version": "261221_1"
+  },
+  "Snowsuits": {
+    "directory": "snowsuits",
+    "version": "261221_1"
+  },
+  "Soccer Cleats": {
+    "directory": "soccer_cleats",
+    "version": "261221_1"
+  },
+  "Socks": {
+    "directory": "socks",
+    "version": "261221_1"
+  },
+  "Sports Bras": {
+    "directory": "sports_bras",
+    "version": "261221_1"
+  },
+  "Sports Fan Jerseys": {
+    "directory": "sports_fan_jerseys",
+    "version": "261221_1"
+  },
+  "Sports Sweatbands": {
+    "directory": "sports_sweatbands",
+    "version": "261221_1"
+  },
+  "Stockings": {
+    "directory": "stockings",
+    "version": "261221_1"
+  },
+  "Suit Jackets, Blazers & Sport Coats": {
+    "directory": "suit_jackets_blazers_sport_coats",
+    "version": "261221_1"
+  },
+  "Sunglasses": {
+    "directory": "sunglasses",
+    "version": "261221_1"
+  },
+  "Sunglasses Replacement Lenses": {
+    "directory": "sunglasses_replacement_lenses",
+    "version": "261221_1"
+  },
+  "Surgical Gowns": {
+    "directory": "surgical_gowns",
+    "version": "261221_1"
+  },
+  "Suspenders": {
+    "directory": "suspenders",
+    "version": "261221_1"
+  },
+  "Sweater Vests": {
+    "directory": "sweater_vests",
+    "version": "261221_1"
+  },
+  "Sweaters": {
+    "directory": "sweaters",
+    "version": "261221_1"
+  },
+  "Sweatpants": {
+    "directory": "sweatpants",
+    "version": "261221_1"
+  },
+  "Sweatshirts & Hoodies": {
+    "directory": "sweatshirts_hoodies",
+    "version": "261221_1"
+  },
+  "Sweatsuits": {
+    "directory": "sweatsuits",
+    "version": "261221_1"
+  },
+  "Swim Parkas": {
+    "directory": "swim_parkas",
+    "version": "261221_1"
+  },
+  "Swimsuit Sets": {
+    "directory": "swimsuit_sets",
+    "version": "261221_1"
+  },
+  "Swimwear Bottoms": {
+    "directory": "swimwear_bottoms",
+    "version": "261221_1"
+  },
+  "Swimwear Cover-Ups": {
+    "directory": "swimwear_cover_ups",
+    "version": "261221_1"
+  },
+  "T-Shirts": {
+    "directory": "t_shirts",
+    "version": "261221_1"
+  },
+  "Tailored Vests": {
+    "directory": "tailored_vests",
+    "version": "261221_1"
+  },
+  "Tank Tops": {
+    "directory": "tank_tops",
+    "version": "261221_1"
+  },
+  "Teddies & Bodystockings": {
+    "directory": "teddies_bodystockings",
+    "version": "261221_1"
+  },
+  "Tennis Shoes": {
+    "directory": "tennis_shoes",
+    "version": "261221_1"
+  },
+  "Thigh Shapers": {
+    "directory": "thigh_shapers",
+    "version": "261221_1"
+  },
+  "Tiaras, Crowns & Wreaths": {
+    "directory": "tiaras_crowns_wreaths",
+    "version": "261221_1"
+  },
+  "Tie Pins": {
+    "directory": "tie_pins",
+    "version": "261221_1"
+  },
+  "Toe Rings": {
+    "directory": "toe_rings",
+    "version": "261221_1"
+  },
+  "Tongue Rings": {
+    "directory": "tongue_rings",
+    "version": "261221_1"
+  },
+  "Traditional Abayas": {
+    "directory": "traditional_abayas",
+    "version": "261221_1"
+  },
+  "Traditional Boubous": {
+    "directory": "traditional_boubous",
+    "version": "261221_1"
+  },
+  "Traditional Cheongsams": {
+    "directory": "traditional_cheongsams",
+    "version": "261221_1"
+  },
+  "Traditional Cholis": {
+    "directory": "traditional_cholis",
+    "version": "261221_1"
+  },
+  "Traditional Dirndls": {
+    "directory": "traditional_dirndls",
+    "version": "261221_1"
+  },
+  "Traditional Djellabas": {
+    "directory": "traditional_djellabas",
+    "version": "261221_1"
+  },
+  "Traditional Huipils": {
+    "directory": "traditional_huipils",
+    "version": "261221_1"
+  },
+  "Traditional Jingle Dresses": {
+    "directory": "traditional_jingle_dresses",
+    "version": "261221_1"
+  },
+  "Traditional Kilts": {
+    "directory": "traditional_kilts",
+    "version": "261221_1"
+  },
+  "Traditional Kimonos": {
+    "directory": "traditional_kimonos",
+    "version": "261221_1"
+  },
+  "Traditional Kurtas": {
+    "directory": "traditional_kurtas",
+    "version": "261221_1"
+  },
+  "Traditional Lederhosens": {
+    "directory": "traditional_lederhosens",
+    "version": "261221_1"
+  },
+  "Traditional Salwar Kameez": {
+    "directory": "traditional_salwar_kameez",
+    "version": "261221_1"
+  },
+  "Traditional Saris": {
+    "directory": "traditional_saris",
+    "version": "261221_1"
+  },
+  "Traditional Sporrans": {
+    "directory": "traditional_sporrans",
+    "version": "261221_1"
+  },
+  "Travel Pillows": {
+    "directory": "travel_pillows",
+    "version": "261221_1"
+  },
+  "Travel Sleep Collars": {
+    "directory": "travel_sleep_collars",
+    "version": "261221_1"
+  },
+  "Tuxedos": {
+    "directory": "tuxedos",
+    "version": "261221_1"
+  },
+  "Underpants": {
+    "directory": "underpants",
+    "version": "261221_1"
+  },
+  "Undershirts": {
+    "directory": "undershirts",
+    "version": "261221_1"
+  },
+  "Unitards & Leotards": {
+    "directory": "unitards_leotards",
+    "version": "261221_1"
+  },
+  "Veils": {
+    "directory": "veils",
+    "version": "261221_1"
+  },
+  "Volleyball Shoes": {
+    "directory": "volleyball_shoes",
+    "version": "261221_1"
+  },
+  "Waist Shapers": {
+    "directory": "waist_shapers",
+    "version": "261221_1"
+  },
+  "Wallets": {
+    "directory": "wallets",
+    "version": "261221_1"
+  },
+  "Watch & Clock Hands": {
+    "directory": "watch_clock_hands",
+    "version": "261221_1"
+  },
+  "Watch Band Spring Bars": {
+    "directory": "watch_band_spring_bars",
+    "version": "261221_1"
+  },
+  "Watch Bezels": {
+    "directory": "watch_bezels",
+    "version": "261221_1"
+  },
+  "Watch Boxes & Cases": {
+    "directory": "watch_boxes_cases",
+    "version": "261221_1"
+  },
+  "Watch Crystals": {
+    "directory": "watch_crystals",
+    "version": "261221_1"
+  },
+  "Watch Faces": {
+    "directory": "watch_faces",
+    "version": "261221_1"
+  },
+  "Watch Housings": {
+    "directory": "watch_housings",
+    "version": "261221_1"
+  },
+  "Watch Movements": {
+    "directory": "watch_movements",
+    "version": "261221_1"
+  },
+  "Watch Parts & Kits": {
+    "directory": "watch_parts_kits",
+    "version": "261221_1"
+  },
+  "Watch Repair Tools & Kits": {
+    "directory": "watch_repair_tools_kits",
+    "version": "261221_1"
+  },
+  "Watch Winders": {
+    "directory": "watch_winders",
+    "version": "261221_1"
+  },
+  "Wedding Dresses": {
+    "directory": "wedding_dresses",
+    "version": "261221_1"
+  },
+  "Wedding Rings": {
+    "directory": "wedding_rings",
+    "version": "261221_1"
+  },
+  "Wig Caps": {
+    "directory": "wig_caps",
+    "version": "261221_1"
+  },
+  "Wigs & Toupees": {
+    "directory": "wigs_toupees",
+    "version": "261221_1"
+  },
+  "Workwear Overalls & Coveralls": {
+    "directory": "workwear_overalls_coveralls",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Aprons": {
+    "directory": "workwear_uniform_aprons",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Badges": {
+    "directory": "workwear_uniform_badges",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Bottoms": {
+    "directory": "workwear_uniform_bottoms",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Dresses": {
+    "directory": "workwear_uniform_dresses",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Hats": {
+    "directory": "workwear_uniform_hats",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Jackets": {
+    "directory": "workwear_uniform_jackets",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Outfit Sets": {
+    "directory": "workwear_uniform_outfit_sets",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Tops": {
+    "directory": "workwear_uniform_tops",
+    "version": "261221_1"
+  },
+  "Workwear Uniform Vests": {
+    "directory": "workwear_uniform_vests",
+    "version": "261221_1"
+  },
+  "Wristbands": {
+    "directory": "wristbands",
+    "version": "261221_1"
+  },
+  "Wristwatch Bands": {
+    "directory": "wristwatch_bands",
+    "version": "261221_1"
+  },
+  "Wristwatches": {
+    "directory": "wristwatches",
+    "version": "261221_1"
+  }
+}

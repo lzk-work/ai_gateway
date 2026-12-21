@@ -1,0 +1,510 @@
+{
+  "360° Cameras": {
+    "directory": "360_cameras",
+    "version": "261221_1"
+  },
+  "Aerial Drone Accessories": {
+    "directory": "aerial_drone_accessories",
+    "version": "261221_1"
+  },
+  "Aerial Drone Controllers": {
+    "directory": "aerial_drone_controllers",
+    "version": "261221_1"
+  },
+  "Aerial Drone Goggles": {
+    "directory": "aerial_drone_goggles",
+    "version": "261221_1"
+  },
+  "Aerial Drone Propeller Guards": {
+    "directory": "aerial_drone_propeller_guards",
+    "version": "261221_1"
+  },
+  "Aerial Drone Replacement Parts": {
+    "directory": "aerial_drone_replacement_parts",
+    "version": "261221_1"
+  },
+  "Aerial Drones": {
+    "directory": "aerial_drones",
+    "version": "261221_1"
+  },
+  "Archival Photo & Negative Sleeves": {
+    "directory": "archival_photo_negative_sleeves",
+    "version": "261221_1"
+  },
+  "Camera & Camcorder Mounts": {
+    "directory": "camera_camcorder_mounts",
+    "version": "261221_1"
+  },
+  "Camera Accessory Bundles": {
+    "directory": "camera_accessory_bundles",
+    "version": "261221_1"
+  },
+  "Camera Bag Padded Partitions": {
+    "directory": "camera_bag_padded_partitions",
+    "version": "261221_1"
+  },
+  "Camera Bags & Cases": {
+    "directory": "camera_bags_cases",
+    "version": "261221_1"
+  },
+  "Camera Battery Grips": {
+    "directory": "camera_battery_grips",
+    "version": "261221_1"
+  },
+  "Camera Belts & Harnesses": {
+    "directory": "camera_belts_harnesses",
+    "version": "261221_1"
+  },
+  "Camera Cleaning Equipment": {
+    "directory": "camera_cleaning_equipment",
+    "version": "261221_1"
+  },
+  "Camera Docking Stations": {
+    "directory": "camera_docking_stations",
+    "version": "261221_1"
+  },
+  "Camera Film": {
+    "directory": "camera_film",
+    "version": "261221_1"
+  },
+  "Camera Film Backs & Holders": {
+    "directory": "camera_film_backs_holders",
+    "version": "261221_1"
+  },
+  "Camera Film Winders": {
+    "directory": "camera_film_winders",
+    "version": "261221_1"
+  },
+  "Camera Flash Adapters": {
+    "directory": "camera_flash_adapters",
+    "version": "261221_1"
+  },
+  "Camera Flash Brackets": {
+    "directory": "camera_flash_brackets",
+    "version": "261221_1"
+  },
+  "Camera Flash Diffusers": {
+    "directory": "camera_flash_diffusers",
+    "version": "261221_1"
+  },
+  "Camera Flash Slave Trigger Units": {
+    "directory": "camera_flash_slave_trigger_units",
+    "version": "261221_1"
+  },
+  "Camera Flash Snoots": {
+    "directory": "camera_flash_snoots",
+    "version": "261221_1"
+  },
+  "Camera Flashes": {
+    "directory": "camera_flashes",
+    "version": "261221_1"
+  },
+  "Camera LCD Hoods": {
+    "directory": "camera_lcd_hoods",
+    "version": "261221_1"
+  },
+  "Camera Lenses": {
+    "directory": "camera_lenses",
+    "version": "261221_1"
+  },
+  "Camera Lighting Sync Cords": {
+    "directory": "camera_lighting_sync_cords",
+    "version": "261221_1"
+  },
+  "Camera Rain Covers": {
+    "directory": "camera_rain_covers",
+    "version": "261221_1"
+  },
+  "Camera Remote Controls": {
+    "directory": "camera_remote_controls",
+    "version": "261221_1"
+  },
+  "Camera Stabilizers": {
+    "directory": "camera_stabilizers",
+    "version": "261221_1"
+  },
+  "Camera Straps": {
+    "directory": "camera_straps",
+    "version": "261221_1"
+  },
+  "Camera Tool Kits": {
+    "directory": "camera_tool_kits",
+    "version": "261221_1"
+  },
+  "Camera Vests & Jackets": {
+    "directory": "camera_vests_jackets",
+    "version": "261221_1"
+  },
+  "Conversion Lenses": {
+    "directory": "conversion_lenses",
+    "version": "261221_1"
+  },
+  "Darkroom Analyzers": {
+    "directory": "darkroom_analyzers",
+    "version": "261221_1"
+  },
+  "Darkroom Developing Trays": {
+    "directory": "darkroom_developing_trays",
+    "version": "261221_1"
+  },
+  "Darkroom Dry Mount Presses": {
+    "directory": "darkroom_dry_mount_presses",
+    "version": "261221_1"
+  },
+  "Darkroom Easels": {
+    "directory": "darkroom_easels",
+    "version": "261221_1"
+  },
+  "Darkroom Fans & Louvers": {
+    "directory": "darkroom_fans_louvers",
+    "version": "261221_1"
+  },
+  "Darkroom Film & Print Processors": {
+    "directory": "darkroom_film_print_processors",
+    "version": "261221_1"
+  },
+  "Darkroom Focusers & Magnifiers": {
+    "directory": "darkroom_focusers_magnifiers",
+    "version": "261221_1"
+  },
+  "Darkroom Paper Safes": {
+    "directory": "darkroom_paper_safes",
+    "version": "261221_1"
+  },
+  "Darkroom Print & Film Dryers": {
+    "directory": "darkroom_print_film_dryers",
+    "version": "261221_1"
+  },
+  "Darkroom Print & Film Washers": {
+    "directory": "darkroom_print_film_washers",
+    "version": "261221_1"
+  },
+  "Darkroom Print Tongs": {
+    "directory": "darkroom_print_tongs",
+    "version": "261221_1"
+  },
+  "Darkroom Roller Transport Processors": {
+    "directory": "darkroom_roller_transport_processors",
+    "version": "261221_1"
+  },
+  "Darkroom Safelight Filters": {
+    "directory": "darkroom_safelight_filters",
+    "version": "261221_1"
+  },
+  "Darkroom Safelights": {
+    "directory": "darkroom_safelights",
+    "version": "261221_1"
+  },
+  "Darkroom Sinks": {
+    "directory": "darkroom_sinks",
+    "version": "261221_1"
+  },
+  "Darkroom Squeegees": {
+    "directory": "darkroom_squeegees",
+    "version": "261221_1"
+  },
+  "Darkroom Tanks & Reels": {
+    "directory": "darkroom_tanks_reels",
+    "version": "261221_1"
+  },
+  "Darkroom Timers": {
+    "directory": "darkroom_timers",
+    "version": "261221_1"
+  },
+  "Darkroom Water Temperature Controls": {
+    "directory": "darkroom_water_temperature_controls",
+    "version": "261221_1"
+  },
+  "Dew Shields": {
+    "directory": "dew_shields",
+    "version": "261221_1"
+  },
+  "Digital Camera Backs": {
+    "directory": "digital_camera_backs",
+    "version": "261221_1"
+  },
+  "Digital Camera Parts": {
+    "directory": "digital_camera_parts",
+    "version": "261221_1"
+  },
+  "Digital Cameras": {
+    "directory": "digital_cameras",
+    "version": "261221_1"
+  },
+  "Disposable Cameras": {
+    "directory": "disposable_cameras",
+    "version": "261221_1"
+  },
+  "Drone Propellers": {
+    "directory": "drone_propellers",
+    "version": "261221_1"
+  },
+  "Dummy Cameras": {
+    "directory": "dummy_cameras",
+    "version": "261221_1"
+  },
+  "Film Camera Parts": {
+    "directory": "film_camera_parts",
+    "version": "261221_1"
+  },
+  "Film Cameras": {
+    "directory": "film_cameras",
+    "version": "261221_1"
+  },
+  "Follow-Focus Levers": {
+    "directory": "follow_focus_levers",
+    "version": "261221_1"
+  },
+  "Instant Cameras": {
+    "directory": "instant_cameras",
+    "version": "261221_1"
+  },
+  "Lens Boards": {
+    "directory": "lens_boards",
+    "version": "261221_1"
+  },
+  "Lens Caps": {
+    "directory": "lens_caps",
+    "version": "261221_1"
+  },
+  "Lens Cases": {
+    "directory": "lens_cases",
+    "version": "261221_1"
+  },
+  "Lens Extension Tubes": {
+    "directory": "lens_extension_tubes",
+    "version": "261221_1"
+  },
+  "Lens Filter Holders": {
+    "directory": "lens_filter_holders",
+    "version": "261221_1"
+  },
+  "Lens Filter Step Rings": {
+    "directory": "lens_filter_step_rings",
+    "version": "261221_1"
+  },
+  "Lens Filters": {
+    "directory": "lens_filters",
+    "version": "261221_1"
+  },
+  "Lens Hoods": {
+    "directory": "lens_hoods",
+    "version": "261221_1"
+  },
+  "Lens Mount Adapters": {
+    "directory": "lens_mount_adapters",
+    "version": "261221_1"
+  },
+  "Lens Supports": {
+    "directory": "lens_supports",
+    "version": "261221_1"
+  },
+  "Light Meters": {
+    "directory": "light_meters",
+    "version": "261221_1"
+  },
+  "Line-Scan Cameras": {
+    "directory": "line_scan_cameras",
+    "version": "261221_1"
+  },
+  "Monopods": {
+    "directory": "monopods",
+    "version": "261221_1"
+  },
+  "Movie Cameras": {
+    "directory": "movie_cameras",
+    "version": "261221_1"
+  },
+  "On-Camera Lights": {
+    "directory": "on_camera_lights",
+    "version": "261221_1"
+  },
+  "Other Camera Accessories": {
+    "directory": "other_camera_accessories",
+    "version": "261221_1"
+  },
+  "Other Darkroom Accessories": {
+    "directory": "other_darkroom_accessories",
+    "version": "261221_1"
+  },
+  "Photo Enlarger Filters": {
+    "directory": "photo_enlarger_filters",
+    "version": "261221_1"
+  },
+  "Photo Enlarger Heads": {
+    "directory": "photo_enlarger_heads",
+    "version": "261221_1"
+  },
+  "Photo Enlarger Lens Mounts": {
+    "directory": "photo_enlarger_lens_mounts",
+    "version": "261221_1"
+  },
+  "Photo Enlarger Lenses": {
+    "directory": "photo_enlarger_lenses",
+    "version": "261221_1"
+  },
+  "Photo Enlargers": {
+    "directory": "photo_enlargers",
+    "version": "261221_1"
+  },
+  "Photo Enlarging Paper": {
+    "directory": "photo_enlarging_paper",
+    "version": "261221_1"
+  },
+  "Photo Studio Backgrounds": {
+    "directory": "photo_studio_backgrounds",
+    "version": "261221_1"
+  },
+  "Photo Studio Posing Props": {
+    "directory": "photo_studio_posing_props",
+    "version": "261221_1"
+  },
+  "Photography Constant Lighting Units": {
+    "directory": "photography_constant_lighting_units",
+    "version": "261221_1"
+  },
+  "Photography Developer": {
+    "directory": "photography_developer",
+    "version": "261221_1"
+  },
+  "Photography Fixers": {
+    "directory": "photography_fixers",
+    "version": "261221_1"
+  },
+  "Photography Flash Heads": {
+    "directory": "photography_flash_heads",
+    "version": "261221_1"
+  },
+  "Photography Light Tents": {
+    "directory": "photography_light_tents",
+    "version": "261221_1"
+  },
+  "Photography Lighting Barn Door Frames": {
+    "directory": "photography_lighting_barn_door_frames",
+    "version": "261221_1"
+  },
+  "Photography Lighting Barn Doors": {
+    "directory": "photography_lighting_barn_doors",
+    "version": "261221_1"
+  },
+  "Photography Lighting Mounting Hardware": {
+    "directory": "photography_lighting_mounting_hardware",
+    "version": "261221_1"
+  },
+  "Photography Lighting Reflectors": {
+    "directory": "photography_lighting_reflectors",
+    "version": "261221_1"
+  },
+  "Photography Lighting Stands & Booms": {
+    "directory": "photography_lighting_stands_booms",
+    "version": "261221_1"
+  },
+  "Photography Lighting Umbrellas": {
+    "directory": "photography_lighting_umbrellas",
+    "version": "261221_1"
+  },
+  "Photography Lighting Weight Bags": {
+    "directory": "photography_lighting_weight_bags",
+    "version": "261221_1"
+  },
+  "Photography Monolights": {
+    "directory": "photography_monolights",
+    "version": "261221_1"
+  },
+  "Photography Negative Carriers": {
+    "directory": "photography_negative_carriers",
+    "version": "261221_1"
+  },
+  "Photography Shooting Tables": {
+    "directory": "photography_shooting_tables",
+    "version": "261221_1"
+  },
+  "Photography Slide Holders": {
+    "directory": "photography_slide_holders",
+    "version": "261221_1"
+  },
+  "Photography Slide Viewers": {
+    "directory": "photography_slide_viewers",
+    "version": "261221_1"
+  },
+  "Photography Slides": {
+    "directory": "photography_slides",
+    "version": "261221_1"
+  },
+  "Photography Softboxes": {
+    "directory": "photography_softboxes",
+    "version": "261221_1"
+  },
+  "Photography Stop Baths": {
+    "directory": "photography_stop_baths",
+    "version": "261221_1"
+  },
+  "Photography Toners": {
+    "directory": "photography_toners",
+    "version": "261221_1"
+  },
+  "Selfie Sticks": {
+    "directory": "selfie_sticks",
+    "version": "261221_1"
+  },
+  "Skins for Aerial Drones": {
+    "directory": "skins_for_aerial_drones",
+    "version": "261221_1"
+  },
+  "Skins for Cameras": {
+    "directory": "skins_for_cameras",
+    "version": "261221_1"
+  },
+  "Stock Photographs": {
+    "directory": "stock_photographs",
+    "version": "261221_1"
+  },
+  "Surveillance Camera Housings": {
+    "directory": "surveillance_camera_housings",
+    "version": "261221_1"
+  },
+  "Surveillance Camera Lenses": {
+    "directory": "surveillance_camera_lenses",
+    "version": "261221_1"
+  },
+  "Surveillance Cameras": {
+    "directory": "surveillance_cameras",
+    "version": "261221_1"
+  },
+  "Transparency Lightboxes & Light Tables": {
+    "directory": "transparency_lightboxes_light_tables",
+    "version": "261221_1"
+  },
+  "Tripod Cases": {
+    "directory": "tripod_cases",
+    "version": "261221_1"
+  },
+  "Tripod Heads": {
+    "directory": "tripod_heads",
+    "version": "261221_1"
+  },
+  "Tripods": {
+    "directory": "tripods",
+    "version": "261221_1"
+  },
+  "Underwater Camera Housings": {
+    "directory": "underwater_camera_housings",
+    "version": "261221_1"
+  },
+  "Underwater Cameras": {
+    "directory": "underwater_cameras",
+    "version": "261221_1"
+  },
+  "Video Camera Microphones": {
+    "directory": "video_camera_microphones",
+    "version": "261221_1"
+  },
+  "Video Camera Parts": {
+    "directory": "video_camera_parts",
+    "version": "261221_1"
+  },
+  "Video Cameras": {
+    "directory": "video_cameras",
+    "version": "261221_1"
+  }
+}

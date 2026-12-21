@@ -1,0 +1,442 @@
+{
+  "Air Fresheners": {
+    "directory": "air_fresheners",
+    "version": "261221_1"
+  },
+  "All Purpose Cleaners": {
+    "directory": "all_purpose_cleaners",
+    "version": "261221_1"
+  },
+  "Bathroom Cleaners": {
+    "directory": "bathroom_cleaners",
+    "version": "261221_1"
+  },
+  "Bathtub & Shower Organizers": {
+    "directory": "bathtub_shower_organizers",
+    "version": "261221_1"
+  },
+  "Beeswax Food Wraps": {
+    "directory": "beeswax_food_wraps",
+    "version": "261221_1"
+  },
+  "Broom & Mop Handles": {
+    "directory": "broom_mop_handles",
+    "version": "261221_1"
+  },
+  "Broom Heads": {
+    "directory": "broom_heads",
+    "version": "261221_1"
+  },
+  "Brooms": {
+    "directory": "brooms",
+    "version": "261221_1"
+  },
+  "Buckets": {
+    "directory": "buckets",
+    "version": "261221_1"
+  },
+  "Cabinet Organizers": {
+    "directory": "cabinet_organizers",
+    "version": "261221_1"
+  },
+  "Candles": {
+    "directory": "candles",
+    "version": "261221_1"
+  },
+  "Carpet Cleaners": {
+    "directory": "carpet_cleaners",
+    "version": "261221_1"
+  },
+  "Cleaning Brushes": {
+    "directory": "cleaning_brushes",
+    "version": "261221_1"
+  },
+  "Cleaning Cloths & Wipes": {
+    "directory": "cleaning_cloths_wipes",
+    "version": "261221_1"
+  },
+  "Cleaning Gloves": {
+    "directory": "cleaning_gloves",
+    "version": "261221_1"
+  },
+  "Cleaning Sponges & Scrubbing Pads": {
+    "directory": "cleaning_sponges_scrubbing_pads",
+    "version": "261221_1"
+  },
+  "Closet Organizers": {
+    "directory": "closet_organizers",
+    "version": "261221_1"
+  },
+  "Clothes Drying Racks": {
+    "directory": "clothes_drying_racks",
+    "version": "261221_1"
+  },
+  "Clothes Hangers": {
+    "directory": "clothes_hangers",
+    "version": "261221_1"
+  },
+  "Clothes Lines": {
+    "directory": "clothes_lines",
+    "version": "261221_1"
+  },
+  "Clothes Pins": {
+    "directory": "clothes_pins",
+    "version": "261221_1"
+  },
+  "Clothes Racks": {
+    "directory": "clothes_racks",
+    "version": "261221_1"
+  },
+  "Coat Hooks": {
+    "directory": "coat_hooks",
+    "version": "261221_1"
+  },
+  "Deck Boxes": {
+    "directory": "deck_boxes",
+    "version": "261221_1"
+  },
+  "Dish Soaps": {
+    "directory": "dish_soaps",
+    "version": "261221_1"
+  },
+  "Dishwasher Detergents": {
+    "directory": "dishwasher_detergents",
+    "version": "261221_1"
+  },
+  "Disinfectant Sprays": {
+    "directory": "disinfectant_sprays",
+    "version": "261221_1"
+  },
+  "Disposable Cutlery Sets": {
+    "directory": "disposable_cutlery_sets",
+    "version": "261221_1"
+  },
+  "Disposable Forks": {
+    "directory": "disposable_forks",
+    "version": "261221_1"
+  },
+  "Disposable Knives": {
+    "directory": "disposable_knives",
+    "version": "261221_1"
+  },
+  "Disposable Serving Trays": {
+    "directory": "disposable_serving_trays",
+    "version": "261221_1"
+  },
+  "Disposable Spoons": {
+    "directory": "disposable_spoons",
+    "version": "261221_1"
+  },
+  "Disposable Storage Bags": {
+    "directory": "disposable_storage_bags",
+    "version": "261221_1"
+  },
+  "Drain Openers": {
+    "directory": "drain_openers",
+    "version": "261221_1"
+  },
+  "Drawer & Shelf Liners": {
+    "directory": "drawer_shelf_liners",
+    "version": "261221_1"
+  },
+  "Dryer Balls": {
+    "directory": "dryer_balls",
+    "version": "261221_1"
+  },
+  "Dryer Sheets": {
+    "directory": "dryer_sheets",
+    "version": "261221_1"
+  },
+  "Dusters": {
+    "directory": "dusters",
+    "version": "261221_1"
+  },
+  "Dustpans & Dustpan & Brush Sets": {
+    "directory": "dustpans_dustpan_brush_sets",
+    "version": "261221_1"
+  },
+  "Electronic Insect Killers": {
+    "directory": "electronic_insect_killers",
+    "version": "261221_1"
+  },
+  "Fabric Sizing": {
+    "directory": "fabric_sizing",
+    "version": "261221_1"
+  },
+  "Fabric Softeners": {
+    "directory": "fabric_softeners",
+    "version": "261221_1"
+  },
+  "Fabric Starch": {
+    "directory": "fabric_starch",
+    "version": "261221_1"
+  },
+  "Fabric Wrinkle Removers": {
+    "directory": "fabric_wrinkle_removers",
+    "version": "261221_1"
+  },
+  "Facial Tissue": {
+    "directory": "facial_tissue",
+    "version": "261221_1"
+  },
+  "Flushable Cleansing Cloths": {
+    "directory": "flushable_cleansing_cloths",
+    "version": "261221_1"
+  },
+  "Fly Swatters": {
+    "directory": "fly_swatters",
+    "version": "261221_1"
+  },
+  "Foam Cups": {
+    "directory": "foam_cups",
+    "version": "261221_1"
+  },
+  "Food Wraps": {
+    "directory": "food_wraps",
+    "version": "261221_1"
+  },
+  "Fragrance Oils": {
+    "directory": "fragrance_oils",
+    "version": "261221_1"
+  },
+  "Garage Cabinets": {
+    "directory": "garage_cabinets",
+    "version": "261221_1"
+  },
+  "Garbage Bags": {
+    "directory": "garbage_bags",
+    "version": "261221_1"
+  },
+  "Garbage Cans & Wastebaskets": {
+    "directory": "garbage_cans_wastebaskets",
+    "version": "261221_1"
+  },
+  "Glass Cleaners": {
+    "directory": "glass_cleaners",
+    "version": "261221_1"
+  },
+  "Hanging Organizers": {
+    "directory": "hanging_organizers",
+    "version": "261221_1"
+  },
+  "Home Fragrance Sachets": {
+    "directory": "home_fragrance_sachets",
+    "version": "261221_1"
+  },
+  "Household Cleaners": {
+    "directory": "household_cleaners",
+    "version": "261221_1"
+  },
+  "Incense": {
+    "directory": "incense",
+    "version": "261221_1"
+  },
+  "Incense Burners & Holders": {
+    "directory": "incense_burners_holders",
+    "version": "261221_1"
+  },
+  "Insect & Pest Repellent": {
+    "directory": "insect_pest_repellent",
+    "version": "261221_1"
+  },
+  "Kitchen Cleaners": {
+    "directory": "kitchen_cleaners",
+    "version": "261221_1"
+  },
+  "Laundry Baskets, Sorters & Hampers": {
+    "directory": "laundry_baskets_sorters_hampers",
+    "version": "261221_1"
+  },
+  "Laundry Bleach": {
+    "directory": "laundry_bleach",
+    "version": "261221_1"
+  },
+  "Laundry Detergents": {
+    "directory": "laundry_detergents",
+    "version": "261221_1"
+  },
+  "Laundry Sanitizers": {
+    "directory": "laundry_sanitizers",
+    "version": "261221_1"
+  },
+  "Laundry Scent Boosters": {
+    "directory": "laundry_scent_boosters",
+    "version": "261221_1"
+  },
+  "Laundry Wash Bags": {
+    "directory": "laundry_wash_bags",
+    "version": "261221_1"
+  },
+  "Light Bulb Fragrance Rings": {
+    "directory": "light_bulb_fragrance_rings",
+    "version": "261221_1"
+  },
+  "Lint Removers": {
+    "directory": "lint_removers",
+    "version": "261221_1"
+  },
+  "Locker Shelves": {
+    "directory": "locker_shelves",
+    "version": "261221_1"
+  },
+  "Mop Heads": {
+    "directory": "mop_heads",
+    "version": "261221_1"
+  },
+  "Mops": {
+    "directory": "mops",
+    "version": "261221_1"
+  },
+  "Moth Protection": {
+    "directory": "moth_protection",
+    "version": "261221_1"
+  },
+  "Oil Diffusers": {
+    "directory": "oil_diffusers",
+    "version": "261221_1"
+  },
+  "Organizing Racks": {
+    "directory": "organizing_racks",
+    "version": "261221_1"
+  },
+  "Overhead Storage Racks": {
+    "directory": "overhead_storage_racks",
+    "version": "261221_1"
+  },
+  "Paper Bowls": {
+    "directory": "paper_bowls",
+    "version": "261221_1"
+  },
+  "Paper Cups": {
+    "directory": "paper_cups",
+    "version": "261221_1"
+  },
+  "Paper Plates": {
+    "directory": "paper_plates",
+    "version": "261221_1"
+  },
+  "Paper Towels": {
+    "directory": "paper_towels",
+    "version": "261221_1"
+  },
+  "Parchment Paper": {
+    "directory": "parchment_paper",
+    "version": "261221_1"
+  },
+  "Pest Bait, Traps & Killers": {
+    "directory": "pest_bait_traps_killers",
+    "version": "261221_1"
+  },
+  "Pet Stain Remover": {
+    "directory": "pet_stain_remover",
+    "version": "261221_1"
+  },
+  "Plastic Cups": {
+    "directory": "plastic_cups",
+    "version": "261221_1"
+  },
+  "Plug-in Fragrance Warmer Refills": {
+    "directory": "plug_in_fragrance_warmer_refills",
+    "version": "261221_1"
+  },
+  "Potpourri": {
+    "directory": "potpourri",
+    "version": "261221_1"
+  },
+  "Reed Diffusers": {
+    "directory": "reed_diffusers",
+    "version": "261221_1"
+  },
+  "Rodent Traps": {
+    "directory": "rodent_traps",
+    "version": "261221_1"
+  },
+  "Sanitizer Sprays": {
+    "directory": "sanitizer_sprays",
+    "version": "261221_1"
+  },
+  "Sanitizer Wands": {
+    "directory": "sanitizer_wands",
+    "version": "261221_1"
+  },
+  "Shelves & Shelf Units": {
+    "directory": "shelves_shelf_units",
+    "version": "261221_1"
+  },
+  "Shoe Racks": {
+    "directory": "shoe_racks",
+    "version": "261221_1"
+  },
+  "Sink Caddies": {
+    "directory": "sink_caddies",
+    "version": "261221_1"
+  },
+  "Spray Bottles": {
+    "directory": "spray_bottles",
+    "version": "261221_1"
+  },
+  "Squeegees": {
+    "directory": "squeegees",
+    "version": "261221_1"
+  },
+  "Stain Remover": {
+    "directory": "stain_remover",
+    "version": "261221_1"
+  },
+  "Storage Chests & Boxes": {
+    "directory": "storage_chests_boxes",
+    "version": "261221_1"
+  },
+  "Storage Crates": {
+    "directory": "storage_crates",
+    "version": "261221_1"
+  },
+  "Storage Lockers": {
+    "directory": "storage_lockers",
+    "version": "261221_1"
+  },
+  "Storage Sheds": {
+    "directory": "storage_sheds",
+    "version": "261221_1"
+  },
+  "Surface Cleaning Scrapers": {
+    "directory": "surface_cleaning_scrapers",
+    "version": "261221_1"
+  },
+  "Toilet Brushes & Holders": {
+    "directory": "toilet_brushes_holders",
+    "version": "261221_1"
+  },
+  "Toilet Paper": {
+    "directory": "toilet_paper",
+    "version": "261221_1"
+  },
+  "Towel Holders": {
+    "directory": "towel_holders",
+    "version": "261221_1"
+  },
+  "Track Storage Systems": {
+    "directory": "track_storage_systems",
+    "version": "261221_1"
+  },
+  "Urinal Deodorizers": {
+    "directory": "urinal_deodorizers",
+    "version": "261221_1"
+  },
+  "Waterproofing Sprays": {
+    "directory": "waterproofing_sprays",
+    "version": "261221_1"
+  },
+  "Wax Melts": {
+    "directory": "wax_melts",
+    "version": "261221_1"
+  },
+  "Wax Warmers": {
+    "directory": "wax_warmers",
+    "version": "261221_1"
+  },
+  "Wood Polishes": {
+    "directory": "wood_polishes",
+    "version": "261221_1"
+  }
+}

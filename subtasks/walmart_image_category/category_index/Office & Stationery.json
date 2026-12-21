@@ -1,0 +1,990 @@
+{
+  "3D Printer Filaments": {
+    "directory": "3d_printer_filaments",
+    "version": "261221_1"
+  },
+  "3D Printer Parts": {
+    "directory": "3d_printer_parts",
+    "version": "261221_1"
+  },
+  "3D Printer Pens": {
+    "directory": "3d_printer_pens",
+    "version": "261221_1"
+  },
+  "Address Books": {
+    "directory": "address_books",
+    "version": "261221_1"
+  },
+  "Adhesive Removers": {
+    "directory": "adhesive_removers",
+    "version": "261221_1"
+  },
+  "Adhesive Tape Dispensers": {
+    "directory": "adhesive_tape_dispensers",
+    "version": "261221_1"
+  },
+  "Adhesive Tapes": {
+    "directory": "adhesive_tapes",
+    "version": "261221_1"
+  },
+  "Art & Craft Storage Carts": {
+    "directory": "art_craft_storage_carts",
+    "version": "261221_1"
+  },
+  "Attendance Time Cards": {
+    "directory": "attendance_time_cards",
+    "version": "261221_1"
+  },
+  "Attendance Time Clocks": {
+    "directory": "attendance_time_clocks",
+    "version": "261221_1"
+  },
+  "Badge & ID Holders": {
+    "directory": "badge_id_holders",
+    "version": "261221_1"
+  },
+  "Badge Reels": {
+    "directory": "badge_reels",
+    "version": "261221_1"
+  },
+  "Banner Stands": {
+    "directory": "banner_stands",
+    "version": "261221_1"
+  },
+  "Bell Glides & Protection Guides": {
+    "directory": "bell_glides_protection_guides",
+    "version": "261221_1"
+  },
+  "Bench Scales": {
+    "directory": "bench_scales",
+    "version": "261221_1"
+  },
+  "Bill Counters": {
+    "directory": "bill_counters",
+    "version": "261221_1"
+  },
+  "Binder Clips": {
+    "directory": "binder_clips",
+    "version": "261221_1"
+  },
+  "Binder Insert Strips": {
+    "directory": "binder_insert_strips",
+    "version": "261221_1"
+  },
+  "Binder Pockets": {
+    "directory": "binder_pockets",
+    "version": "261221_1"
+  },
+  "Binder Sheet Lifters": {
+    "directory": "binder_sheet_lifters",
+    "version": "261221_1"
+  },
+  "Binders": {
+    "directory": "binders",
+    "version": "261221_1"
+  },
+  "Binding Combs, Spines & Bars": {
+    "directory": "binding_combs_spines_bars",
+    "version": "261221_1"
+  },
+  "Binding Machines": {
+    "directory": "binding_machines",
+    "version": "261221_1"
+  },
+  "Blank Diaries & Journals": {
+    "directory": "blank_diaries_journals",
+    "version": "261221_1"
+  },
+  "Blank Identification Badges": {
+    "directory": "blank_identification_badges",
+    "version": "261221_1"
+  },
+  "Book Carts": {
+    "directory": "book_carts",
+    "version": "261221_1"
+  },
+  "Book Covers": {
+    "directory": "book_covers",
+    "version": "261221_1"
+  },
+  "Book Plates": {
+    "directory": "book_plates",
+    "version": "261221_1"
+  },
+  "Bookmarks": {
+    "directory": "bookmarks",
+    "version": "261221_1"
+  },
+  "Bottled Pen Ink": {
+    "directory": "bottled_pen_ink",
+    "version": "261221_1"
+  },
+  "Bubble Wrap": {
+    "directory": "bubble_wrap",
+    "version": "261221_1"
+  },
+  "Bulletin Board Decorations": {
+    "directory": "bulletin_board_decorations",
+    "version": "261221_1"
+  },
+  "Bulletin Boards": {
+    "directory": "bulletin_boards",
+    "version": "261221_1"
+  },
+  "Business Card Holders": {
+    "directory": "business_card_holders",
+    "version": "261221_1"
+  },
+  "Calculator Accessories": {
+    "directory": "calculator_accessories",
+    "version": "261221_1"
+  },
+  "Calculator Stands": {
+    "directory": "calculator_stands",
+    "version": "261221_1"
+  },
+  "Calculators": {
+    "directory": "calculators",
+    "version": "261221_1"
+  },
+  "Card Stock": {
+    "directory": "card_stock",
+    "version": "261221_1"
+  },
+  "Cash Boxes": {
+    "directory": "cash_boxes",
+    "version": "261221_1"
+  },
+  "Cash Register Drawers & Trays": {
+    "directory": "cash_register_drawers_trays",
+    "version": "261221_1"
+  },
+  "Cash Registers": {
+    "directory": "cash_registers",
+    "version": "261221_1"
+  },
+  "Casters": {
+    "directory": "casters",
+    "version": "261221_1"
+  },
+  "Certificate Holders": {
+    "directory": "certificate_holders",
+    "version": "261221_1"
+  },
+  "Chair Arms": {
+    "directory": "chair_arms",
+    "version": "261221_1"
+  },
+  "Chair Connectors": {
+    "directory": "chair_connectors",
+    "version": "261221_1"
+  },
+  "Chair Foot Rings": {
+    "directory": "chair_foot_rings",
+    "version": "261221_1"
+  },
+  "Chair Headrests": {
+    "directory": "chair_headrests",
+    "version": "261221_1"
+  },
+  "Chalkboard Chalk": {
+    "directory": "chalkboard_chalk",
+    "version": "261221_1"
+  },
+  "Chalkboard Erasers": {
+    "directory": "chalkboard_erasers",
+    "version": "261221_1"
+  },
+  "Chalkboards": {
+    "directory": "chalkboards",
+    "version": "261221_1"
+  },
+  "Check Writers": {
+    "directory": "check_writers",
+    "version": "261221_1"
+  },
+  "Coin Counters, Sorters & Changers": {
+    "directory": "coin_counters_sorters_changers",
+    "version": "261221_1"
+  },
+  "Coin Roll Wrappers": {
+    "directory": "coin_roll_wrappers",
+    "version": "261221_1"
+  },
+  "Composition Notebooks": {
+    "directory": "composition_notebooks",
+    "version": "261221_1"
+  },
+  "Correction Fluid": {
+    "directory": "correction_fluid",
+    "version": "261221_1"
+  },
+  "Correction Tape": {
+    "directory": "correction_tape",
+    "version": "261221_1"
+  },
+  "Counterfeit Bill Detector Pens": {
+    "directory": "counterfeit_bill_detector_pens",
+    "version": "261221_1"
+  },
+  "Counterfeit Bill Detectors": {
+    "directory": "counterfeit_bill_detectors",
+    "version": "261221_1"
+  },
+  "Currency Bands & Straps": {
+    "directory": "currency_bands_straps",
+    "version": "261221_1"
+  },
+  "Desk Calendar Bases": {
+    "directory": "desk_calendar_bases",
+    "version": "261221_1"
+  },
+  "Desk Calendar Refills": {
+    "directory": "desk_calendar_refills",
+    "version": "261221_1"
+  },
+  "Desk Calendars": {
+    "directory": "desk_calendars",
+    "version": "261221_1"
+  },
+  "Desk Pads": {
+    "directory": "desk_pads",
+    "version": "261221_1"
+  },
+  "Desk Stapler Staples": {
+    "directory": "desk_stapler_staples",
+    "version": "261221_1"
+  },
+  "Desk Staplers": {
+    "directory": "desk_staplers",
+    "version": "261221_1"
+  },
+  "Desktop Copyholders": {
+    "directory": "desktop_copyholders",
+    "version": "261221_1"
+  },
+  "Desktop Organizers": {
+    "directory": "desktop_organizers",
+    "version": "261221_1"
+  },
+  "Drafting Tapes": {
+    "directory": "drafting_tapes",
+    "version": "261221_1"
+  },
+  "Dry Erase Markers": {
+    "directory": "dry_erase_markers",
+    "version": "261221_1"
+  },
+  "Duct Tapes": {
+    "directory": "duct_tapes",
+    "version": "261221_1"
+  },
+  "Easel Flip Charts": {
+    "directory": "easel_flip_charts",
+    "version": "261221_1"
+  },
+  "Easel Pads": {
+    "directory": "easel_pads",
+    "version": "261221_1"
+  },
+  "Electric Erasers": {
+    "directory": "electric_erasers",
+    "version": "261221_1"
+  },
+  "Electric Letter Openers": {
+    "directory": "electric_letter_openers",
+    "version": "261221_1"
+  },
+  "Electric Pencil Sharpeners": {
+    "directory": "electric_pencil_sharpeners",
+    "version": "261221_1"
+  },
+  "Electronic White Boards": {
+    "directory": "electronic_white_boards",
+    "version": "261221_1"
+  },
+  "Envelope & Stamp Moisteners": {
+    "directory": "envelope_stamp_moisteners",
+    "version": "261221_1"
+  },
+  "Envelopes": {
+    "directory": "envelopes",
+    "version": "261221_1"
+  },
+  "Ergonomic Backrests": {
+    "directory": "ergonomic_backrests",
+    "version": "261221_1"
+  },
+  "Ergonomic Footrests": {
+    "directory": "ergonomic_footrests",
+    "version": "261221_1"
+  },
+  "File & Paper Fasteners": {
+    "directory": "file_paper_fasteners",
+    "version": "261221_1"
+  },
+  "File Folders": {
+    "directory": "file_folders",
+    "version": "261221_1"
+  },
+  "File Guides": {
+    "directory": "file_guides",
+    "version": "261221_1"
+  },
+  "File Organizers": {
+    "directory": "file_organizers",
+    "version": "261221_1"
+  },
+  "Filler Paper": {
+    "directory": "filler_paper",
+    "version": "261221_1"
+  },
+  "Finger Moisteners": {
+    "directory": "finger_moisteners",
+    "version": "261221_1"
+  },
+  "Finger Pads": {
+    "directory": "finger_pads",
+    "version": "261221_1"
+  },
+  "Flash Cards": {
+    "directory": "flash_cards",
+    "version": "261221_1"
+  },
+  "Form Holders & Clipboards": {
+    "directory": "form_holders_clipboards",
+    "version": "261221_1"
+  },
+  "Franking Machines": {
+    "directory": "franking_machines",
+    "version": "261221_1"
+  },
+  "Gavels": {
+    "directory": "gavels",
+    "version": "261221_1"
+  },
+  "Glue": {
+    "directory": "glue",
+    "version": "261221_1"
+  },
+  "Glue Pens": {
+    "directory": "glue_pens",
+    "version": "261221_1"
+  },
+  "Graph Paper": {
+    "directory": "graph_paper",
+    "version": "261221_1"
+  },
+  "Hall Passes": {
+    "directory": "hall_passes",
+    "version": "261221_1"
+  },
+  "Hanging File Folder Frames": {
+    "directory": "hanging_file_folder_frames",
+    "version": "261221_1"
+  },
+  "Highlighters": {
+    "directory": "highlighters",
+    "version": "261221_1"
+  },
+  "Hook & Loop Fasteners": {
+    "directory": "hook_loop_fasteners",
+    "version": "261221_1"
+  },
+  "Incentive Charts": {
+    "directory": "incentive_charts",
+    "version": "261221_1"
+  },
+  "Index Cards": {
+    "directory": "index_cards",
+    "version": "261221_1"
+  },
+  "Index Dividers": {
+    "directory": "index_dividers",
+    "version": "261221_1"
+  },
+  "Index Tab Inserts": {
+    "directory": "index_tab_inserts",
+    "version": "261221_1"
+  },
+  "Index Tabs": {
+    "directory": "index_tabs",
+    "version": "261221_1"
+  },
+  "Ink Pen Refills": {
+    "directory": "ink_pen_refills",
+    "version": "261221_1"
+  },
+  "Key Tags": {
+    "directory": "key_tags",
+    "version": "261221_1"
+  },
+  "Keyboard Drawers & Platforms": {
+    "directory": "keyboard_drawers_platforms",
+    "version": "261221_1"
+  },
+  "Kraft Paper": {
+    "directory": "kraft_paper",
+    "version": "261221_1"
+  },
+  "Label Applicators": {
+    "directory": "label_applicators",
+    "version": "261221_1"
+  },
+  "Label Holders": {
+    "directory": "label_holders",
+    "version": "261221_1"
+  },
+  "Label Maker Tape": {
+    "directory": "label_maker_tape",
+    "version": "261221_1"
+  },
+  "Label Makers": {
+    "directory": "label_makers",
+    "version": "261221_1"
+  },
+  "Label Printers": {
+    "directory": "label_printers",
+    "version": "261221_1"
+  },
+  "Labels": {
+    "directory": "labels",
+    "version": "261221_1"
+  },
+  "Laminating Pouches": {
+    "directory": "laminating_pouches",
+    "version": "261221_1"
+  },
+  "Laminators": {
+    "directory": "laminators",
+    "version": "261221_1"
+  },
+  "Lanyards": {
+    "directory": "lanyards",
+    "version": "261221_1"
+  },
+  "Lap Desks": {
+    "directory": "lap_desks",
+    "version": "261221_1"
+  },
+  "Laser Pointers": {
+    "directory": "laser_pointers",
+    "version": "261221_1"
+  },
+  "Letter Tray Stacking Posts": {
+    "directory": "letter_tray_stacking_posts",
+    "version": "261221_1"
+  },
+  "Letter Trays": {
+    "directory": "letter_trays",
+    "version": "261221_1"
+  },
+  "Literature Display Racks & Organizers": {
+    "directory": "literature_display_racks_organizers",
+    "version": "261221_1"
+  },
+  "Mail Bags & Transit Sacks": {
+    "directory": "mail_bags_transit_sacks",
+    "version": "261221_1"
+  },
+  "Mail Carts": {
+    "directory": "mail_carts",
+    "version": "261221_1"
+  },
+  "Mail Posting Tubs": {
+    "directory": "mail_posting_tubs",
+    "version": "261221_1"
+  },
+  "Mailers": {
+    "directory": "mailers",
+    "version": "261221_1"
+  },
+  "Manual Imprinters": {
+    "directory": "manual_imprinters",
+    "version": "261221_1"
+  },
+  "Manual Letter Openers": {
+    "directory": "manual_letter_openers",
+    "version": "261221_1"
+  },
+  "Manual Pencil Sharpeners": {
+    "directory": "manual_pencil_sharpeners",
+    "version": "261221_1"
+  },
+  "Markers": {
+    "directory": "markers",
+    "version": "261221_1"
+  },
+  "Masking Tapes": {
+    "directory": "masking_tapes",
+    "version": "261221_1"
+  },
+  "Math Compasses": {
+    "directory": "math_compasses",
+    "version": "261221_1"
+  },
+  "Math Tool Kits": {
+    "directory": "math_tool_kits",
+    "version": "261221_1"
+  },
+  "Mechanical Pencil Refills": {
+    "directory": "mechanical_pencil_refills",
+    "version": "261221_1"
+  },
+  "Mechanical Pencils": {
+    "directory": "mechanical_pencils",
+    "version": "261221_1"
+  },
+  "Money Deposit Bags": {
+    "directory": "money_deposit_bags",
+    "version": "261221_1"
+  },
+  "Mounting Tapes": {
+    "directory": "mounting_tapes",
+    "version": "261221_1"
+  },
+  "Moving Blankets": {
+    "directory": "moving_blankets",
+    "version": "261221_1"
+  },
+  "Name Plates": {
+    "directory": "name_plates",
+    "version": "261221_1"
+  },
+  "Note Cards": {
+    "directory": "note_cards",
+    "version": "261221_1"
+  },
+  "Office Book Rings": {
+    "directory": "office_book_rings",
+    "version": "261221_1"
+  },
+  "Office Boxes": {
+    "directory": "office_boxes",
+    "version": "261221_1"
+  },
+  "Office Chair Mats": {
+    "directory": "office_chair_mats",
+    "version": "261221_1"
+  },
+  "Office Desk Bridges & Connectors": {
+    "directory": "office_desk_bridges_connectors",
+    "version": "261221_1"
+  },
+  "Office Desk Call Bells": {
+    "directory": "office_desk_call_bells",
+    "version": "261221_1"
+  },
+  "Package Cushioning Materials": {
+    "directory": "package_cushioning_materials",
+    "version": "261221_1"
+  },
+  "Packing & Shipping Boxes": {
+    "directory": "packing_shipping_boxes",
+    "version": "261221_1"
+  },
+  "Packing Tapes": {
+    "directory": "packing_tapes",
+    "version": "261221_1"
+  },
+  "Painter's Tapes": {
+    "directory": "painter_s_tapes",
+    "version": "261221_1"
+  },
+  "Paper Clips": {
+    "directory": "paper_clips",
+    "version": "261221_1"
+  },
+  "Paper Drills": {
+    "directory": "paper_drills",
+    "version": "261221_1"
+  },
+  "Paper Folding Machines": {
+    "directory": "paper_folding_machines",
+    "version": "261221_1"
+  },
+  "Paper Holders & Dispensers": {
+    "directory": "paper_holders_dispensers",
+    "version": "261221_1"
+  },
+  "Paper Hole Punches": {
+    "directory": "paper_hole_punches",
+    "version": "261221_1"
+  },
+  "Paper Sorters": {
+    "directory": "paper_sorters",
+    "version": "261221_1"
+  },
+  "Paper Trimmers": {
+    "directory": "paper_trimmers",
+    "version": "261221_1"
+  },
+  "Paper Weights": {
+    "directory": "paper_weights",
+    "version": "261221_1"
+  },
+  "Pencil & Pen Erasers": {
+    "directory": "pencil_pen_erasers",
+    "version": "261221_1"
+  },
+  "Pencil Boxes": {
+    "directory": "pencil_boxes",
+    "version": "261221_1"
+  },
+  "Pencil Cases": {
+    "directory": "pencil_cases",
+    "version": "261221_1"
+  },
+  "Pencil Grips": {
+    "directory": "pencil_grips",
+    "version": "261221_1"
+  },
+  "Pencil Holders": {
+    "directory": "pencil_holders",
+    "version": "261221_1"
+  },
+  "Pencils": {
+    "directory": "pencils",
+    "version": "261221_1"
+  },
+  "Pens": {
+    "directory": "pens",
+    "version": "261221_1"
+  },
+  "Personal Organizer Refills & Accessories": {
+    "directory": "personal_organizer_refills_accessories",
+    "version": "261221_1"
+  },
+  "Personal Organizers": {
+    "directory": "personal_organizers",
+    "version": "261221_1"
+  },
+  "Photo Paper": {
+    "directory": "photo_paper",
+    "version": "261221_1"
+  },
+  "Pins & Tacks": {
+    "directory": "pins_tacks",
+    "version": "261221_1"
+  },
+  "Planners & Appointment Book Refills": {
+    "directory": "planners_appointment_book_refills",
+    "version": "261221_1"
+  },
+  "Planners & Appointment Books": {
+    "directory": "planners_appointment_books",
+    "version": "261221_1"
+  },
+  "Pocket Charts": {
+    "directory": "pocket_charts",
+    "version": "261221_1"
+  },
+  "Pocket Folders": {
+    "directory": "pocket_folders",
+    "version": "261221_1"
+  },
+  "Pocket Protectors": {
+    "directory": "pocket_protectors",
+    "version": "261221_1"
+  },
+  "Point of Sale Systems": {
+    "directory": "point_of_sale_systems",
+    "version": "261221_1"
+  },
+  "Postage Stamp Holders": {
+    "directory": "postage_stamp_holders",
+    "version": "261221_1"
+  },
+  "Postage Stamps": {
+    "directory": "postage_stamps",
+    "version": "261221_1"
+  },
+  "Postcards": {
+    "directory": "postcards",
+    "version": "261221_1"
+  },
+  "Poster Boards": {
+    "directory": "poster_boards",
+    "version": "261221_1"
+  },
+  "Prayer Cards": {
+    "directory": "prayer_cards",
+    "version": "261221_1"
+  },
+  "Presentation Boards": {
+    "directory": "presentation_boards",
+    "version": "261221_1"
+  },
+  "Presentation Pointers": {
+    "directory": "presentation_pointers",
+    "version": "261221_1"
+  },
+  "Presentation Remotes": {
+    "directory": "presentation_remotes",
+    "version": "261221_1"
+  },
+  "Printer Cartridges": {
+    "directory": "printer_cartridges",
+    "version": "261221_1"
+  },
+  "Printer Drums": {
+    "directory": "printer_drums",
+    "version": "261221_1"
+  },
+  "Printer Duplexers": {
+    "directory": "printer_duplexers",
+    "version": "261221_1"
+  },
+  "Printer Finishers": {
+    "directory": "printer_finishers",
+    "version": "261221_1"
+  },
+  "Printer Labels": {
+    "directory": "printer_labels",
+    "version": "261221_1"
+  },
+  "Printer Maintenance Kits": {
+    "directory": "printer_maintenance_kits",
+    "version": "261221_1"
+  },
+  "Printer Memory": {
+    "directory": "printer_memory",
+    "version": "261221_1"
+  },
+  "Printer Photoconductor Units": {
+    "directory": "printer_photoconductor_units",
+    "version": "261221_1"
+  },
+  "Printer Refills": {
+    "directory": "printer_refills",
+    "version": "261221_1"
+  },
+  "Printer Ribbons": {
+    "directory": "printer_ribbons",
+    "version": "261221_1"
+  },
+  "Printer Roll Holders": {
+    "directory": "printer_roll_holders",
+    "version": "261221_1"
+  },
+  "Printer Spindles": {
+    "directory": "printer_spindles",
+    "version": "261221_1"
+  },
+  "Printer Tractors": {
+    "directory": "printer_tractors",
+    "version": "261221_1"
+  },
+  "Printer Transfer Belts": {
+    "directory": "printer_transfer_belts",
+    "version": "261221_1"
+  },
+  "Printer Transfer Rollers": {
+    "directory": "printer_transfer_rollers",
+    "version": "261221_1"
+  },
+  "Printer Trays & Feeders": {
+    "directory": "printer_trays_feeders",
+    "version": "261221_1"
+  },
+  "Protractors": {
+    "directory": "protractors",
+    "version": "261221_1"
+  },
+  "Receipt Paper Rolls": {
+    "directory": "receipt_paper_rolls",
+    "version": "261221_1"
+  },
+  "Receipt Printers": {
+    "directory": "receipt_printers",
+    "version": "261221_1"
+  },
+  "Record Books & Ledgers": {
+    "directory": "record_books_ledgers",
+    "version": "261221_1"
+  },
+  "Reflective Tapes": {
+    "directory": "reflective_tapes",
+    "version": "261221_1"
+  },
+  "Report Covers": {
+    "directory": "report_covers",
+    "version": "261221_1"
+  },
+  "Roll Dispensers & Cutters": {
+    "directory": "roll_dispensers_cutters",
+    "version": "261221_1"
+  },
+  "Rotary File Cards": {
+    "directory": "rotary_file_cards",
+    "version": "261221_1"
+  },
+  "Rubber Bands": {
+    "directory": "rubber_bands",
+    "version": "261221_1"
+  },
+  "Rubber Cement": {
+    "directory": "rubber_cement",
+    "version": "261221_1"
+  },
+  "Rulers": {
+    "directory": "rulers",
+    "version": "261221_1"
+  },
+  "Safes": {
+    "directory": "safes",
+    "version": "261221_1"
+  },
+  "School & Office Paper": {
+    "directory": "school_office_paper",
+    "version": "261221_1"
+  },
+  "Scissors": {
+    "directory": "scissors",
+    "version": "261221_1"
+  },
+  "Sheet Protectors": {
+    "directory": "sheet_protectors",
+    "version": "261221_1"
+  },
+  "Shipping Tubes": {
+    "directory": "shipping_tubes",
+    "version": "261221_1"
+  },
+  "Shredder Bags": {
+    "directory": "shredder_bags",
+    "version": "261221_1"
+  },
+  "Shredder Lubricant Sheets": {
+    "directory": "shredder_lubricant_sheets",
+    "version": "261221_1"
+  },
+  "Shredder Oil": {
+    "directory": "shredder_oil",
+    "version": "261221_1"
+  },
+  "Shredders": {
+    "directory": "shredders",
+    "version": "261221_1"
+  },
+  "Sign Holders": {
+    "directory": "sign_holders",
+    "version": "261221_1"
+  },
+  "Spray Adhesives": {
+    "directory": "spray_adhesives",
+    "version": "261221_1"
+  },
+  "Standard Forms & Applications": {
+    "directory": "standard_forms_applications",
+    "version": "261221_1"
+  },
+  "Staple Removers": {
+    "directory": "staple_removers",
+    "version": "261221_1"
+  },
+  "Stationery & Stationery Sets": {
+    "directory": "stationery_stationery_sets",
+    "version": "261221_1"
+  },
+  "Sticky Notes": {
+    "directory": "sticky_notes",
+    "version": "261221_1"
+  },
+  "Strapping Tapes": {
+    "directory": "strapping_tapes",
+    "version": "261221_1"
+  },
+  "Stretch Film & Shrink Wrap": {
+    "directory": "stretch_film_shrink_wrap",
+    "version": "261221_1"
+  },
+  "Stretch Film & Shrink Wrap Dispensers": {
+    "directory": "stretch_film_shrink_wrap_dispensers",
+    "version": "261221_1"
+  },
+  "Tag Attacher Guns": {
+    "directory": "tag_attacher_guns",
+    "version": "261221_1"
+  },
+  "Tag Fasteners": {
+    "directory": "tag_fasteners",
+    "version": "261221_1"
+  },
+  "Tape Flags": {
+    "directory": "tape_flags",
+    "version": "261221_1"
+  },
+  "Tape Runners": {
+    "directory": "tape_runners",
+    "version": "261221_1"
+  },
+  "Teacher Lesson Books": {
+    "directory": "teacher_lesson_books",
+    "version": "261221_1"
+  },
+  "Ticket Dispensers": {
+    "directory": "ticket_dispensers",
+    "version": "261221_1"
+  },
+  "Ticket Holders": {
+    "directory": "ticket_holders",
+    "version": "261221_1"
+  },
+  "Ticket Rolls": {
+    "directory": "ticket_rolls",
+    "version": "261221_1"
+  },
+  "Transparency Film": {
+    "directory": "transparency_film",
+    "version": "261221_1"
+  },
+  "Transparent Tapes": {
+    "directory": "transparent_tapes",
+    "version": "261221_1"
+  },
+  "Typewriter Ribbons": {
+    "directory": "typewriter_ribbons",
+    "version": "261221_1"
+  },
+  "Typewriters": {
+    "directory": "typewriters",
+    "version": "261221_1"
+  },
+  "Wall Calendars": {
+    "directory": "wall_calendars",
+    "version": "261221_1"
+  },
+  "Wall Charts": {
+    "directory": "wall_charts",
+    "version": "261221_1"
+  },
+  "Wall Mount Adhesives": {
+    "directory": "wall_mount_adhesives",
+    "version": "261221_1"
+  },
+  "Whiteboards": {
+    "directory": "whiteboards",
+    "version": "261221_1"
+  },
+  "Wire & Cable Organizers": {
+    "directory": "wire_cable_organizers",
+    "version": "261221_1"
+  },
+  "Writing Notebooks & Sketch Books": {
+    "directory": "writing_notebooks_sketch_books",
+    "version": "261221_1"
+  },
+  "Writing Pad Holders": {
+    "directory": "writing_pad_holders",
+    "version": "261221_1"
+  },
+  "Writing Pads": {
+    "directory": "writing_pads",
+    "version": "261221_1"
+  },
+  "Zipper Binders": {
+    "directory": "zipper_binders",
+    "version": "261221_1"
+  }
+}

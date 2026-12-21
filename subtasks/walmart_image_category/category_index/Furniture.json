@@ -1,0 +1,510 @@
+{
+  "Accent Cabinets": {
+    "directory": "accent_cabinets",
+    "version": "261221_1"
+  },
+  "Activity Tables": {
+    "directory": "activity_tables",
+    "version": "261221_1"
+  },
+  "Adirondack Chairs": {
+    "directory": "adirondack_chairs",
+    "version": "261221_1"
+  },
+  "Armchairs & Accent Chairs": {
+    "directory": "armchairs_accent_chairs",
+    "version": "261221_1"
+  },
+  "Armoires": {
+    "directory": "armoires",
+    "version": "261221_1"
+  },
+  "Baker's Racks": {
+    "directory": "baker_s_racks",
+    "version": "261221_1"
+  },
+  "Bar Cabinets": {
+    "directory": "bar_cabinets",
+    "version": "261221_1"
+  },
+  "Bar Sets": {
+    "directory": "bar_sets",
+    "version": "261221_1"
+  },
+  "Bar Stools": {
+    "directory": "bar_stools",
+    "version": "261221_1"
+  },
+  "Bars": {
+    "directory": "bars",
+    "version": "261221_1"
+  },
+  "Bathroom Vanities": {
+    "directory": "bathroom_vanities",
+    "version": "261221_1"
+  },
+  "Beach Chairs": {
+    "directory": "beach_chairs",
+    "version": "261221_1"
+  },
+  "Bean Bag Chairs": {
+    "directory": "bean_bag_chairs",
+    "version": "261221_1"
+  },
+  "Bed Frames": {
+    "directory": "bed_frames",
+    "version": "261221_1"
+  },
+  "Bed Headboards & Footboards": {
+    "directory": "bed_headboards_footboards",
+    "version": "261221_1"
+  },
+  "Bed Slats": {
+    "directory": "bed_slats",
+    "version": "261221_1"
+  },
+  "Bedroom Furniture Sets": {
+    "directory": "bedroom_furniture_sets",
+    "version": "261221_1"
+  },
+  "Beds": {
+    "directory": "beds",
+    "version": "261221_1"
+  },
+  "Benches": {
+    "directory": "benches",
+    "version": "261221_1"
+  },
+  "Book Stands": {
+    "directory": "book_stands",
+    "version": "261221_1"
+  },
+  "Bookcases": {
+    "directory": "bookcases",
+    "version": "261221_1"
+  },
+  "Box Springs": {
+    "directory": "box_springs",
+    "version": "261221_1"
+  },
+  "Bunk Beds": {
+    "directory": "bunk_beds",
+    "version": "261221_1"
+  },
+  "Bunkie Boards": {
+    "directory": "bunkie_boards",
+    "version": "261221_1"
+  },
+  "Cabinets": {
+    "directory": "cabinets",
+    "version": "261221_1"
+  },
+  "Chaises": {
+    "directory": "chaises",
+    "version": "261221_1"
+  },
+  "China Cabinets & Hutches": {
+    "directory": "china_cabinets_hutches",
+    "version": "261221_1"
+  },
+  "Coat & Hat Racks": {
+    "directory": "coat_hat_racks",
+    "version": "261221_1"
+  },
+  "Coffee Tables": {
+    "directory": "coffee_tables",
+    "version": "261221_1"
+  },
+  "Computer & Machine Carts": {
+    "directory": "computer_machine_carts",
+    "version": "261221_1"
+  },
+  "Conference Room Tables": {
+    "directory": "conference_room_tables",
+    "version": "261221_1"
+  },
+  "Console Tables": {
+    "directory": "console_tables",
+    "version": "261221_1"
+  },
+  "Credenzas & Sideboards": {
+    "directory": "credenzas_sideboards",
+    "version": "261221_1"
+  },
+  "Curio & Display Cabinets": {
+    "directory": "curio_display_cabinets",
+    "version": "261221_1"
+  },
+  "Daybeds": {
+    "directory": "daybeds",
+    "version": "261221_1"
+  },
+  "Desk Chairs": {
+    "directory": "desk_chairs",
+    "version": "261221_1"
+  },
+  "Desk Risers": {
+    "directory": "desk_risers",
+    "version": "261221_1"
+  },
+  "Desks": {
+    "directory": "desks",
+    "version": "261221_1"
+  },
+  "Dining Chairs": {
+    "directory": "dining_chairs",
+    "version": "261221_1"
+  },
+  "Dining Furniture Sets": {
+    "directory": "dining_furniture_sets",
+    "version": "261221_1"
+  },
+  "Dining Tables": {
+    "directory": "dining_tables",
+    "version": "261221_1"
+  },
+  "Drafting Tables": {
+    "directory": "drafting_tables",
+    "version": "261221_1"
+  },
+  "Dressers": {
+    "directory": "dressers",
+    "version": "261221_1"
+  },
+  "End Tables": {
+    "directory": "end_tables",
+    "version": "261221_1"
+  },
+  "Entertainment Centers": {
+    "directory": "entertainment_centers",
+    "version": "261221_1"
+  },
+  "File Cabinets, Boxes & Carts": {
+    "directory": "file_cabinets_boxes_carts",
+    "version": "261221_1"
+  },
+  "Folding & Stacking Chairs": {
+    "directory": "folding_stacking_chairs",
+    "version": "261221_1"
+  },
+  "Folding Tables": {
+    "directory": "folding_tables",
+    "version": "261221_1"
+  },
+  "Furniture Risers": {
+    "directory": "furniture_risers",
+    "version": "261221_1"
+  },
+  "Futon Frames & Sets": {
+    "directory": "futon_frames_sets",
+    "version": "261221_1"
+  },
+  "Futon Pads": {
+    "directory": "futon_pads",
+    "version": "261221_1"
+  },
+  "Game & Card Tables": {
+    "directory": "game_card_tables",
+    "version": "261221_1"
+  },
+  "Garden Stools": {
+    "directory": "garden_stools",
+    "version": "261221_1"
+  },
+  "General Purpose Tables": {
+    "directory": "general_purpose_tables",
+    "version": "261221_1"
+  },
+  "Glider Rocking Chairs": {
+    "directory": "glider_rocking_chairs",
+    "version": "261221_1"
+  },
+  "Hall Trees": {
+    "directory": "hall_trees",
+    "version": "261221_1"
+  },
+  "Hanging Chairs": {
+    "directory": "hanging_chairs",
+    "version": "261221_1"
+  },
+  "Jewelry Armoires": {
+    "directory": "jewelry_armoires",
+    "version": "261221_1"
+  },
+  "Kids Adirondack Chairs": {
+    "directory": "kids_adirondack_chairs",
+    "version": "261221_1"
+  },
+  "Kids Picnic Tables": {
+    "directory": "kids_picnic_tables",
+    "version": "261221_1"
+  },
+  "Kitchen Islands": {
+    "directory": "kitchen_islands",
+    "version": "261221_1"
+  },
+  "Kitchen Serving Carts": {
+    "directory": "kitchen_serving_carts",
+    "version": "261221_1"
+  },
+  "Kitchen Storage Carts": {
+    "directory": "kitchen_storage_carts",
+    "version": "261221_1"
+  },
+  "Lecterns": {
+    "directory": "lecterns",
+    "version": "261221_1"
+  },
+  "Living Room Furniture Sets": {
+    "directory": "living_room_furniture_sets",
+    "version": "261221_1"
+  },
+  "Living Room Table Sets": {
+    "directory": "living_room_table_sets",
+    "version": "261221_1"
+  },
+  "Loft Beds": {
+    "directory": "loft_beds",
+    "version": "261221_1"
+  },
+  "Loveseats": {
+    "directory": "loveseats",
+    "version": "261221_1"
+  },
+  "Mattress Sets": {
+    "directory": "mattress_sets",
+    "version": "261221_1"
+  },
+  "Mattresses": {
+    "directory": "mattresses",
+    "version": "261221_1"
+  },
+  "Media Storage Cabinets": {
+    "directory": "media_storage_cabinets",
+    "version": "261221_1"
+  },
+  "Medicine Cabinets": {
+    "directory": "medicine_cabinets",
+    "version": "261221_1"
+  },
+  "Microwave Racks": {
+    "directory": "microwave_racks",
+    "version": "261221_1"
+  },
+  "Modular Building & Furniture Systems": {
+    "directory": "modular_building_furniture_systems",
+    "version": "261221_1"
+  },
+  "Nightstands": {
+    "directory": "nightstands",
+    "version": "261221_1"
+  },
+  "Office Hutches": {
+    "directory": "office_hutches",
+    "version": "261221_1"
+  },
+  "Other Bedroom Furniture": {
+    "directory": "other_bedroom_furniture",
+    "version": "261221_1"
+  },
+  "Ottomans": {
+    "directory": "ottomans",
+    "version": "261221_1"
+  },
+  "Outdoor Bar Stools": {
+    "directory": "outdoor_bar_stools",
+    "version": "261221_1"
+  },
+  "Outdoor Bars": {
+    "directory": "outdoor_bars",
+    "version": "261221_1"
+  },
+  "Outdoor Benches": {
+    "directory": "outdoor_benches",
+    "version": "261221_1"
+  },
+  "Outdoor Bistro Sets": {
+    "directory": "outdoor_bistro_sets",
+    "version": "261221_1"
+  },
+  "Outdoor Bistro Tables": {
+    "directory": "outdoor_bistro_tables",
+    "version": "261221_1"
+  },
+  "Outdoor Chaise Lounges": {
+    "directory": "outdoor_chaise_lounges",
+    "version": "261221_1"
+  },
+  "Outdoor Chat Sets": {
+    "directory": "outdoor_chat_sets",
+    "version": "261221_1"
+  },
+  "Outdoor Conversation Sets": {
+    "directory": "outdoor_conversation_sets",
+    "version": "261221_1"
+  },
+  "Outdoor Daybeds": {
+    "directory": "outdoor_daybeds",
+    "version": "261221_1"
+  },
+  "Outdoor Dining Chair": {
+    "directory": "outdoor_dining_chair",
+    "version": "261221_1"
+  },
+  "Outdoor Dining Tables": {
+    "directory": "outdoor_dining_tables",
+    "version": "261221_1"
+  },
+  "Outdoor Glider Benches": {
+    "directory": "outdoor_glider_benches",
+    "version": "261221_1"
+  },
+  "Outdoor Glider Chairs": {
+    "directory": "outdoor_glider_chairs",
+    "version": "261221_1"
+  },
+  "Outdoor Lounge Chairs": {
+    "directory": "outdoor_lounge_chairs",
+    "version": "261221_1"
+  },
+  "Outdoor Loveseats": {
+    "directory": "outdoor_loveseats",
+    "version": "261221_1"
+  },
+  "Outdoor Sectionals": {
+    "directory": "outdoor_sectionals",
+    "version": "261221_1"
+  },
+  "Outdoor Sofas": {
+    "directory": "outdoor_sofas",
+    "version": "261221_1"
+  },
+  "Pantry Cabinets": {
+    "directory": "pantry_cabinets",
+    "version": "261221_1"
+  },
+  "Partition Panels": {
+    "directory": "partition_panels",
+    "version": "261221_1"
+  },
+  "Patio Bar Tables": {
+    "directory": "patio_bar_tables",
+    "version": "261221_1"
+  },
+  "Patio Furniture Sets": {
+    "directory": "patio_furniture_sets",
+    "version": "261221_1"
+  },
+  "Picnic Tables": {
+    "directory": "picnic_tables",
+    "version": "261221_1"
+  },
+  "Play Furniture Sets": {
+    "directory": "play_furniture_sets",
+    "version": "261221_1"
+  },
+  "Podiums": {
+    "directory": "podiums",
+    "version": "261221_1"
+  },
+  "Porch Swings": {
+    "directory": "porch_swings",
+    "version": "261221_1"
+  },
+  "Pub Tables": {
+    "directory": "pub_tables",
+    "version": "261221_1"
+  },
+  "Reception Chairs & Seating": {
+    "directory": "reception_chairs_seating",
+    "version": "261221_1"
+  },
+  "Recliners": {
+    "directory": "recliners",
+    "version": "261221_1"
+  },
+  "Rocking Chairs": {
+    "directory": "rocking_chairs",
+    "version": "261221_1"
+  },
+  "Room Dividers & Panel Screens": {
+    "directory": "room_dividers_panel_screens",
+    "version": "261221_1"
+  },
+  "Sectional Sofas": {
+    "directory": "sectional_sofas",
+    "version": "261221_1"
+  },
+  "Settees": {
+    "directory": "settees",
+    "version": "261221_1"
+  },
+  "Sewing Tables": {
+    "directory": "sewing_tables",
+    "version": "261221_1"
+  },
+  "Shoe Cabinets": {
+    "directory": "shoe_cabinets",
+    "version": "261221_1"
+  },
+  "Sofas & Couches": {
+    "directory": "sofas_couches",
+    "version": "261221_1"
+  },
+  "Speaker Stands": {
+    "directory": "speaker_stands",
+    "version": "261221_1"
+  },
+  "Step Stools": {
+    "directory": "step_stools",
+    "version": "261221_1"
+  },
+  "Stools": {
+    "directory": "stools",
+    "version": "261221_1"
+  },
+  "Study Carrels": {
+    "directory": "study_carrels",
+    "version": "261221_1"
+  },
+  "Table Bases": {
+    "directory": "table_bases",
+    "version": "261221_1"
+  },
+  "Table Tops": {
+    "directory": "table_tops",
+    "version": "261221_1"
+  },
+  "Television Stands": {
+    "directory": "television_stands",
+    "version": "261221_1"
+  },
+  "TV Trays": {
+    "directory": "tv_trays",
+    "version": "261221_1"
+  },
+  "Utility Carts": {
+    "directory": "utility_carts",
+    "version": "261221_1"
+  },
+  "Vanity Tables & Table & Bench Sets": {
+    "directory": "vanity_tables_table_bench_sets",
+    "version": "261221_1"
+  },
+  "Video Game Chairs": {
+    "directory": "video_game_chairs",
+    "version": "261221_1"
+  },
+  "Wine Cabinets": {
+    "directory": "wine_cabinets",
+    "version": "261221_1"
+  },
+  "Workstations": {
+    "directory": "workstations",
+    "version": "261221_1"
+  },
+  "Zero-Gravity Chairs": {
+    "directory": "zero_gravity_chairs",
+    "version": "261221_1"
+  }
+}

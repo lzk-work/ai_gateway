@@ -1,0 +1,674 @@
+{
+  "3-in-1 Shampoo, Conditioner & Body Washes": {
+    "directory": "3_in_1_shampoo_conditioner_body_washes",
+    "version": "261221_1"
+  },
+  "Acne Clearing Devices": {
+    "directory": "acne_clearing_devices",
+    "version": "261221_1"
+  },
+  "Acne Creams": {
+    "directory": "acne_creams",
+    "version": "261221_1"
+  },
+  "Acne Treatment Systems": {
+    "directory": "acne_treatment_systems",
+    "version": "261221_1"
+  },
+  "BB Cream": {
+    "directory": "bb_cream",
+    "version": "261221_1"
+  },
+  "Blackhead & Whitehead Remover Tools": {
+    "directory": "blackhead_whitehead_remover_tools",
+    "version": "261221_1"
+  },
+  "Blush": {
+    "directory": "blush",
+    "version": "261221_1"
+  },
+  "Body Glitter": {
+    "directory": "body_glitter",
+    "version": "261221_1"
+  },
+  "Body Paint": {
+    "directory": "body_paint",
+    "version": "261221_1"
+  },
+  "Body Sprays": {
+    "directory": "body_sprays",
+    "version": "261221_1"
+  },
+  "Bronzing Makeup": {
+    "directory": "bronzing_makeup",
+    "version": "261221_1"
+  },
+  "CC Cream": {
+    "directory": "cc_cream",
+    "version": "261221_1"
+  },
+  "Colognes": {
+    "directory": "colognes",
+    "version": "261221_1"
+  },
+  "Concealer Makeup": {
+    "directory": "concealer_makeup",
+    "version": "261221_1"
+  },
+  "Conditioners": {
+    "directory": "conditioners",
+    "version": "261221_1"
+  },
+  "Conditioning Shampoos": {
+    "directory": "conditioning_shampoos",
+    "version": "261221_1"
+  },
+  "Contour Makeup Set": {
+    "directory": "contour_makeup_set",
+    "version": "261221_1"
+  },
+  "Cosmetic Brush Guards": {
+    "directory": "cosmetic_brush_guards",
+    "version": "261221_1"
+  },
+  "Cosmetic Pencil Sharpeners": {
+    "directory": "cosmetic_pencil_sharpeners",
+    "version": "261221_1"
+  },
+  "Cuticle Creams & Oils": {
+    "directory": "cuticle_creams_oils",
+    "version": "261221_1"
+  },
+  "Cuticle Nippers": {
+    "directory": "cuticle_nippers",
+    "version": "261221_1"
+  },
+  "Cuticle Pushers": {
+    "directory": "cuticle_pushers",
+    "version": "261221_1"
+  },
+  "Cuticle Removers": {
+    "directory": "cuticle_removers",
+    "version": "261221_1"
+  },
+  "Decorative Hair Combs": {
+    "directory": "decorative_hair_combs",
+    "version": "261221_1"
+  },
+  "Derma Rollers": {
+    "directory": "derma_rollers",
+    "version": "261221_1"
+  },
+  "Dry Shampoos": {
+    "directory": "dry_shampoos",
+    "version": "261221_1"
+  },
+  "Exfoliants & Scrubs": {
+    "directory": "exfoliants_scrubs",
+    "version": "261221_1"
+  },
+  "Eye Creams & Serums": {
+    "directory": "eye_creams_serums",
+    "version": "261221_1"
+  },
+  "Eye Masks": {
+    "directory": "eye_masks",
+    "version": "261221_1"
+  },
+  "Eye Primer": {
+    "directory": "eye_primer",
+    "version": "261221_1"
+  },
+  "Eye Shadow": {
+    "directory": "eye_shadow",
+    "version": "261221_1"
+  },
+  "Eyebrow & Eyelash Enhancers": {
+    "directory": "eyebrow_eyelash_enhancers",
+    "version": "261221_1"
+  },
+  "Eyebrow Color": {
+    "directory": "eyebrow_color",
+    "version": "261221_1"
+  },
+  "Eyebrow Conditioner": {
+    "directory": "eyebrow_conditioner",
+    "version": "261221_1"
+  },
+  "Eyebrow Sealers": {
+    "directory": "eyebrow_sealers",
+    "version": "261221_1"
+  },
+  "Eyebrow Stencils": {
+    "directory": "eyebrow_stencils",
+    "version": "261221_1"
+  },
+  "Eyelash Combs": {
+    "directory": "eyelash_combs",
+    "version": "261221_1"
+  },
+  "Eyelash Curler Pads": {
+    "directory": "eyelash_curler_pads",
+    "version": "261221_1"
+  },
+  "Eyelash Curlers": {
+    "directory": "eyelash_curlers",
+    "version": "261221_1"
+  },
+  "Eyelash Primers": {
+    "directory": "eyelash_primers",
+    "version": "261221_1"
+  },
+  "Eyelid Tapes": {
+    "directory": "eyelid_tapes",
+    "version": "261221_1"
+  },
+  "Eyeliner": {
+    "directory": "eyeliner",
+    "version": "261221_1"
+  },
+  "Face Mirrors": {
+    "directory": "face_mirrors",
+    "version": "261221_1"
+  },
+  "Face Serums": {
+    "directory": "face_serums",
+    "version": "261221_1"
+  },
+  "Facial Cleansers": {
+    "directory": "facial_cleansers",
+    "version": "261221_1"
+  },
+  "Facial Cleansing Brush Heads": {
+    "directory": "facial_cleansing_brush_heads",
+    "version": "261221_1"
+  },
+  "Facial Cleansing Brushes": {
+    "directory": "facial_cleansing_brushes",
+    "version": "261221_1"
+  },
+  "Facial Masks": {
+    "directory": "facial_masks",
+    "version": "261221_1"
+  },
+  "Facial Moisturizers": {
+    "directory": "facial_moisturizers",
+    "version": "261221_1"
+  },
+  "Facial Toners & Astringents": {
+    "directory": "facial_toners_astringents",
+    "version": "261221_1"
+  },
+  "Facial Treatments": {
+    "directory": "facial_treatments",
+    "version": "261221_1"
+  },
+  "Facial Wipes": {
+    "directory": "facial_wipes",
+    "version": "261221_1"
+  },
+  "False Eyelash Adhesives": {
+    "directory": "false_eyelash_adhesives",
+    "version": "261221_1"
+  },
+  "False Eyelash Applicators": {
+    "directory": "false_eyelash_applicators",
+    "version": "261221_1"
+  },
+  "False Eyelashes": {
+    "directory": "false_eyelashes",
+    "version": "261221_1"
+  },
+  "False Nails": {
+    "directory": "false_nails",
+    "version": "261221_1"
+  },
+  "Fashion Headbands": {
+    "directory": "fashion_headbands",
+    "version": "261221_1"
+  },
+  "Foundation Makeup": {
+    "directory": "foundation_makeup",
+    "version": "261221_1"
+  },
+  "Foundation Primers": {
+    "directory": "foundation_primers",
+    "version": "261221_1"
+  },
+  "Fragrance Sets": {
+    "directory": "fragrance_sets",
+    "version": "261221_1"
+  },
+  "Hair & Scalp Treatments": {
+    "directory": "hair_scalp_treatments",
+    "version": "261221_1"
+  },
+  "Hair Accessory Sets": {
+    "directory": "hair_accessory_sets",
+    "version": "261221_1"
+  },
+  "Hair Barrettes, Pins & Clips": {
+    "directory": "hair_barrettes_pins_clips",
+    "version": "261221_1"
+  },
+  "Hair Bleaches": {
+    "directory": "hair_bleaches",
+    "version": "261221_1"
+  },
+  "Hair Braiders": {
+    "directory": "hair_braiders",
+    "version": "261221_1"
+  },
+  "Hair Brushes": {
+    "directory": "hair_brushes",
+    "version": "261221_1"
+  },
+  "Hair Color": {
+    "directory": "hair_color",
+    "version": "261221_1"
+  },
+  "Hair Color Applicators": {
+    "directory": "hair_color_applicators",
+    "version": "261221_1"
+  },
+  "Hair Color Stain Removers": {
+    "directory": "hair_color_stain_removers",
+    "version": "261221_1"
+  },
+  "Hair Color Stain Shields": {
+    "directory": "hair_color_stain_shields",
+    "version": "261221_1"
+  },
+  "Hair Color Touch-Up Sticks": {
+    "directory": "hair_color_touch_up_sticks",
+    "version": "261221_1"
+  },
+  "Hair Coloring Tool Kits": {
+    "directory": "hair_coloring_tool_kits",
+    "version": "261221_1"
+  },
+  "Hair Combs": {
+    "directory": "hair_combs",
+    "version": "261221_1"
+  },
+  "Hair Crimping Irons": {
+    "directory": "hair_crimping_irons",
+    "version": "261221_1"
+  },
+  "Hair Curling Irons": {
+    "directory": "hair_curling_irons",
+    "version": "261221_1"
+  },
+  "Hair Curling Machines": {
+    "directory": "hair_curling_machines",
+    "version": "261221_1"
+  },
+  "Hair Curling Wands": {
+    "directory": "hair_curling_wands",
+    "version": "261221_1"
+  },
+  "Hair Dryer Diffusers": {
+    "directory": "hair_dryer_diffusers",
+    "version": "261221_1"
+  },
+  "Hair Dryer Stands": {
+    "directory": "hair_dryer_stands",
+    "version": "261221_1"
+  },
+  "Hair Dryers": {
+    "directory": "hair_dryers",
+    "version": "261221_1"
+  },
+  "Hair Dye Applicator Brushes": {
+    "directory": "hair_dye_applicator_brushes",
+    "version": "261221_1"
+  },
+  "Hair Extensions": {
+    "directory": "hair_extensions",
+    "version": "261221_1"
+  },
+  "Hair Flat Irons": {
+    "directory": "hair_flat_irons",
+    "version": "261221_1"
+  },
+  "Hair Loss Treatments": {
+    "directory": "hair_loss_treatments",
+    "version": "261221_1"
+  },
+  "Hair Masks": {
+    "directory": "hair_masks",
+    "version": "261221_1"
+  },
+  "Hair Oils": {
+    "directory": "hair_oils",
+    "version": "261221_1"
+  },
+  "Hair Perming Paper": {
+    "directory": "hair_perming_paper",
+    "version": "261221_1"
+  },
+  "Hair Perming Rods": {
+    "directory": "hair_perming_rods",
+    "version": "261221_1"
+  },
+  "Hair Perms & Texturizers": {
+    "directory": "hair_perms_texturizers",
+    "version": "261221_1"
+  },
+  "Hair Pomades": {
+    "directory": "hair_pomades",
+    "version": "261221_1"
+  },
+  "Hair Relaxers & Straighteners": {
+    "directory": "hair_relaxers_straighteners",
+    "version": "261221_1"
+  },
+  "Hair Rollers": {
+    "directory": "hair_rollers",
+    "version": "261221_1"
+  },
+  "Hair Serums": {
+    "directory": "hair_serums",
+    "version": "261221_1"
+  },
+  "Hair Sprays": {
+    "directory": "hair_sprays",
+    "version": "261221_1"
+  },
+  "Hair Straightening Brushes": {
+    "directory": "hair_straightening_brushes",
+    "version": "261221_1"
+  },
+  "Hair Styling Creams": {
+    "directory": "hair_styling_creams",
+    "version": "261221_1"
+  },
+  "Hair Styling Gels": {
+    "directory": "hair_styling_gels",
+    "version": "261221_1"
+  },
+  "Hair Styling Mousses": {
+    "directory": "hair_styling_mousses",
+    "version": "261221_1"
+  },
+  "Hair Styling Waxes": {
+    "directory": "hair_styling_waxes",
+    "version": "261221_1"
+  },
+  "Hairnets": {
+    "directory": "hairnets",
+    "version": "261221_1"
+  },
+  "Henna Applicators": {
+    "directory": "henna_applicators",
+    "version": "261221_1"
+  },
+  "Henna Body Art Kits": {
+    "directory": "henna_body_art_kits",
+    "version": "261221_1"
+  },
+  "Henna Paste & Powder": {
+    "directory": "henna_paste_powder",
+    "version": "261221_1"
+  },
+  "Henna Stencils": {
+    "directory": "henna_stencils",
+    "version": "261221_1"
+  },
+  "Highlighter Makeup": {
+    "directory": "highlighter_makeup",
+    "version": "261221_1"
+  },
+  "Hot-Air Brushes": {
+    "directory": "hot_air_brushes",
+    "version": "261221_1"
+  },
+  "Lip Balms & Conditioners": {
+    "directory": "lip_balms_conditioners",
+    "version": "261221_1"
+  },
+  "Lip Glosses": {
+    "directory": "lip_glosses",
+    "version": "261221_1"
+  },
+  "Lip Liners": {
+    "directory": "lip_liners",
+    "version": "261221_1"
+  },
+  "Lip Plumpers": {
+    "directory": "lip_plumpers",
+    "version": "261221_1"
+  },
+  "Lip Primers": {
+    "directory": "lip_primers",
+    "version": "261221_1"
+  },
+  "Lip Scrubs": {
+    "directory": "lip_scrubs",
+    "version": "261221_1"
+  },
+  "Lip Stains": {
+    "directory": "lip_stains",
+    "version": "261221_1"
+  },
+  "Lipsticks": {
+    "directory": "lipsticks",
+    "version": "261221_1"
+  },
+  "Makeup Bags": {
+    "directory": "makeup_bags",
+    "version": "261221_1"
+  },
+  "Makeup Blotting Paper": {
+    "directory": "makeup_blotting_paper",
+    "version": "261221_1"
+  },
+  "Makeup Brush Cleansers": {
+    "directory": "makeup_brush_cleansers",
+    "version": "261221_1"
+  },
+  "Makeup Brushes & Applicators": {
+    "directory": "makeup_brushes_applicators",
+    "version": "261221_1"
+  },
+  "Makeup Cases": {
+    "directory": "makeup_cases",
+    "version": "261221_1"
+  },
+  "Makeup Finishing Powders": {
+    "directory": "makeup_finishing_powders",
+    "version": "261221_1"
+  },
+  "Makeup Organizers": {
+    "directory": "makeup_organizers",
+    "version": "261221_1"
+  },
+  "Makeup Palettes": {
+    "directory": "makeup_palettes",
+    "version": "261221_1"
+  },
+  "Makeup Puffs, Sponges & Wedges": {
+    "directory": "makeup_puffs_sponges_wedges",
+    "version": "261221_1"
+  },
+  "Makeup Removers": {
+    "directory": "makeup_removers",
+    "version": "261221_1"
+  },
+  "Makeup Sets": {
+    "directory": "makeup_sets",
+    "version": "261221_1"
+  },
+  "Makeup Setting Sprays": {
+    "directory": "makeup_setting_sprays",
+    "version": "261221_1"
+  },
+  "Manicure Drill Bits": {
+    "directory": "manicure_drill_bits",
+    "version": "261221_1"
+  },
+  "Manicure Sets": {
+    "directory": "manicure_sets",
+    "version": "261221_1"
+  },
+  "Manicure Tables": {
+    "directory": "manicure_tables",
+    "version": "261221_1"
+  },
+  "Mascara": {
+    "directory": "mascara",
+    "version": "261221_1"
+  },
+  "Microdermabrasion Devices": {
+    "directory": "microdermabrasion_devices",
+    "version": "261221_1"
+  },
+  "Nail Art": {
+    "directory": "nail_art",
+    "version": "261221_1"
+  },
+  "Nail Art Brushes & Pens": {
+    "directory": "nail_art_brushes_pens",
+    "version": "261221_1"
+  },
+  "Nail Base Coat": {
+    "directory": "nail_base_coat",
+    "version": "261221_1"
+  },
+  "Nail Clippers": {
+    "directory": "nail_clippers",
+    "version": "261221_1"
+  },
+  "Nail Drills": {
+    "directory": "nail_drills",
+    "version": "261221_1"
+  },
+  "Nail Dryers": {
+    "directory": "nail_dryers",
+    "version": "261221_1"
+  },
+  "Nail Files": {
+    "directory": "nail_files",
+    "version": "261221_1"
+  },
+  "Nail Glue": {
+    "directory": "nail_glue",
+    "version": "261221_1"
+  },
+  "Nail Polish": {
+    "directory": "nail_polish",
+    "version": "261221_1"
+  },
+  "Nail Polish Corrector Pens": {
+    "directory": "nail_polish_corrector_pens",
+    "version": "261221_1"
+  },
+  "Nail Polish Removers": {
+    "directory": "nail_polish_removers",
+    "version": "261221_1"
+  },
+  "Nail Repair Kits": {
+    "directory": "nail_repair_kits",
+    "version": "261221_1"
+  },
+  "Nail Ridge Filler": {
+    "directory": "nail_ridge_filler",
+    "version": "261221_1"
+  },
+  "Nail Soakers": {
+    "directory": "nail_soakers",
+    "version": "261221_1"
+  },
+  "Nail Tool Sterilizers": {
+    "directory": "nail_tool_sterilizers",
+    "version": "261221_1"
+  },
+  "Nail Top Coat": {
+    "directory": "nail_top_coat",
+    "version": "261221_1"
+  },
+  "Nail Training Hands": {
+    "directory": "nail_training_hands",
+    "version": "261221_1"
+  },
+  "Nail Treatments": {
+    "directory": "nail_treatments",
+    "version": "261221_1"
+  },
+  "Nose Shaping Clips": {
+    "directory": "nose_shaping_clips",
+    "version": "261221_1"
+  },
+  "Other Hair Coloring Supplies": {
+    "directory": "other_hair_coloring_supplies",
+    "version": "261221_1"
+  },
+  "Other Hair Styling Tools & Products": {
+    "directory": "other_hair_styling_tools_products",
+    "version": "261221_1"
+  },
+  "Other Makeup Brushes & Tools": {
+    "directory": "other_makeup_brushes_tools",
+    "version": "261221_1"
+  },
+  "Other Nail Care": {
+    "directory": "other_nail_care",
+    "version": "261221_1"
+  },
+  "Other Skin Care Supplies": {
+    "directory": "other_skin_care_supplies",
+    "version": "261221_1"
+  },
+  "Perfumes": {
+    "directory": "perfumes",
+    "version": "261221_1"
+  },
+  "Ponytail Holders & Scrunchies": {
+    "directory": "ponytail_holders_scrunchies",
+    "version": "261221_1"
+  },
+  "Quick Dry Nail Lacquers": {
+    "directory": "quick_dry_nail_lacquers",
+    "version": "261221_1"
+  },
+  "Shampoo & Conditioner Sets": {
+    "directory": "shampoo_conditioner_sets",
+    "version": "261221_1"
+  },
+  "Shampoos": {
+    "directory": "shampoos",
+    "version": "261221_1"
+  },
+  "Skin Care Sets": {
+    "directory": "skin_care_sets",
+    "version": "261221_1"
+  },
+  "Skin Lighteners": {
+    "directory": "skin_lighteners",
+    "version": "261221_1"
+  },
+  "Skin Toning Devices": {
+    "directory": "skin_toning_devices",
+    "version": "261221_1"
+  },
+  "Tattoo & Piercing Aftercare": {
+    "directory": "tattoo_piercing_aftercare",
+    "version": "261221_1"
+  },
+  "Temporary Tattoos": {
+    "directory": "temporary_tattoos",
+    "version": "261221_1"
+  },
+  "Tinted Moisturizers": {
+    "directory": "tinted_moisturizers",
+    "version": "261221_1"
+  },
+  "Tweezers": {
+    "directory": "tweezers",
+    "version": "261221_1"
+  },
+  "Wig Liquid Adhesives": {
+    "directory": "wig_liquid_adhesives",
+    "version": "261221_1"
+  }
+}

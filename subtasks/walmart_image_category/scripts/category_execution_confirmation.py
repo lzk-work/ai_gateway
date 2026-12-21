@@ -39,15 +39,10 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     batch_name = batch_name_from_input()
     excel_path = input_config.get("excel_path", "")
     sheet_name = input_config.get("sheet_name") or "active"
-    task_count = count_input_rows()
-    from category_workflow_common import PROMPT_PROFILES_CONFIG, reference_image_count
-    from category_stages import REQUIRED_ROLES
+    task_count, matched_suites = summarize_input_rows()
+    from category_workflow_common import reference_image_count
 
-    router = load_router(PROMPT_PROFILES_CONFIG, required_roles=REQUIRED_ROLES)
-    suite_summary = " | ".join(
-        f"{name}(候选{suite.expected_image_plan_count}/目标{suite.desired_count})"
-        for name, suite in router.suites.items()
-    )
+    generation = task_config["image_generation"]
 
     call_config = read_json(CALL_MODEL_CONFIG)
     image_config = read_json(GENERATE_IMAGES_CONFIG)
@@ -65,7 +60,11 @@ def print_execution_confirmation(dry_run: bool = False) -> bool:
     print(f"入参Excel: {excel_path}")
     print(f"Sheet: {sheet_name}")
     print(f"Excel有效任务数: {task_count}")
-    print(f"每SKU主图目标: 1 张 | 副图按类目套件: {suite_summary}")
+    print(f"命中三级类目套件: {len(matched_suites)} 个")
+    print(
+        f"每SKU主图目标: 1 张 | 副图候选: 1–{generation['max_image_plan_count']} 张 | "
+        f"副图目标: {generation['desired_count']} 张（候选不足时按实际数量）"
+    )
     print(f"文本分析额外参考图: {reference_image_count('text_reference_image_count')} 张 | 副图生图额外参考图: {reference_image_count('sub_image_reference_count')} 张")
     print(f"业务 max_records: {execution.get('max_records')}")
     print(f"统一生图平台: {provider}（主图/副图共用，不自动切换）")
@@ -189,7 +188,7 @@ def print_stage_state(enabled: bool) -> None:
     print(f"状态: {'执行' if enabled else '跳过'}")
 
 
-def count_input_rows() -> int:
+def summarize_input_rows() -> tuple[int, dict[str, int]]:
     from category_workflow_common import PROMPT_PROFILES_CONFIG, apply_batch_to_prompt_config
 
     config = apply_batch_to_prompt_config(
@@ -199,9 +198,11 @@ def count_input_rows() -> int:
         )
     )
     if not Path(config.input_excel).exists():
-        return 0
+        return 0, {}
     router = load_router(PROMPT_PROFILES_CONFIG, required_roles=REQUIRED_ROLES)
-    return len(validate_source(config, router))
+    rows = validate_source(config, router)
+    counts, _ = router.counts(row for _, row in rows)
+    return len(rows), counts
 
 
 def read_json(path: str | Path) -> dict[str, Any]:

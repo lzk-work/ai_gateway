@@ -528,7 +528,7 @@ def optional_expected_count_from_source_task(source_task: dict[str, Any]) -> int
     value = metadata.get("expected_image_plan_count")
     if value is None:
         value = source_payload.get("expected_image_plan_count")
-    return value if type(value) is int and 1 <= value <= 10 else None
+    return value if type(value) is int and 0 <= value <= 10 else None
 
 
 def expected_count_from_source_task(source_task: dict[str, Any]) -> int:
@@ -600,7 +600,7 @@ def validate_unique_task_ids(source_tasks: list[dict[str, Any]]) -> None:
 def is_completed_row(row: dict[str, Any], expected_count: int | None) -> bool:
     if is_terminal_source_data_error(row):
         return True
-    if not isinstance(expected_count, int) or expected_count <= 0:
+    if type(expected_count) is not int or not 0 <= expected_count <= 10:
         return False
     error_message = str(row.get("error_message") or "")
     if is_reference_image_unavailable_error(error_message):
@@ -735,7 +735,7 @@ def normalize_result_row(
             error_message="参考图片缺失（源数据未提供主图 URL）",
         )
     full_output_path = normalized.get("full_output_path")
-    if full_output_path and isinstance(expected_count, int) and expected_count > 0:
+    if full_output_path and type(expected_count) is int and 0 <= expected_count <= 10:
         result_text = read_text_if_exists(full_output_path)
         if result_text:
             json_parseable, image_plan_count, validation_error = inspect_result_text(
@@ -1006,7 +1006,7 @@ CONTINUE_PROMPT_TEMPLATE = (
 
 
 def continue_prompt(expected_count: int) -> str:
-    return CONTINUE_PROMPT_TEMPLATE.format(expected_count=expected_count)
+    return CONTINUE_PROMPT_TEMPLATE.replace("{expected_count}", str(expected_count) if expected_count else "1–10")
 
 
 def send_request(client, payload, stream):
@@ -1219,8 +1219,8 @@ def extract_stream_delta(event: dict[str, Any]) -> str:
 
 
 def inspect_result_text(text: str, expected_count: int) -> tuple[bool, int, str | None]:
-    if type(expected_count) is not int or not 1 <= expected_count <= 10:
-        raise ValueError("inspect_result_text requires expected_count in 1..10")
+    if type(expected_count) is not int or not 0 <= expected_count <= 10:
+        raise ValueError("inspect_result_text requires expected_count in 0..10 (0 = dynamic)")
     raw_mojibake_error = mojibake_reason(text)
     if raw_mojibake_error:
         return False, 0, f"{raw_mojibake_error} in full response"
@@ -1229,7 +1229,9 @@ def inspect_result_text(text: str, expected_count: int) -> tuple[bool, int, str 
         return False, 0, parse_error or "response JSON is not an object"
     image_plan = parsed.get("image_plan")
     image_plan_count = len(image_plan) if isinstance(image_plan, list) else 0
-    if image_plan_count != expected_count:
+    if not 1 <= image_plan_count <= 10:
+        return True, image_plan_count, "image_plan count must be in 1..10"
+    if expected_count and image_plan_count != expected_count:
         return True, image_plan_count, f"image_plan count expected {expected_count}, got {image_plan_count}"
     numbers = []
     for index, item in enumerate(image_plan, 1):
@@ -1249,8 +1251,8 @@ def inspect_result_text(text: str, expected_count: int) -> tuple[bool, int, str 
             )
         ):
             return True, image_plan_count, f"image_plan[{index}].english_selling_text has an invalid type"
-    if sorted(numbers) != list(range(1, expected_count + 1)):
-        return True, image_plan_count, f"image_number must contain every integer 1..{expected_count} exactly once"
+    if sorted(numbers) != list(range(1, image_plan_count + 1)):
+        return True, image_plan_count, f"image_number must contain every integer 1..{image_plan_count} exactly once"
     mojibake_error = detect_mojibake(parsed)
     if mojibake_error:
         return True, image_plan_count, mojibake_error

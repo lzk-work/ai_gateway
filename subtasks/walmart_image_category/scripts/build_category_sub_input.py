@@ -61,6 +61,8 @@ def successful_skus(results_path: str | Path, expected_by_sku: dict[str, int]) -
         sku = str(row.get("sku") or "").strip()
         expected_count = expected_by_sku.get(sku)
         full_output_path = row.get("full_output_path")
+        if row.get("status") != "success" or row.get("validation_status") != "passed":
+            continue
         if full_output_path:
             text_path = Path(full_output_path)
             if not text_path.exists() or expected_count is None:
@@ -70,7 +72,7 @@ def successful_skus(results_path: str | Path, expected_by_sku: dict[str, int]) -
             )
             if validation_error:
                 continue
-        elif row.get("status") != "success" or row.get("validation_status") != "passed":
+        else:
             continue
         if sku:
             skus.add(sku)
@@ -113,7 +115,7 @@ def load_sku_image_plans(results_path: str | Path) -> dict[str, list[tuple[int, 
 def validate_category_model_outputs(
     results_path: str | Path,
     router,
-    category_by_sku: dict[str, str],
+    category_by_sku: dict[str, tuple[str, str]],
 ) -> None:
     for row in read_jsonl(results_path):
         if row.get("status") != "success" or row.get("validation_status") != "passed":
@@ -129,7 +131,8 @@ def validate_category_model_outputs(
             validate_image_plan_contract(
                 Path(full_output_path).read_text(encoding="utf-8"),
                 router,
-                category,
+                category[1],
+                category[0],
             )
         except ValueError as exc:
             raise RuntimeError(f"SKU={sku} 的模型图片方案不符合类目契约: {exc}") from exc
@@ -194,20 +197,22 @@ def run(config: dict[str, Any]) -> None:
     source_headers = header_map(source_ws)
     require_headers(
         source_headers,
-        [columns["source_sku"], columns["source_main_image"], router.category_column],
+        [columns["source_sku"], columns["source_main_image"], router.primary_category_column, router.category_column],
         "source Excel",
     )
     sku_source_col = source_headers[columns["source_sku"]]
     category_source_col = source_headers[router.category_column]
+    primary_source_col = source_headers[router.primary_category_column]
     category_by_sku = {
-        str(source_ws.cell(row_idx, sku_source_col).value).strip(): str(
-            source_ws.cell(row_idx, category_source_col).value or ""
-        ).strip()
+        str(source_ws.cell(row_idx, sku_source_col).value).strip(): (
+            str(source_ws.cell(row_idx, primary_source_col).value or "").strip(),
+            str(source_ws.cell(row_idx, category_source_col).value or "").strip(),
+        )
         for row_idx in range(2, source_ws.max_row + 1)
         if source_ws.cell(row_idx, sku_source_col).value not in (None, "")
     }
     expected_by_sku = {
-        sku: int(targets.get(sku, {}).get("expected_count") or router.resolve(category).expected_image_plan_count)
+        sku: int(targets.get(sku, {}).get("expected_count") or 0)
         for sku, category in category_by_sku.items()
     }
     success_skus = successful_skus(input_config["model_results_path"], expected_by_sku)
@@ -320,7 +325,6 @@ def run(config: dict[str, Any]) -> None:
         generated_skus.append(sku)
 
         category = source_ws.cell(row_idx, category_col).value
-        suite = router.resolve(category)
         plan_items = plans.get(sku)
         if not plan_items:
             raise RuntimeError(f"SKU={sku} 缺少已通过校验的图片方案")

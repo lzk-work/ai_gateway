@@ -15,10 +15,12 @@
             },
     "prompt_profiles_path": "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/prompt_profiles.json",
     "image_generation":  {
-                              "max_regenerations_per_image":  6
+                              "desired_count": 6,
+                              "max_image_plan_count": 10,
+                              "max_regenerations_per_image":  3
                           },
     "input":  {
-                  "excel_path":  "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/input/pet_apparel-test2.xlsx",
+                  "excel_path":  "E:/WorkSpace/ai_gateway/subtasks/walmart_image_category/input/batch_test_01.xlsx",
                   "sheet_name":  "Sheet1"
               },
     "execution":  {
@@ -33,7 +35,7 @@
                 },
     "scheduler":  {
                        "enabled":  true,
-                       "interval_seconds":  600,
+                       "interval_seconds":  60,
                        "stop_when_complete":  true,
                        "max_cycles":  null
                    },

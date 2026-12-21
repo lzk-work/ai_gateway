@@ -32,6 +32,7 @@ class CategoryPromptSuite:
     prompts: dict[str, PromptAsset]
     expected_image_plan_count: int
     desired_count: int
+    version: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,9 +44,10 @@ class CategoryRouter:
     category_to_suite: dict[str, str]
     aliases: dict[str, str]
     config_path: Path
+    primary_category_column: str = "一级类目"
 
-    def resolve(self, value: Any) -> CategoryPromptSuite:
-        source = normalize_category(value)
+    def resolve(self, value: Any, primary_category: Any = None) -> CategoryPromptSuite:
+        source = f"{normalize_category(primary_category)}/{normalize_category(value)}"
         canonical = self.aliases.get(source.casefold(), source)
         suite_name = self.category_to_suite.get(canonical.casefold())
         if suite_name is None:
@@ -55,6 +57,9 @@ class CategoryRouter:
                 raise ValueError("未配置 fallback_suite")
             suite_name = self.fallback_suite
         return self.suites[suite_name]
+
+    def resolve_row(self, row: dict[str, Any]) -> CategoryPromptSuite:
+        return self.resolve(row.get(self.category_column), row.get(self.primary_category_column))
 
     def prompt_for(self, category: Any, role: str) -> PromptAsset:
         suite = self.resolve(category)
@@ -66,17 +71,17 @@ class CategoryRouter:
     def unmatched(self, rows: Iterable[dict[str, Any]]) -> list[str]:
         values: set[str] = set()
         for row in rows:
-            source = normalize_category(row.get(self.category_column))
+            source = f"{normalize_category(row.get(self.primary_category_column))}/{normalize_category(row.get(self.category_column))}"
             canonical = self.aliases.get(source.casefold(), source)
             if canonical.casefold() not in self.category_to_suite:
                 values.add(source or "<空>")
         return sorted(values)
 
     def counts(self, rows: Iterable[dict[str, Any]]) -> tuple[dict[str, int], int]:
-        counts = {name: 0 for name in self.suites}
+        counts: dict[str, int] = {}
         unmatched_count = 0
         for row in rows:
-            source = normalize_category(row.get(self.category_column))
+            source = f"{normalize_category(row.get(self.primary_category_column))}/{normalize_category(row.get(self.category_column))}"
             canonical = self.aliases.get(source.casefold(), source)
             suite_name = self.category_to_suite.get(canonical.casefold())
             if suite_name is None:
@@ -85,13 +90,14 @@ class CategoryRouter:
                     continue
                 suite_name = self.fallback_suite
             if suite_name:
-                counts[suite_name] += 1
+                counts[suite_name] = counts.get(suite_name, 0) + 1
         return counts, unmatched_count
 
     def snapshot_data(self) -> dict[str, Any]:
         return {
-            "schema_version": 2,
+            "schema_version": 4,
             "category_column": self.category_column,
+            "primary_category_column": self.primary_category_column,
             "unmatched_policy": self.unmatched_policy,
             "fallback_suite": self.fallback_suite,
             "aliases": dict(sorted(self.aliases.items())),
@@ -101,6 +107,7 @@ class CategoryRouter:
                     "categories": list(suite.categories),
                     "expected_image_plan_count": suite.expected_image_plan_count,
                     "desired_count": suite.desired_count,
+                    "version": suite.version,
                     "prompts": {
                         role: {
                             "path": relative_display(asset.path, self.config_path.parent),
@@ -125,11 +132,59 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
     if policy not in {"error", "use_fallback"}:
         raise ValueError("unmatched_policy 只能是 error 或 use_fallback")
 
-    raw_suites = data.get("suites")
+    root = config_path.parent
+    business = json.loads((root / "config.json").read_text(encoding="utf-8-sig"))
+    generation = business.get("image_generation", {})
+    if generation.get("max_image_plan_count") != MAX_IMAGE_PLAN_COUNT:
+        raise ValueError("image_generation.max_image_plan_count 必须为 10")
+    desired = generation.get("desired_count")
+    if type(desired) is not int or not 1 <= desired <= MAX_IMAGE_PLAN_COUNT:
+        raise ValueError("image_generation.desired_count 必须为 1..10 的整数")
+    raw_suites = {}
+    index_root = root / data.get("category_index_dir", "category_index")
+    for index in sorted(index_root.glob("*.json")):
+        routes = json.loads(index.read_text(encoding="utf-8-sig"))
+        if not isinstance(routes, dict):
+            raise ValueError(f"类目索引必须为对象: {index}")
+        for category, route in routes.items():
+            if not isinstance(route, dict):
+                raise ValueError(f"类目索引须包含 directory 和 version: {index.name}: {category}")
+            directory = route.get("directory")
+            version = route.get("version")
+            if not isinstance(version, str) or not version.strip():
+                raise ValueError(f"类目版本缺失: {index.name}: {category}")
+            if not isinstance(directory, str) or not directory or Path(directory).name != directory or directory in {".", ".."}:
+                raise ValueError(f"无效类目目录: {index.name}: {category}")
+            name = f"{index.stem}/{directory}"
+            suite = raw_suites.setdefault(name, {
+                "categories": [],
+                "prompts": {
+                    "image_plan": f"prompts/{index.stem}/{directory}/image_plan_prompt.txt",
+                    "main_image": f"prompts/{index.stem}/{directory}/main_image_prompt.txt",
+                },
+                "expected_image_plan_count": 0,
+                "desired_count": desired,
+                "version": version,
+            })
+            if suite["version"] != version:
+                raise ValueError(f"同一提示词目录版本不一致: {name}")
+            suite["categories"].append(f"{index.stem}/{category}")
     if not isinstance(raw_suites, dict) or not raw_suites:
         raise ValueError("suites 必须是非空对象")
     if policy == "use_fallback" and fallback not in raw_suites:
         raise ValueError("fallback_suite 不存在")
+
+    defaults = data.get("defaults", {})
+    if not isinstance(defaults, dict):
+        raise ValueError("defaults 必须是对象")
+    for key in ("expected_image_plan_count", "desired_count"):
+        if key in defaults and (type(defaults[key]) is not int or not 1 <= defaults[key] <= MAX_IMAGE_PLAN_COUNT):
+            raise ValueError(f"defaults.{key} 必须是 1..{MAX_IMAGE_PLAN_COUNT} 的整数")
+    if (
+        "expected_image_plan_count" in defaults and "desired_count" in defaults
+        and defaults["desired_count"] > defaults["expected_image_plan_count"]
+    ):
+        raise ValueError("defaults.desired_count 不能超过 defaults.expected_image_plan_count")
 
     suites: dict[str, CategoryPromptSuite] = {}
     category_to_suite: dict[str, str] = {}
@@ -170,21 +225,21 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
                 sha256=hashlib.sha256(content).hexdigest(),
                 text=content.decode("utf-8-sig"),
             )
-        expected_count = raw_suite.get("expected_image_plan_count")
+        expected_count = raw_suite.get("expected_image_plan_count", defaults.get("expected_image_plan_count"))
         if isinstance(expected_count, bool) or not isinstance(expected_count, int):
             raise ValueError(
                 f"类目套件 {name!r} 的 expected_image_plan_count 必须是 1..{MAX_IMAGE_PLAN_COUNT} 的整数"
             )
-        if not 1 <= expected_count <= MAX_IMAGE_PLAN_COUNT:
+        if not 0 <= expected_count <= MAX_IMAGE_PLAN_COUNT:
             raise ValueError(
                 f"类目套件 {name!r} 的 expected_image_plan_count 必须在 1..{MAX_IMAGE_PLAN_COUNT} 之间"
             )
-        desired_count = raw_suite.get("desired_count")
+        desired_count = raw_suite.get("desired_count", defaults.get("desired_count"))
         if isinstance(desired_count, bool) or not isinstance(desired_count, int):
             raise ValueError(
                 f"类目套件 {name!r} 的 desired_count 必须是 1..{expected_count} 的整数"
             )
-        if not 1 <= desired_count <= expected_count:
+        if not 1 <= desired_count <= (expected_count or MAX_IMAGE_PLAN_COUNT):
             raise ValueError(
                 f"类目套件 {name!r} 的 desired_count 必须在 1..{expected_count} 之间"
             )
@@ -194,6 +249,7 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
             prompts=prompts,
             expected_image_plan_count=expected_count,
             desired_count=desired_count,
+            version=raw_suite["version"],
         )
 
     aliases = load_aliases(data.get("aliases", {}), category_to_suite)
@@ -205,6 +261,7 @@ def load_router(path: str | Path, *, required_roles: Iterable[str] = ()) -> Cate
         category_to_suite=category_to_suite,
         aliases=aliases,
         config_path=config_path,
+        primary_category_column=str(data.get("primary_category_column") or "一级类目"),
     )
 
 

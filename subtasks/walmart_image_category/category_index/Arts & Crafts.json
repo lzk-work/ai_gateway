@@ -1,0 +1,1174 @@
+{
+  "Adhesive Dots": {
+    "directory": "adhesive_dots",
+    "version": "261221_1"
+  },
+  "Airbrush Cleaners": {
+    "directory": "airbrush_cleaners",
+    "version": "261221_1"
+  },
+  "Airbrush Guns": {
+    "directory": "airbrush_guns",
+    "version": "261221_1"
+  },
+  "Airbrush Hoses": {
+    "directory": "airbrush_hoses",
+    "version": "261221_1"
+  },
+  "Airbrush Kits": {
+    "directory": "airbrush_kits",
+    "version": "261221_1"
+  },
+  "Art & Blueprint Tubes": {
+    "directory": "art_blueprint_tubes",
+    "version": "261221_1"
+  },
+  "Art & Craft Filling": {
+    "directory": "art_craft_filling",
+    "version": "261221_1"
+  },
+  "Art & Craft Kits": {
+    "directory": "art_craft_kits",
+    "version": "261221_1"
+  },
+  "Art & Craft Styrofoam": {
+    "directory": "art_craft_styrofoam",
+    "version": "261221_1"
+  },
+  "Art & Craft Tape": {
+    "directory": "art_craft_tape",
+    "version": "261221_1"
+  },
+  "Art Aprons": {
+    "directory": "art_aprons",
+    "version": "261221_1"
+  },
+  "Art Boards & Canvas": {
+    "directory": "art_boards_canvas",
+    "version": "261221_1"
+  },
+  "Art Brushes": {
+    "directory": "art_brushes",
+    "version": "261221_1"
+  },
+  "Art Charcoals": {
+    "directory": "art_charcoals",
+    "version": "261221_1"
+  },
+  "Art Easels": {
+    "directory": "art_easels",
+    "version": "261221_1"
+  },
+  "Art Pads & Paper": {
+    "directory": "art_pads_paper",
+    "version": "261221_1"
+  },
+  "Art Paint Finishes": {
+    "directory": "art_paint_finishes",
+    "version": "261221_1"
+  },
+  "Art Paint Mediums": {
+    "directory": "art_paint_mediums",
+    "version": "261221_1"
+  },
+  "Art Paint Primers": {
+    "directory": "art_paint_primers",
+    "version": "261221_1"
+  },
+  "Art Paint Sealers": {
+    "directory": "art_paint_sealers",
+    "version": "261221_1"
+  },
+  "Art Paint Sponges": {
+    "directory": "art_paint_sponges",
+    "version": "261221_1"
+  },
+  "Art Paint Thinners": {
+    "directory": "art_paint_thinners",
+    "version": "261221_1"
+  },
+  "Art Paints & Pigment Powders": {
+    "directory": "art_paints_pigment_powders",
+    "version": "261221_1"
+  },
+  "Art Palette Knives": {
+    "directory": "art_palette_knives",
+    "version": "261221_1"
+  },
+  "Art Palettes": {
+    "directory": "art_palettes",
+    "version": "261221_1"
+  },
+  "Art Pastels": {
+    "directory": "art_pastels",
+    "version": "261221_1"
+  },
+  "Art Pencils": {
+    "directory": "art_pencils",
+    "version": "261221_1"
+  },
+  "Art Sets": {
+    "directory": "art_sets",
+    "version": "261221_1"
+  },
+  "Art Smocks": {
+    "directory": "art_smocks",
+    "version": "261221_1"
+  },
+  "Art Stencils & Templates": {
+    "directory": "art_stencils_templates",
+    "version": "261221_1"
+  },
+  "Art Tool Cleaners": {
+    "directory": "art_tool_cleaners",
+    "version": "261221_1"
+  },
+  "Artist Manikins": {
+    "directory": "artist_manikins",
+    "version": "261221_1"
+  },
+  "Artwork Cases & Portfolios": {
+    "directory": "artwork_cases_portfolios",
+    "version": "261221_1"
+  },
+  "Baby Memory Book": {
+    "directory": "baby_memory_book",
+    "version": "261221_1"
+  },
+  "Backing Boards": {
+    "directory": "backing_boards",
+    "version": "261221_1"
+  },
+  "Basketry & Fiber Weaving Kits": {
+    "directory": "basketry_fiber_weaving_kits",
+    "version": "261221_1"
+  },
+  "Basketry Basket Bases": {
+    "directory": "basketry_basket_bases",
+    "version": "261221_1"
+  },
+  "Basketry Coiling Core": {
+    "directory": "basketry_coiling_core",
+    "version": "261221_1"
+  },
+  "Basketry Materials": {
+    "directory": "basketry_materials",
+    "version": "261221_1"
+  },
+  "Bead Bars & Aligners": {
+    "directory": "bead_bars_aligners",
+    "version": "261221_1"
+  },
+  "Bead Boards": {
+    "directory": "bead_boards",
+    "version": "261221_1"
+  },
+  "Bead Caps": {
+    "directory": "bead_caps",
+    "version": "261221_1"
+  },
+  "Bead Looms": {
+    "directory": "bead_looms",
+    "version": "261221_1"
+  },
+  "Bead Reamers": {
+    "directory": "bead_reamers",
+    "version": "261221_1"
+  },
+  "Bead Tips": {
+    "directory": "bead_tips",
+    "version": "261221_1"
+  },
+  "Beading Needles": {
+    "directory": "beading_needles",
+    "version": "261221_1"
+  },
+  "Beauty Supply Making Exfoliants": {
+    "directory": "beauty_supply_making_exfoliants",
+    "version": "261221_1"
+  },
+  "Beauty Supply Making Extracts": {
+    "directory": "beauty_supply_making_extracts",
+    "version": "261221_1"
+  },
+  "Beauty Supply Making Fixed Oils & Waxes": {
+    "directory": "beauty_supply_making_fixed_oils_waxes",
+    "version": "261221_1"
+  },
+  "Beauty Supply Making Herbs & Botanicals": {
+    "directory": "beauty_supply_making_herbs_botanicals",
+    "version": "261221_1"
+  },
+  "Bobbin Winders": {
+    "directory": "bobbin_winders",
+    "version": "261221_1"
+  },
+  "Bobbins": {
+    "directory": "bobbins",
+    "version": "261221_1"
+  },
+  "Bookbinding Supplies": {
+    "directory": "bookbinding_supplies",
+    "version": "261221_1"
+  },
+  "Calligraphy Sets": {
+    "directory": "calligraphy_sets",
+    "version": "261221_1"
+  },
+  "Candle Making Kits": {
+    "directory": "candle_making_kits",
+    "version": "261221_1"
+  },
+  "Candle Wax": {
+    "directory": "candle_wax",
+    "version": "261221_1"
+  },
+  "Card Making Kits": {
+    "directory": "card_making_kits",
+    "version": "261221_1"
+  },
+  "Carving Tools & Kits": {
+    "directory": "carving_tools_kits",
+    "version": "261221_1"
+  },
+  "Ceramics Fusible Glass & Decals": {
+    "directory": "ceramics_fusible_glass_decals",
+    "version": "261221_1"
+  },
+  "Ceramics Glazes": {
+    "directory": "ceramics_glazes",
+    "version": "261221_1"
+  },
+  "Ceramics Kilns": {
+    "directory": "ceramics_kilns",
+    "version": "261221_1"
+  },
+  "Ceramics Pyrometric Cones": {
+    "directory": "ceramics_pyrometric_cones",
+    "version": "261221_1"
+  },
+  "Chipboard": {
+    "directory": "chipboard",
+    "version": "261221_1"
+  },
+  "Clay & Dough Extruders & Presses": {
+    "directory": "clay_dough_extruders_presses",
+    "version": "261221_1"
+  },
+  "Clay Machines": {
+    "directory": "clay_machines",
+    "version": "261221_1"
+  },
+  "Clays & Doughs": {
+    "directory": "clays_doughs",
+    "version": "261221_1"
+  },
+  "Construction Paper": {
+    "directory": "construction_paper",
+    "version": "261221_1"
+  },
+  "Craft & Hobby Drying & Print Racks": {
+    "directory": "craft_hobby_drying_print_racks",
+    "version": "261221_1"
+  },
+  "Craft & Hobby Storage Bags & Cases": {
+    "directory": "craft_hobby_storage_bags_cases",
+    "version": "261221_1"
+  },
+  "Craft & Modeling Wire": {
+    "directory": "craft_modeling_wire",
+    "version": "261221_1"
+  },
+  "Craft Bases": {
+    "directory": "craft_bases",
+    "version": "261221_1"
+  },
+  "Craft Bells": {
+    "directory": "craft_bells",
+    "version": "261221_1"
+  },
+  "Craft Dyes": {
+    "directory": "craft_dyes",
+    "version": "261221_1"
+  },
+  "Craft Eyes": {
+    "directory": "craft_eyes",
+    "version": "261221_1"
+  },
+  "Craft Feathers": {
+    "directory": "craft_feathers",
+    "version": "261221_1"
+  },
+  "Craft Knives & Cutters": {
+    "directory": "craft_knives_cutters",
+    "version": "261221_1"
+  },
+  "Craft Molds": {
+    "directory": "craft_molds",
+    "version": "261221_1"
+  },
+  "Craft Paper": {
+    "directory": "craft_paper",
+    "version": "261221_1"
+  },
+  "Craft Pom Poms": {
+    "directory": "craft_pom_poms",
+    "version": "261221_1"
+  },
+  "Craft Sealing Wax": {
+    "directory": "craft_sealing_wax",
+    "version": "261221_1"
+  },
+  "Craft Shells": {
+    "directory": "craft_shells",
+    "version": "261221_1"
+  },
+  "Craft Sticks": {
+    "directory": "craft_sticks",
+    "version": "261221_1"
+  },
+  "Craft Vinyl": {
+    "directory": "craft_vinyl",
+    "version": "261221_1"
+  },
+  "Craft Wire": {
+    "directory": "craft_wire",
+    "version": "261221_1"
+  },
+  "Crayons": {
+    "directory": "crayons",
+    "version": "261221_1"
+  },
+  "Crochet Hooks": {
+    "directory": "crochet_hooks",
+    "version": "261221_1"
+  },
+  "Crochet Kits": {
+    "directory": "crochet_kits",
+    "version": "261221_1"
+  },
+  "Crochet Thread": {
+    "directory": "crochet_thread",
+    "version": "261221_1"
+  },
+  "Cross-Stitch Aida Cloth": {
+    "directory": "cross_stitch_aida_cloth",
+    "version": "261221_1"
+  },
+  "Cross-Stitch Kits": {
+    "directory": "cross_stitch_kits",
+    "version": "261221_1"
+  },
+  "Cutting Mats": {
+    "directory": "cutting_mats",
+    "version": "261221_1"
+  },
+  "Decoupage Tools & Sets": {
+    "directory": "decoupage_tools_sets",
+    "version": "261221_1"
+  },
+  "Die-Cut Cartridges": {
+    "directory": "die_cut_cartridges",
+    "version": "261221_1"
+  },
+  "Die-Cut Dies": {
+    "directory": "die_cut_dies",
+    "version": "261221_1"
+  },
+  "Die-Cut Machines": {
+    "directory": "die_cut_machines",
+    "version": "261221_1"
+  },
+  "Die-Cut Plates": {
+    "directory": "die_cut_plates",
+    "version": "261221_1"
+  },
+  "Doll Making Kits": {
+    "directory": "doll_making_kits",
+    "version": "261221_1"
+  },
+  "Drawing Art Blenders": {
+    "directory": "drawing_art_blenders",
+    "version": "261221_1"
+  },
+  "Drawing Boards": {
+    "directory": "drawing_boards",
+    "version": "261221_1"
+  },
+  "Drawing Rubbing Wax": {
+    "directory": "drawing_rubbing_wax",
+    "version": "261221_1"
+  },
+  "Dress Forms": {
+    "directory": "dress_forms",
+    "version": "261221_1"
+  },
+  "Earring Components": {
+    "directory": "earring_components",
+    "version": "261221_1"
+  },
+  "Embossing Machines": {
+    "directory": "embossing_machines",
+    "version": "261221_1"
+  },
+  "Embossing Pens": {
+    "directory": "embossing_pens",
+    "version": "261221_1"
+  },
+  "Embossing Plates": {
+    "directory": "embossing_plates",
+    "version": "261221_1"
+  },
+  "Embossing Powders": {
+    "directory": "embossing_powders",
+    "version": "261221_1"
+  },
+  "Embossing Tools": {
+    "directory": "embossing_tools",
+    "version": "261221_1"
+  },
+  "Embroidery Floss": {
+    "directory": "embroidery_floss",
+    "version": "261221_1"
+  },
+  "Embroidery Kits": {
+    "directory": "embroidery_kits",
+    "version": "261221_1"
+  },
+  "Engravers": {
+    "directory": "engravers",
+    "version": "261221_1"
+  },
+  "Etching & Lithography Plates": {
+    "directory": "etching_lithography_plates",
+    "version": "261221_1"
+  },
+  "Etching & Lithography Tools": {
+    "directory": "etching_lithography_tools",
+    "version": "261221_1"
+  },
+  "Eyelets & Brads": {
+    "directory": "eyelets_brads",
+    "version": "261221_1"
+  },
+  "Fabric Care & Repair Products": {
+    "directory": "fabric_care_repair_products",
+    "version": "261221_1"
+  },
+  "Fabric Dyes": {
+    "directory": "fabric_dyes",
+    "version": "261221_1"
+  },
+  "Fabric Interfacing": {
+    "directory": "fabric_interfacing",
+    "version": "261221_1"
+  },
+  "Fabric Painting & Dyeing Fixatives": {
+    "directory": "fabric_painting_dyeing_fixatives",
+    "version": "261221_1"
+  },
+  "Fabric Painting & Dyeing Repellents": {
+    "directory": "fabric_painting_dyeing_repellents",
+    "version": "261221_1"
+  },
+  "Fabric Painting & Dyeing Tools": {
+    "directory": "fabric_painting_dyeing_tools",
+    "version": "261221_1"
+  },
+  "Fabric Paints": {
+    "directory": "fabric_paints",
+    "version": "261221_1"
+  },
+  "Fabric Punches": {
+    "directory": "fabric_punches",
+    "version": "261221_1"
+  },
+  "Fabric Stabilizers": {
+    "directory": "fabric_stabilizers",
+    "version": "261221_1"
+  },
+  "Fashion Shoulder Pads": {
+    "directory": "fashion_shoulder_pads",
+    "version": "261221_1"
+  },
+  "Felting Needle Tools": {
+    "directory": "felting_needle_tools",
+    "version": "261221_1"
+  },
+  "Finger Paints": {
+    "directory": "finger_paints",
+    "version": "261221_1"
+  },
+  "Floral Arranging Frogs": {
+    "directory": "floral_arranging_frogs",
+    "version": "261221_1"
+  },
+  "Floral Arranging Supplies": {
+    "directory": "floral_arranging_supplies",
+    "version": "261221_1"
+  },
+  "Floral Picks": {
+    "directory": "floral_picks",
+    "version": "261221_1"
+  },
+  "Frame Molding & Frame Making Kits": {
+    "directory": "frame_molding_frame_making_kits",
+    "version": "261221_1"
+  },
+  "Frame Sections & Parts": {
+    "directory": "frame_sections_parts",
+    "version": "261221_1"
+  },
+  "Framing Matboard & Mounting Board": {
+    "directory": "framing_matboard_mounting_board",
+    "version": "261221_1"
+  },
+  "Framing Tools": {
+    "directory": "framing_tools",
+    "version": "261221_1"
+  },
+  "Glass Cutting Tools": {
+    "directory": "glass_cutting_tools",
+    "version": "261221_1"
+  },
+  "Glass Dropper & Bottles": {
+    "directory": "glass_dropper_bottles",
+    "version": "261221_1"
+  },
+  "Glitter": {
+    "directory": "glitter",
+    "version": "261221_1"
+  },
+  "Glue Gun Sticks": {
+    "directory": "glue_gun_sticks",
+    "version": "261221_1"
+  },
+  "Glue Guns": {
+    "directory": "glue_guns",
+    "version": "261221_1"
+  },
+  "Hand-Sewing Needles": {
+    "directory": "hand_sewing_needles",
+    "version": "261221_1"
+  },
+  "Jewel Setter Tools": {
+    "directory": "jewel_setter_tools",
+    "version": "261221_1"
+  },
+  "Jewelry Bails": {
+    "directory": "jewelry_bails",
+    "version": "261221_1"
+  },
+  "Jewelry Casting Machines": {
+    "directory": "jewelry_casting_machines",
+    "version": "261221_1"
+  },
+  "Jewelry Casting Metals": {
+    "directory": "jewelry_casting_metals",
+    "version": "261221_1"
+  },
+  "Jewelry Clasps & Hooks": {
+    "directory": "jewelry_clasps_hooks",
+    "version": "261221_1"
+  },
+  "Jewelry Crimp Tubes, Covers & Ends": {
+    "directory": "jewelry_crimp_tubes_covers_ends",
+    "version": "261221_1"
+  },
+  "Jewelry Findings": {
+    "directory": "jewelry_findings",
+    "version": "261221_1"
+  },
+  "Jewelry Head & Eye Pins": {
+    "directory": "jewelry_head_eye_pins",
+    "version": "261221_1"
+  },
+  "Jewelry Jump Rings & Split Rings": {
+    "directory": "jewelry_jump_rings_split_rings",
+    "version": "261221_1"
+  },
+  "Jewelry Making & Beading Kits": {
+    "directory": "jewelry_making_beading_kits",
+    "version": "261221_1"
+  },
+  "Jewelry Making Chain": {
+    "directory": "jewelry_making_chain",
+    "version": "261221_1"
+  },
+  "Jewelry Making Embellishments": {
+    "directory": "jewelry_making_embellishments",
+    "version": "261221_1"
+  },
+  "Jewelry Making Metal Blanks": {
+    "directory": "jewelry_making_metal_blanks",
+    "version": "261221_1"
+  },
+  "Jewelry Making Pliers": {
+    "directory": "jewelry_making_pliers",
+    "version": "261221_1"
+  },
+  "Jewelry Making Polishes": {
+    "directory": "jewelry_making_polishes",
+    "version": "261221_1"
+  },
+  "Jewelry Making Transfer Sheets": {
+    "directory": "jewelry_making_transfer_sheets",
+    "version": "261221_1"
+  },
+  "Jewelry Pin Backs": {
+    "directory": "jewelry_pin_backs",
+    "version": "261221_1"
+  },
+  "Jewelry Spacers & Links": {
+    "directory": "jewelry_spacers_links",
+    "version": "261221_1"
+  },
+  "Jewelry Stringing Materials": {
+    "directory": "jewelry_stringing_materials",
+    "version": "261221_1"
+  },
+  "Knitting & Crochet Needle Gauge Checks": {
+    "directory": "knitting_crochet_needle_gauge_checks",
+    "version": "261221_1"
+  },
+  "Knitting & Crochet Stitch Counters": {
+    "directory": "knitting_crochet_stitch_counters",
+    "version": "261221_1"
+  },
+  "Knitting & Crochet Stitch Markers": {
+    "directory": "knitting_crochet_stitch_markers",
+    "version": "261221_1"
+  },
+  "Knitting Kits": {
+    "directory": "knitting_kits",
+    "version": "261221_1"
+  },
+  "Knitting Looms": {
+    "directory": "knitting_looms",
+    "version": "261221_1"
+  },
+  "Knitting Machines": {
+    "directory": "knitting_machines",
+    "version": "261221_1"
+  },
+  "Knitting Needles": {
+    "directory": "knitting_needles",
+    "version": "261221_1"
+  },
+  "Latch Hook & Rug Making Kits": {
+    "directory": "latch_hook_rug_making_kits",
+    "version": "261221_1"
+  },
+  "Latch Hooks": {
+    "directory": "latch_hooks",
+    "version": "261221_1"
+  },
+  "Latch Rug Canvases": {
+    "directory": "latch_rug_canvases",
+    "version": "261221_1"
+  },
+  "Leather Punches": {
+    "directory": "leather_punches",
+    "version": "261221_1"
+  },
+  "Leather Stamps": {
+    "directory": "leather_stamps",
+    "version": "261221_1"
+  },
+  "Leather Strips & Shapes": {
+    "directory": "leather_strips_shapes",
+    "version": "261221_1"
+  },
+  "Leathercraft Accessories": {
+    "directory": "leathercraft_accessories",
+    "version": "261221_1"
+  },
+  "Leathercraft Kits": {
+    "directory": "leathercraft_kits",
+    "version": "261221_1"
+  },
+  "Lotion Making Kits": {
+    "directory": "lotion_making_kits",
+    "version": "261221_1"
+  },
+  "Lye": {
+    "directory": "lye",
+    "version": "261221_1"
+  },
+  "Mannequin Heads": {
+    "directory": "mannequin_heads",
+    "version": "261221_1"
+  },
+  "Marking & Tracing Tools": {
+    "directory": "marking_tracing_tools",
+    "version": "261221_1"
+  },
+  "Metal Leafing Supplies": {
+    "directory": "metal_leafing_supplies",
+    "version": "261221_1"
+  },
+  "Mineral Makeup Making Kits": {
+    "directory": "mineral_makeup_making_kits",
+    "version": "261221_1"
+  },
+  "Molding & Casting Materials & Kits": {
+    "directory": "molding_casting_materials_kits",
+    "version": "261221_1"
+  },
+  "Mosaic Making Kits & Supplies": {
+    "directory": "mosaic_making_kits_supplies",
+    "version": "261221_1"
+  },
+  "Needlepoint Kits": {
+    "directory": "needlepoint_kits",
+    "version": "261221_1"
+  },
+  "Needlework Hoops": {
+    "directory": "needlework_hoops",
+    "version": "261221_1"
+  },
+  "Other Airbrush Supplies": {
+    "directory": "other_airbrush_supplies",
+    "version": "261221_1"
+  },
+  "Other Art Supplies": {
+    "directory": "other_art_supplies",
+    "version": "261221_1"
+  },
+  "Other Beading & Jewelry Making Supplies": {
+    "directory": "other_beading_jewelry_making_supplies",
+    "version": "261221_1"
+  },
+  "Other Candle Making Supplies": {
+    "directory": "other_candle_making_supplies",
+    "version": "261221_1"
+  },
+  "Other Ceramic & Pottery Supplies": {
+    "directory": "other_ceramic_pottery_supplies",
+    "version": "261221_1"
+  },
+  "Other Cosmetics Making Supplies": {
+    "directory": "other_cosmetics_making_supplies",
+    "version": "261221_1"
+  },
+  "Other Embossing Supplies": {
+    "directory": "other_embossing_supplies",
+    "version": "261221_1"
+  },
+  "Other Etching & Lithography Materials": {
+    "directory": "other_etching_lithography_materials",
+    "version": "261221_1"
+  },
+  "Other Fabric Painting & Dyeing Supplies": {
+    "directory": "other_fabric_painting_dyeing_supplies",
+    "version": "261221_1"
+  },
+  "Other Knitting & Crochet Supplies": {
+    "directory": "other_knitting_crochet_supplies",
+    "version": "261221_1"
+  },
+  "Other Needlework Supplies": {
+    "directory": "other_needlework_supplies",
+    "version": "261221_1"
+  },
+  "Other Quilting Accessories": {
+    "directory": "other_quilting_accessories",
+    "version": "261221_1"
+  },
+  "Other Rug Making & Latch Hook Supplies": {
+    "directory": "other_rug_making_latch_hook_supplies",
+    "version": "261221_1"
+  },
+  "Other Scrapbooking Supplies": {
+    "directory": "other_scrapbooking_supplies",
+    "version": "261221_1"
+  },
+  "Other Sewing Accessories": {
+    "directory": "other_sewing_accessories",
+    "version": "261221_1"
+  },
+  "Paper & Cardboard Cutouts": {
+    "directory": "paper_cardboard_cutouts",
+    "version": "261221_1"
+  },
+  "Paper Edgers": {
+    "directory": "paper_edgers",
+    "version": "261221_1"
+  },
+  "Paper Making Kits": {
+    "directory": "paper_making_kits",
+    "version": "261221_1"
+  },
+  "Papier-Mache Boxes & Shapes": {
+    "directory": "papier_mache_boxes_shapes",
+    "version": "261221_1"
+  },
+  "Photo Album Refills": {
+    "directory": "photo_album_refills",
+    "version": "261221_1"
+  },
+  "Photo Albums": {
+    "directory": "photo_albums",
+    "version": "261221_1"
+  },
+  "Photo Mounting Corners": {
+    "directory": "photo_mounting_corners",
+    "version": "261221_1"
+  },
+  "Photo Mounts": {
+    "directory": "photo_mounts",
+    "version": "261221_1"
+  },
+  "Pincushions": {
+    "directory": "pincushions",
+    "version": "261221_1"
+  },
+  "Play Doughs": {
+    "directory": "play_doughs",
+    "version": "261221_1"
+  },
+  "Pom Pom Makers": {
+    "directory": "pom_pom_makers",
+    "version": "261221_1"
+  },
+  "Pottery Wheel Accessories": {
+    "directory": "pottery_wheel_accessories",
+    "version": "261221_1"
+  },
+  "Pottery Wheels": {
+    "directory": "pottery_wheels",
+    "version": "261221_1"
+  },
+  "Precut Quilt Squares": {
+    "directory": "precut_quilt_squares",
+    "version": "261221_1"
+  },
+  "Printing Press Accessories": {
+    "directory": "printing_press_accessories",
+    "version": "261221_1"
+  },
+  "Printing Presses": {
+    "directory": "printing_presses",
+    "version": "261221_1"
+  },
+  "Printmaking Inks": {
+    "directory": "printmaking_inks",
+    "version": "261221_1"
+  },
+  "Pug Mills": {
+    "directory": "pug_mills",
+    "version": "261221_1"
+  },
+  "Purse Making Supplies": {
+    "directory": "purse_making_supplies",
+    "version": "261221_1"
+  },
+  "Quilting Basting Gun Tacks": {
+    "directory": "quilting_basting_gun_tacks",
+    "version": "261221_1"
+  },
+  "Quilting Basting Guns": {
+    "directory": "quilting_basting_guns",
+    "version": "261221_1"
+  },
+  "Quilting Batting": {
+    "directory": "quilting_batting",
+    "version": "261221_1"
+  },
+  "Quilting Clips": {
+    "directory": "quilting_clips",
+    "version": "261221_1"
+  },
+  "Quilting Fabric Assortments": {
+    "directory": "quilting_fabric_assortments",
+    "version": "261221_1"
+  },
+  "Quilting Frames": {
+    "directory": "quilting_frames",
+    "version": "261221_1"
+  },
+  "Raffia": {
+    "directory": "raffia",
+    "version": "261221_1"
+  },
+  "Relief Printing Materials": {
+    "directory": "relief_printing_materials",
+    "version": "261221_1"
+  },
+  "Replacement Cutting Blades": {
+    "directory": "replacement_cutting_blades",
+    "version": "261221_1"
+  },
+  "Replacement Easel Trays": {
+    "directory": "replacement_easel_trays",
+    "version": "261221_1"
+  },
+  "Rock Tumblers": {
+    "directory": "rock_tumblers",
+    "version": "261221_1"
+  },
+  "Sand Art Supplies": {
+    "directory": "sand_art_supplies",
+    "version": "261221_1"
+  },
+  "Scrapbooking Embellishments": {
+    "directory": "scrapbooking_embellishments",
+    "version": "261221_1"
+  },
+  "Scrapbooking Kits": {
+    "directory": "scrapbooking_kits",
+    "version": "261221_1"
+  },
+  "Scrapbooking Quilling Strips & Kits": {
+    "directory": "scrapbooking_quilling_strips_kits",
+    "version": "261221_1"
+  },
+  "Scrapbooking Quilling Tools": {
+    "directory": "scrapbooking_quilling_tools",
+    "version": "261221_1"
+  },
+  "Scrapbooking Tool Kits": {
+    "directory": "scrapbooking_tool_kits",
+    "version": "261221_1"
+  },
+  "Scratchboard Art Tools & Kits": {
+    "directory": "scratchboard_art_tools_kits",
+    "version": "261221_1"
+  },
+  "Scratchboards": {
+    "directory": "scratchboards",
+    "version": "261221_1"
+  },
+  "Screen Printing Accessories": {
+    "directory": "screen_printing_accessories",
+    "version": "261221_1"
+  },
+  "Screen Printing Chemicals": {
+    "directory": "screen_printing_chemicals",
+    "version": "261221_1"
+  },
+  "Screen Printing Exposure Units": {
+    "directory": "screen_printing_exposure_units",
+    "version": "261221_1"
+  },
+  "Screen Printing Kits": {
+    "directory": "screen_printing_kits",
+    "version": "261221_1"
+  },
+  "Sculpting Tools & Kits": {
+    "directory": "sculpting_tools_kits",
+    "version": "261221_1"
+  },
+  "Sculpture Modeling Compounds": {
+    "directory": "sculpture_modeling_compounds",
+    "version": "261221_1"
+  },
+  "Sculpture Release Agents": {
+    "directory": "sculpture_release_agents",
+    "version": "261221_1"
+  },
+  "Seam Rippers": {
+    "directory": "seam_rippers",
+    "version": "261221_1"
+  },
+  "Sergers": {
+    "directory": "sergers",
+    "version": "261221_1"
+  },
+  "Sewing & Craft Elastic": {
+    "directory": "sewing_craft_elastic",
+    "version": "261221_1"
+  },
+  "Sewing & Craft Fabric": {
+    "directory": "sewing_craft_fabric",
+    "version": "261221_1"
+  },
+  "Sewing Baskets": {
+    "directory": "sewing_baskets",
+    "version": "261221_1"
+  },
+  "Sewing Bias Tape": {
+    "directory": "sewing_bias_tape",
+    "version": "261221_1"
+  },
+  "Sewing Cabinets": {
+    "directory": "sewing_cabinets",
+    "version": "261221_1"
+  },
+  "Sewing Fasteners": {
+    "directory": "sewing_fasteners",
+    "version": "261221_1"
+  },
+  "Sewing Hem Tape": {
+    "directory": "sewing_hem_tape",
+    "version": "261221_1"
+  },
+  "Sewing Machine Needles": {
+    "directory": "sewing_machine_needles",
+    "version": "261221_1"
+  },
+  "Sewing Machine Parts & Accessories": {
+    "directory": "sewing_machine_parts_accessories",
+    "version": "261221_1"
+  },
+  "Sewing Machine Presser Feet": {
+    "directory": "sewing_machine_presser_feet",
+    "version": "261221_1"
+  },
+  "Sewing Machines": {
+    "directory": "sewing_machines",
+    "version": "261221_1"
+  },
+  "Sewing Patches & Appliques": {
+    "directory": "sewing_patches_appliques",
+    "version": "261221_1"
+  },
+  "Sewing Patterns & Templates": {
+    "directory": "sewing_patterns_templates",
+    "version": "261221_1"
+  },
+  "Sewing Pins": {
+    "directory": "sewing_pins",
+    "version": "261221_1"
+  },
+  "Sewing Sets & Kits": {
+    "directory": "sewing_sets_kits",
+    "version": "261221_1"
+  },
+  "Sewing Thread": {
+    "directory": "sewing_thread",
+    "version": "261221_1"
+  },
+  "Sewing Trim & Embellishments": {
+    "directory": "sewing_trim_embellishments",
+    "version": "261221_1"
+  },
+  "Sidewalk Chalks": {
+    "directory": "sidewalk_chalks",
+    "version": "261221_1"
+  },
+  "Slab Rollers": {
+    "directory": "slab_rollers",
+    "version": "261221_1"
+  },
+  "Soap Making Bases": {
+    "directory": "soap_making_bases",
+    "version": "261221_1"
+  },
+  "Soap Making Kits": {
+    "directory": "soap_making_kits",
+    "version": "261221_1"
+  },
+  "Spindles": {
+    "directory": "spindles",
+    "version": "261221_1"
+  },
+  "Stained Glass Kits": {
+    "directory": "stained_glass_kits",
+    "version": "261221_1"
+  },
+  "Stamp Ink Pads": {
+    "directory": "stamp_ink_pads",
+    "version": "261221_1"
+  },
+  "Stamp Pad Ink": {
+    "directory": "stamp_pad_ink",
+    "version": "261221_1"
+  },
+  "Stamps & Stamp Sets": {
+    "directory": "stamps_stamp_sets",
+    "version": "261221_1"
+  },
+  "Sticker Machines": {
+    "directory": "sticker_machines",
+    "version": "261221_1"
+  },
+  "Stickers": {
+    "directory": "stickers",
+    "version": "261221_1"
+  },
+  "Stitch Holders": {
+    "directory": "stitch_holders",
+    "version": "261221_1"
+  },
+  "Thimbles": {
+    "directory": "thimbles",
+    "version": "261221_1"
+  },
+  "Thread Racks": {
+    "directory": "thread_racks",
+    "version": "261221_1"
+  },
+  "Threaders": {
+    "directory": "threaders",
+    "version": "261221_1"
+  },
+  "Toy Making Kits": {
+    "directory": "toy_making_kits",
+    "version": "261221_1"
+  },
+  "Transfer Paper": {
+    "directory": "transfer_paper",
+    "version": "261221_1"
+  },
+  "Tube Wringers": {
+    "directory": "tube_wringers",
+    "version": "261221_1"
+  },
+  "Unfinished Wood": {
+    "directory": "unfinished_wood",
+    "version": "261221_1"
+  },
+  "Wax Molding Materials": {
+    "directory": "wax_molding_materials",
+    "version": "261221_1"
+  },
+  "Wax Sealing Stamps": {
+    "directory": "wax_sealing_stamps",
+    "version": "261221_1"
+  },
+  "Weaving Ball Winders": {
+    "directory": "weaving_ball_winders",
+    "version": "261221_1"
+  },
+  "Weaving Loom Clips": {
+    "directory": "weaving_loom_clips",
+    "version": "261221_1"
+  },
+  "Weaving Looms": {
+    "directory": "weaving_looms",
+    "version": "261221_1"
+  },
+  "Weaving Shuttles": {
+    "directory": "weaving_shuttles",
+    "version": "261221_1"
+  },
+  "Weaving Spinning Wheels": {
+    "directory": "weaving_spinning_wheels",
+    "version": "261221_1"
+  },
+  "Weaving Warping Tools": {
+    "directory": "weaving_warping_tools",
+    "version": "261221_1"
+  },
+  "Wedging Boards & Angles": {
+    "directory": "wedging_boards_angles",
+    "version": "261221_1"
+  },
+  "Wood Burning Tools": {
+    "directory": "wood_burning_tools",
+    "version": "261221_1"
+  },
+  "Wool Roving": {
+    "directory": "wool_roving",
+    "version": "261221_1"
+  },
+  "Yarn": {
+    "directory": "yarn",
+    "version": "261221_1"
+  },
+  "Yarn & Ribbon Needles": {
+    "directory": "yarn_ribbon_needles",
+    "version": "261221_1"
+  }
+}

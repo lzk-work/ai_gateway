@@ -1,0 +1,350 @@
+{
+  "Advent Calendars": {
+    "directory": "advent_calendars",
+    "version": "261221_1"
+  },
+  "Award Certificates": {
+    "directory": "award_certificates",
+    "version": "261221_1"
+  },
+  "Balloon Holders": {
+    "directory": "balloon_holders",
+    "version": "261221_1"
+  },
+  "Balloon Pumps": {
+    "directory": "balloon_pumps",
+    "version": "261221_1"
+  },
+  "Balloon Ribbons": {
+    "directory": "balloon_ribbons",
+    "version": "261221_1"
+  },
+  "Balloon Tie Tools": {
+    "directory": "balloon_tie_tools",
+    "version": "261221_1"
+  },
+  "Balloon Weights": {
+    "directory": "balloon_weights",
+    "version": "261221_1"
+  },
+  "Balloons": {
+    "directory": "balloons",
+    "version": "261221_1"
+  },
+  "Birthday Candles": {
+    "directory": "birthday_candles",
+    "version": "261221_1"
+  },
+  "Birthday Sashes": {
+    "directory": "birthday_sashes",
+    "version": "261221_1"
+  },
+  "Boas & Leis": {
+    "directory": "boas_leis",
+    "version": "261221_1"
+  },
+  "Cardboard Stand-Ups": {
+    "directory": "cardboard_stand_ups",
+    "version": "261221_1"
+  },
+  "Caskets": {
+    "directory": "caskets",
+    "version": "261221_1"
+  },
+  "Cellophane": {
+    "directory": "cellophane",
+    "version": "261221_1"
+  },
+  "Chair Sashes": {
+    "directory": "chair_sashes",
+    "version": "261221_1"
+  },
+  "Christmas Stocking Holders": {
+    "directory": "christmas_stocking_holders",
+    "version": "261221_1"
+  },
+  "Christmas Stockings": {
+    "directory": "christmas_stockings",
+    "version": "261221_1"
+  },
+  "Christmas Tree Skirts": {
+    "directory": "christmas_tree_skirts",
+    "version": "261221_1"
+  },
+  "Christmas Tree Stands": {
+    "directory": "christmas_tree_stands",
+    "version": "261221_1"
+  },
+  "Christmas Tree Toppers": {
+    "directory": "christmas_tree_toppers",
+    "version": "261221_1"
+  },
+  "Christmas Trees": {
+    "directory": "christmas_trees",
+    "version": "261221_1"
+  },
+  "Confetti": {
+    "directory": "confetti",
+    "version": "261221_1"
+  },
+  "Confetti Poppers": {
+    "directory": "confetti_poppers",
+    "version": "261221_1"
+  },
+  "Costume Accessories": {
+    "directory": "costume_accessories",
+    "version": "261221_1"
+  },
+  "Costume Capes & Cloaks": {
+    "directory": "costume_capes_cloaks",
+    "version": "261221_1"
+  },
+  "Costume Facial Hair": {
+    "directory": "costume_facial_hair",
+    "version": "261221_1"
+  },
+  "Costume Glasses": {
+    "directory": "costume_glasses",
+    "version": "261221_1"
+  },
+  "Costume Masks": {
+    "directory": "costume_masks",
+    "version": "261221_1"
+  },
+  "Costume Prosthetics": {
+    "directory": "costume_prosthetics",
+    "version": "261221_1"
+  },
+  "Costume Tails": {
+    "directory": "costume_tails",
+    "version": "261221_1"
+  },
+  "Costume Wigs": {
+    "directory": "costume_wigs",
+    "version": "261221_1"
+  },
+  "Costume Wings": {
+    "directory": "costume_wings",
+    "version": "261221_1"
+  },
+  "Cremation Urns": {
+    "directory": "cremation_urns",
+    "version": "261221_1"
+  },
+  "Decorative Nutcrackers": {
+    "directory": "decorative_nutcrackers",
+    "version": "261221_1"
+  },
+  "Easter Eggs": {
+    "directory": "easter_eggs",
+    "version": "261221_1"
+  },
+  "Fancy-Dress Costumes": {
+    "directory": "fancy_dress_costumes",
+    "version": "261221_1"
+  },
+  "Firecrackers & Fireworks": {
+    "directory": "firecrackers_fireworks",
+    "version": "261221_1"
+  },
+  "Fog Machines": {
+    "directory": "fog_machines",
+    "version": "261221_1"
+  },
+  "Garlands": {
+    "directory": "garlands",
+    "version": "261221_1"
+  },
+  "Gift Bags": {
+    "directory": "gift_bags",
+    "version": "261221_1"
+  },
+  "Gift Baskets & Sets": {
+    "directory": "gift_baskets_sets",
+    "version": "261221_1"
+  },
+  "Gift Boxes": {
+    "directory": "gift_boxes",
+    "version": "261221_1"
+  },
+  "Gift Tags": {
+    "directory": "gift_tags",
+    "version": "261221_1"
+  },
+  "Gift Wrap Paper": {
+    "directory": "gift_wrap_paper",
+    "version": "261221_1"
+  },
+  "Gift Wrap Tissue": {
+    "directory": "gift_wrap_tissue",
+    "version": "261221_1"
+  },
+  "Glow Bracelets": {
+    "directory": "glow_bracelets",
+    "version": "261221_1"
+  },
+  "Glow Necklaces": {
+    "directory": "glow_necklaces",
+    "version": "261221_1"
+  },
+  "Glow Rings": {
+    "directory": "glow_rings",
+    "version": "261221_1"
+  },
+  "Glow Sticks": {
+    "directory": "glow_sticks",
+    "version": "261221_1"
+  },
+  "Greeting Cards": {
+    "directory": "greeting_cards",
+    "version": "261221_1"
+  },
+  "Head Boppers": {
+    "directory": "head_boppers",
+    "version": "261221_1"
+  },
+  "Helium Tanks": {
+    "directory": "helium_tanks",
+    "version": "261221_1"
+  },
+  "Historical Reenactment Apparel": {
+    "directory": "historical_reenactment_apparel",
+    "version": "261221_1"
+  },
+  "Holiday Lighting": {
+    "directory": "holiday_lighting",
+    "version": "261221_1"
+  },
+  "Megillah Cases": {
+    "directory": "megillah_cases",
+    "version": "261221_1"
+  },
+  "Menorahs": {
+    "directory": "menorahs",
+    "version": "261221_1"
+  },
+  "Mezuzahs": {
+    "directory": "mezuzahs",
+    "version": "261221_1"
+  },
+  "Mirror Balls": {
+    "directory": "mirror_balls",
+    "version": "261221_1"
+  },
+  "Nativity Scenes": {
+    "directory": "nativity_scenes",
+    "version": "261221_1"
+  },
+  "Ornaments": {
+    "directory": "ornaments",
+    "version": "261221_1"
+  },
+  "Other Gift Wrapping Supplies": {
+    "directory": "other_gift_wrapping_supplies",
+    "version": "261221_1"
+  },
+  "Other Party Supplies": {
+    "directory": "other_party_supplies",
+    "version": "261221_1"
+  },
+  "Party Bags": {
+    "directory": "party_bags",
+    "version": "261221_1"
+  },
+  "Party Banners": {
+    "directory": "party_banners",
+    "version": "261221_1"
+  },
+  "Party Decoration Kits": {
+    "directory": "party_decoration_kits",
+    "version": "261221_1"
+  },
+  "Party Favor Cups": {
+    "directory": "party_favor_cups",
+    "version": "261221_1"
+  },
+  "Party Favors": {
+    "directory": "party_favors",
+    "version": "261221_1"
+  },
+  "Party Glasses": {
+    "directory": "party_glasses",
+    "version": "261221_1"
+  },
+  "Party Hats": {
+    "directory": "party_hats",
+    "version": "261221_1"
+  },
+  "Party Lanterns & Hanging Pom Poms": {
+    "directory": "party_lanterns_hanging_pom_poms",
+    "version": "261221_1"
+  },
+  "Party Noisemakers": {
+    "directory": "party_noisemakers",
+    "version": "261221_1"
+  },
+  "Party Streamers": {
+    "directory": "party_streamers",
+    "version": "261221_1"
+  },
+  "Party Supply Sets": {
+    "directory": "party_supply_sets",
+    "version": "261221_1"
+  },
+  "Pet Memorials": {
+    "directory": "pet_memorials",
+    "version": "261221_1"
+  },
+  "Photo Props": {
+    "directory": "photo_props",
+    "version": "261221_1"
+  },
+  "Pinatas": {
+    "directory": "pinatas",
+    "version": "261221_1"
+  },
+  "Printed Invitations": {
+    "directory": "printed_invitations",
+    "version": "261221_1"
+  },
+  "Pumpkin Carving Tools & Kits": {
+    "directory": "pumpkin_carving_tools_kits",
+    "version": "261221_1"
+  },
+  "Ribbons & Bows": {
+    "directory": "ribbons_bows",
+    "version": "261221_1"
+  },
+  "Scene Setters": {
+    "directory": "scene_setters",
+    "version": "261221_1"
+  },
+  "Snow Globes": {
+    "directory": "snow_globes",
+    "version": "261221_1"
+  },
+  "Table Place Card Holders": {
+    "directory": "table_place_card_holders",
+    "version": "261221_1"
+  },
+  "Table Place Cards": {
+    "directory": "table_place_cards",
+    "version": "261221_1"
+  },
+  "Trophies & Awards": {
+    "directory": "trophies_awards",
+    "version": "261221_1"
+  },
+  "Wreath Hangers": {
+    "directory": "wreath_hangers",
+    "version": "261221_1"
+  },
+  "Wreaths": {
+    "directory": "wreaths",
+    "version": "261221_1"
+  },
+  "Yard Inflatables": {
+    "directory": "yard_inflatables",
+    "version": "261221_1"
+  }
+}

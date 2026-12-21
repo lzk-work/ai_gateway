@@ -67,7 +67,7 @@ def load_category_stage_config(
 
 def validate_source(config: WalmartPromptConfig, router: CategoryRouter) -> list[tuple[int, dict[str, Any]]]:
     headers = set(read_excel_headers(config.input_excel, config.sheet_name))
-    required = [*required_columns(config), router.category_column]
+    required = [*required_columns(config), router.primary_category_column, router.category_column]
     missing = [name for name in dict.fromkeys(required) if name not in headers]
     if missing:
         raise RuntimeError("Excel 缺少必需列: " + ", ".join(missing))
@@ -80,7 +80,7 @@ def validate_source(config: WalmartPromptConfig, router: CategoryRouter) -> list
     unmatched = router.unmatched(row for _, row in rows)
     if unmatched and router.unmatched_policy == "error":
         raise RuntimeError("存在未匹配类目，未生成任务: " + ", ".join(unmatched))
-    _validate_placeholders(headers, config.placeholder_mapping, router)
+    _validate_placeholders(headers, config.placeholder_mapping, router, {router.resolve_row(row).name for _, row in rows})
     return rows
 
 
@@ -96,7 +96,7 @@ def build_prompt_tasks(
     batch_id = config.batch_id or datetime.now().strftime("walmart_image_category_%Y%m%d_%H%M%S")
     records: list[dict[str, Any]] = []
     for row_number, row in rows:
-        suite = router.resolve(row.get(router.category_column))
+        suite = router.resolve_row(row)
         asset = suite.prompts[IMAGE_PLAN_ROLE]
         rendered, missing = render_template(asset.text, row, placeholder_mapping=config.placeholder_mapping)
         images = collect_reference_images(
@@ -110,7 +110,9 @@ def build_prompt_tasks(
             "sku": sku,
             "source_row_number": row_number,
             "source_category": str(row.get(router.category_column) or "").strip(),
+            "source_primary_category": str(row.get(router.primary_category_column) or "").strip(),
             "prompt_suite": suite.name,
+            "prompt_version": suite.version,
             "prompt_role": IMAGE_PLAN_ROLE,
             "prompt_template_path": asset.path.as_posix(),
             "prompt_template_sha256": asset.sha256,
@@ -133,6 +135,7 @@ def build_prompt_tasks(
                 "row_number": row_number,
                 "source_category": metadata["source_category"],
                 "prompt_suite": suite.name,
+                "prompt_version": suite.version,
                 "prompt_template_path": metadata["prompt_template_path"],
                 "prompt_template_sha256": asset.sha256,
                 "prompt_text": rendered,
@@ -172,26 +175,27 @@ def main_prompt_by_sku(
         if _is_empty_row(row):
             continue
         sku = str(row.get(sku_column) or f"row-{row_number}").strip()
-        suite = router.resolve(row.get(router.category_column))
+        suite = router.resolve_row(row)
         asset = suite.prompts[MAIN_IMAGE_ROLE]
         result[sku] = {
             "prompt": asset.text,
             "source_category": str(row.get(router.category_column) or "").strip(),
             "prompt_suite": suite.name,
+            "prompt_version": suite.version,
             "prompt_template_path": asset.path.as_posix(),
             "prompt_template_sha256": asset.sha256,
         }
     return result
 
 
-def validate_image_plan_contract(result_text: str, router: CategoryRouter, category: Any) -> dict[str, Any]:
+def validate_image_plan_contract(result_text: str, router: CategoryRouter, category: Any, primary_category: Any = None) -> dict[str, Any]:
     """Validate model output against the matched category suite before image generation.
 
     Image identity is ``image_number`` (1..expected_image_plan_count); ``image_type``
     is an optional display label and is neither required nor checked against any
     category-wide type list.
     """
-    suite = router.resolve(category)
+    suite = router.resolve(category, primary_category)
     _, _, validation_error = inspect_result_text(result_text, suite.expected_image_plan_count)
     if validation_error:
         raise ValueError(f"{suite.name}: {validation_error}")
@@ -224,9 +228,12 @@ def _validate_placeholders(
     headers: set[str],
     mapping: dict[str, str],
     router: CategoryRouter,
+    active_suites: set[str],
 ) -> None:
     failures: list[str] = []
     for suite_name, suite in router.suites.items():
+        if suite_name not in active_suites:
+            continue
         asset = suite.prompts[IMAGE_PLAN_ROLE]
         missing = [
             placeholder

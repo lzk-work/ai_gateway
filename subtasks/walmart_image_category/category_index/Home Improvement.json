@@ -1,0 +1,2262 @@
+{
+  "Abrasive Belt Cleaners": {
+    "directory": "abrasive_belt_cleaners",
+    "version": "261221_1"
+  },
+  "Abrasive Sanding Belts": {
+    "directory": "abrasive_sanding_belts",
+    "version": "261221_1"
+  },
+  "Abrasive Wheels & Discs": {
+    "directory": "abrasive_wheels_discs",
+    "version": "261221_1"
+  },
+  "Abrasives": {
+    "directory": "abrasives",
+    "version": "261221_1"
+  },
+  "Acid Cleaners": {
+    "directory": "acid_cleaners",
+    "version": "261221_1"
+  },
+  "Air Blow Guns": {
+    "directory": "air_blow_guns",
+    "version": "261221_1"
+  },
+  "Air Compressor Pressure Switches": {
+    "directory": "air_compressor_pressure_switches",
+    "version": "261221_1"
+  },
+  "Air Compressor Pumps": {
+    "directory": "air_compressor_pumps",
+    "version": "261221_1"
+  },
+  "Air Compressor Tanks": {
+    "directory": "air_compressor_tanks",
+    "version": "261221_1"
+  },
+  "Air Compressors": {
+    "directory": "air_compressors",
+    "version": "261221_1"
+  },
+  "Air Cylinder Mufflers": {
+    "directory": "air_cylinder_mufflers",
+    "version": "261221_1"
+  },
+  "Air Hoses": {
+    "directory": "air_hoses",
+    "version": "261221_1"
+  },
+  "Air Inflation Couplers": {
+    "directory": "air_inflation_couplers",
+    "version": "261221_1"
+  },
+  "Air Pumps": {
+    "directory": "air_pumps",
+    "version": "261221_1"
+  },
+  "Air Tool Anti-Vibration Pads": {
+    "directory": "air_tool_anti_vibration_pads",
+    "version": "261221_1"
+  },
+  "Air Tool Fittings": {
+    "directory": "air_tool_fittings",
+    "version": "261221_1"
+  },
+  "Air-Powered Drain Clearing Tools": {
+    "directory": "air_powered_drain_clearing_tools",
+    "version": "261221_1"
+  },
+  "Anvils": {
+    "directory": "anvils",
+    "version": "261221_1"
+  },
+  "Arbor Presses": {
+    "directory": "arbor_presses",
+    "version": "261221_1"
+  },
+  "Architectural Corbels": {
+    "directory": "architectural_corbels",
+    "version": "261221_1"
+  },
+  "Architectural Molding & Trim": {
+    "directory": "architectural_molding_trim",
+    "version": "261221_1"
+  },
+  "Automotive Filter Wrenches": {
+    "directory": "automotive_filter_wrenches",
+    "version": "261221_1"
+  },
+  "Awls": {
+    "directory": "awls",
+    "version": "261221_1"
+  },
+  "Backflow Prevention Assemblies": {
+    "directory": "backflow_prevention_assemblies",
+    "version": "261221_1"
+  },
+  "Barn Door Hardware Kits": {
+    "directory": "barn_door_hardware_kits",
+    "version": "261221_1"
+  },
+  "Bathroom Side Splashes": {
+    "directory": "bathroom_side_splashes",
+    "version": "261221_1"
+  },
+  "Bathroom Vanity Tops": {
+    "directory": "bathroom_vanity_tops",
+    "version": "261221_1"
+  },
+  "Bathtub Walls": {
+    "directory": "bathtub_walls",
+    "version": "261221_1"
+  },
+  "Bathtubs": {
+    "directory": "bathtubs",
+    "version": "261221_1"
+  },
+  "Belt Drives": {
+    "directory": "belt_drives",
+    "version": "261221_1"
+  },
+  "Bidet Attachments": {
+    "directory": "bidet_attachments",
+    "version": "261221_1"
+  },
+  "Bidet Toilet Seats": {
+    "directory": "bidet_toilet_seats",
+    "version": "261221_1"
+  },
+  "Bidets": {
+    "directory": "bidets",
+    "version": "261221_1"
+  },
+  "Blade Dispensers": {
+    "directory": "blade_dispensers",
+    "version": "261221_1"
+  },
+  "Blade Sharpeners": {
+    "directory": "blade_sharpeners",
+    "version": "261221_1"
+  },
+  "Brazing & Welding Flux": {
+    "directory": "brazing_welding_flux",
+    "version": "261221_1"
+  },
+  "Brazing & Welding Rods": {
+    "directory": "brazing_welding_rods",
+    "version": "261221_1"
+  },
+  "Brazing Torches": {
+    "directory": "brazing_torches",
+    "version": "261221_1"
+  },
+  "Bungee Cords": {
+    "directory": "bungee_cords",
+    "version": "261221_1"
+  },
+  "Cabinet & Furniture Drawer Slides": {
+    "directory": "cabinet_furniture_drawer_slides",
+    "version": "261221_1"
+  },
+  "Cabinet & Furniture Pulls": {
+    "directory": "cabinet_furniture_pulls",
+    "version": "261221_1"
+  },
+  "Cable Insertion & Extraction Tools": {
+    "directory": "cable_insertion_extraction_tools",
+    "version": "261221_1"
+  },
+  "Cable Markers": {
+    "directory": "cable_markers",
+    "version": "261221_1"
+  },
+  "Cable Testers": {
+    "directory": "cable_testers",
+    "version": "261221_1"
+  },
+  "Cable Ties": {
+    "directory": "cable_ties",
+    "version": "261221_1"
+  },
+  "Calipers": {
+    "directory": "calipers",
+    "version": "261221_1"
+  },
+  "Carbon Monoxide & Smoke Combination Alarms": {
+    "directory": "carbon_monoxide_smoke_combination_alarms",
+    "version": "261221_1"
+  },
+  "Carbon Monoxide Alarms": {
+    "directory": "carbon_monoxide_alarms",
+    "version": "261221_1"
+  },
+  "Carpentry Squares": {
+    "directory": "carpentry_squares",
+    "version": "261221_1"
+  },
+  "Carpet": {
+    "directory": "carpet",
+    "version": "261221_1"
+  },
+  "Carpet Installer Knee Kickers": {
+    "directory": "carpet_installer_knee_kickers",
+    "version": "261221_1"
+  },
+  "Carpet Stretchers": {
+    "directory": "carpet_stretchers",
+    "version": "261221_1"
+  },
+  "Carpet Underlayments": {
+    "directory": "carpet_underlayments",
+    "version": "261221_1"
+  },
+  "Caulk": {
+    "directory": "caulk",
+    "version": "261221_1"
+  },
+  "Caulking Guns": {
+    "directory": "caulking_guns",
+    "version": "261221_1"
+  },
+  "Ceiling Medallions": {
+    "directory": "ceiling_medallions",
+    "version": "261221_1"
+  },
+  "Ceiling Suspension Systems": {
+    "directory": "ceiling_suspension_systems",
+    "version": "261221_1"
+  },
+  "Ceiling Tile": {
+    "directory": "ceiling_tile",
+    "version": "261221_1"
+  },
+  "Cement": {
+    "directory": "cement",
+    "version": "261221_1"
+  },
+  "Cement Mixers": {
+    "directory": "cement_mixers",
+    "version": "261221_1"
+  },
+  "Chain & Rope Fittings": {
+    "directory": "chain_rope_fittings",
+    "version": "261221_1"
+  },
+  "Chain Hoists": {
+    "directory": "chain_hoists",
+    "version": "261221_1"
+  },
+  "Chimney Caps": {
+    "directory": "chimney_caps",
+    "version": "261221_1"
+  },
+  "Chisels": {
+    "directory": "chisels",
+    "version": "261221_1"
+  },
+  "Circuit Breaker Panels": {
+    "directory": "circuit_breaker_panels",
+    "version": "261221_1"
+  },
+  "Circuit Breakers": {
+    "directory": "circuit_breakers",
+    "version": "261221_1"
+  },
+  "Circuit Testers": {
+    "directory": "circuit_testers",
+    "version": "261221_1"
+  },
+  "Clamps": {
+    "directory": "clamps",
+    "version": "261221_1"
+  },
+  "Collated Nails": {
+    "directory": "collated_nails",
+    "version": "261221_1"
+  },
+  "Compressed Air Filters": {
+    "directory": "compressed_air_filters",
+    "version": "261221_1"
+  },
+  "Concrete Air-Entraining Agents": {
+    "directory": "concrete_air_entraining_agents",
+    "version": "261221_1"
+  },
+  "Concrete Bonding Agents": {
+    "directory": "concrete_bonding_agents",
+    "version": "261221_1"
+  },
+  "Concrete Chutes": {
+    "directory": "concrete_chutes",
+    "version": "261221_1"
+  },
+  "Concrete Darbies": {
+    "directory": "concrete_darbies",
+    "version": "261221_1"
+  },
+  "Concrete Kneeboards": {
+    "directory": "concrete_kneeboards",
+    "version": "261221_1"
+  },
+  "Concrete Power Screeds": {
+    "directory": "concrete_power_screeds",
+    "version": "261221_1"
+  },
+  "Concrete Roller Tubes": {
+    "directory": "concrete_roller_tubes",
+    "version": "261221_1"
+  },
+  "Concrete Screeds": {
+    "directory": "concrete_screeds",
+    "version": "261221_1"
+  },
+  "Concrete Stains & Finishes": {
+    "directory": "concrete_stains_finishes",
+    "version": "261221_1"
+  },
+  "Concrete Vibrators": {
+    "directory": "concrete_vibrators",
+    "version": "261221_1"
+  },
+  "Construction Adhesives": {
+    "directory": "construction_adhesives",
+    "version": "261221_1"
+  },
+  "Construction Bricks": {
+    "directory": "construction_bricks",
+    "version": "261221_1"
+  },
+  "Construction Flashing": {
+    "directory": "construction_flashing",
+    "version": "261221_1"
+  },
+  "Construction Poles & Pilings": {
+    "directory": "construction_poles_pilings",
+    "version": "261221_1"
+  },
+  "Construction Shingles & Shakes": {
+    "directory": "construction_shingles_shakes",
+    "version": "261221_1"
+  },
+  "Construction Siding": {
+    "directory": "construction_siding",
+    "version": "261221_1"
+  },
+  "Conveyor Belting": {
+    "directory": "conveyor_belting",
+    "version": "261221_1"
+  },
+  "Cord Reels": {
+    "directory": "cord_reels",
+    "version": "261221_1"
+  },
+  "Countertops": {
+    "directory": "countertops",
+    "version": "261221_1"
+  },
+  "Cupolas": {
+    "directory": "cupolas",
+    "version": "261221_1"
+  },
+  "Current Testers": {
+    "directory": "current_testers",
+    "version": "261221_1"
+  },
+  "Deck & Fence Gates": {
+    "directory": "deck_fence_gates",
+    "version": "261221_1"
+  },
+  "Decking & Fencing Railings & Pickets": {
+    "directory": "decking_fencing_railings_pickets",
+    "version": "261221_1"
+  },
+  "Decking Caps": {
+    "directory": "decking_caps",
+    "version": "261221_1"
+  },
+  "Decorative Wall Panels": {
+    "directory": "decorative_wall_panels",
+    "version": "261221_1"
+  },
+  "Desoldering Wicks": {
+    "directory": "desoldering_wicks",
+    "version": "261221_1"
+  },
+  "Dollies": {
+    "directory": "dollies",
+    "version": "261221_1"
+  },
+  "Door Bottoms & Sweeps": {
+    "directory": "door_bottoms_sweeps",
+    "version": "261221_1"
+  },
+  "Door Closers": {
+    "directory": "door_closers",
+    "version": "261221_1"
+  },
+  "Door Grilles": {
+    "directory": "door_grilles",
+    "version": "261221_1"
+  },
+  "Door Handle Sets": {
+    "directory": "door_handle_sets",
+    "version": "261221_1"
+  },
+  "Door Kick Plates": {
+    "directory": "door_kick_plates",
+    "version": "261221_1"
+  },
+  "Door Knockers": {
+    "directory": "door_knockers",
+    "version": "261221_1"
+  },
+  "Door Latches & Bolts": {
+    "directory": "door_latches_bolts",
+    "version": "261221_1"
+  },
+  "Door Mail Slots": {
+    "directory": "door_mail_slots",
+    "version": "261221_1"
+  },
+  "Door Strike Plates": {
+    "directory": "door_strike_plates",
+    "version": "261221_1"
+  },
+  "Door Thresholds": {
+    "directory": "door_thresholds",
+    "version": "261221_1"
+  },
+  "Door Viewers": {
+    "directory": "door_viewers",
+    "version": "261221_1"
+  },
+  "Doorknobs": {
+    "directory": "doorknobs",
+    "version": "261221_1"
+  },
+  "Doors": {
+    "directory": "doors",
+    "version": "261221_1"
+  },
+  "Doorstops": {
+    "directory": "doorstops",
+    "version": "261221_1"
+  },
+  "Dowel Pins": {
+    "directory": "dowel_pins",
+    "version": "261221_1"
+  },
+  "Dowels": {
+    "directory": "dowels",
+    "version": "261221_1"
+  },
+  "Drain Cleaning Machines": {
+    "directory": "drain_cleaning_machines",
+    "version": "261221_1"
+  },
+  "Drain Cocks": {
+    "directory": "drain_cocks",
+    "version": "261221_1"
+  },
+  "Drain Snakes": {
+    "directory": "drain_snakes",
+    "version": "261221_1"
+  },
+  "Drainage Grates": {
+    "directory": "drainage_grates",
+    "version": "261221_1"
+  },
+  "Drainage Systems": {
+    "directory": "drainage_systems",
+    "version": "261221_1"
+  },
+  "Drill Bit Extensions": {
+    "directory": "drill_bit_extensions",
+    "version": "261221_1"
+  },
+  "Drill Bit Sharpeners": {
+    "directory": "drill_bit_sharpeners",
+    "version": "261221_1"
+  },
+  "Drill Bit Tip Holders": {
+    "directory": "drill_bit_tip_holders",
+    "version": "261221_1"
+  },
+  "Drill Bits & Sets": {
+    "directory": "drill_bits_sets",
+    "version": "261221_1"
+  },
+  "Drill Chucks": {
+    "directory": "drill_chucks",
+    "version": "261221_1"
+  },
+  "Drill Drivers": {
+    "directory": "drill_drivers",
+    "version": "261221_1"
+  },
+  "Drill Presses": {
+    "directory": "drill_presses",
+    "version": "261221_1"
+  },
+  "Drop Cloths": {
+    "directory": "drop_cloths",
+    "version": "261221_1"
+  },
+  "Drywall": {
+    "directory": "drywall",
+    "version": "261221_1"
+  },
+  "Drywall Lifts": {
+    "directory": "drywall_lifts",
+    "version": "261221_1"
+  },
+  "Ducting": {
+    "directory": "ducting",
+    "version": "261221_1"
+  },
+  "Dust Collectors": {
+    "directory": "dust_collectors",
+    "version": "261221_1"
+  },
+  "Dust Extractor Telescope Hoses": {
+    "directory": "dust_extractor_telescope_hoses",
+    "version": "261221_1"
+  },
+  "Electric Fence Energizers": {
+    "directory": "electric_fence_energizers",
+    "version": "261221_1"
+  },
+  "Electric Fence Insulators": {
+    "directory": "electric_fence_insulators",
+    "version": "261221_1"
+  },
+  "Electric Fencing": {
+    "directory": "electric_fencing",
+    "version": "261221_1"
+  },
+  "Electric Motors": {
+    "directory": "electric_motors",
+    "version": "261221_1"
+  },
+  "Electric Power Testers": {
+    "directory": "electric_power_testers",
+    "version": "261221_1"
+  },
+  "Electric Ratchets": {
+    "directory": "electric_ratchets",
+    "version": "261221_1"
+  },
+  "Electrical Ballasts": {
+    "directory": "electrical_ballasts",
+    "version": "261221_1"
+  },
+  "Electrical Boxes": {
+    "directory": "electrical_boxes",
+    "version": "261221_1"
+  },
+  "Electrical Conduit Fittings": {
+    "directory": "electrical_conduit_fittings",
+    "version": "261221_1"
+  },
+  "Electrical Fuses": {
+    "directory": "electrical_fuses",
+    "version": "261221_1"
+  },
+  "Electrical Outlets": {
+    "directory": "electrical_outlets",
+    "version": "261221_1"
+  },
+  "Electrical Plugs": {
+    "directory": "electrical_plugs",
+    "version": "261221_1"
+  },
+  "Electrical Switches": {
+    "directory": "electrical_switches",
+    "version": "261221_1"
+  },
+  "Electrical System Relays": {
+    "directory": "electrical_system_relays",
+    "version": "261221_1"
+  },
+  "Electrical Wire": {
+    "directory": "electrical_wire",
+    "version": "261221_1"
+  },
+  "Empty Paint Cans": {
+    "directory": "empty_paint_cans",
+    "version": "261221_1"
+  },
+  "Epoxy Adhesives": {
+    "directory": "epoxy_adhesives",
+    "version": "261221_1"
+  },
+  "Epoxy Coatings": {
+    "directory": "epoxy_coatings",
+    "version": "261221_1"
+  },
+  "Extension Cords": {
+    "directory": "extension_cords",
+    "version": "261221_1"
+  },
+  "Extension Poles": {
+    "directory": "extension_poles",
+    "version": "261221_1"
+  },
+  "Eyes": {
+    "directory": "eyes",
+    "version": "261221_1"
+  },
+  "Faucet Air Gaps": {
+    "directory": "faucet_air_gaps",
+    "version": "261221_1"
+  },
+  "Faucet Escutcheon Plates": {
+    "directory": "faucet_escutcheon_plates",
+    "version": "261221_1"
+  },
+  "Faucets": {
+    "directory": "faucets",
+    "version": "261221_1"
+  },
+  "Fence Posts": {
+    "directory": "fence_posts",
+    "version": "261221_1"
+  },
+  "Fences": {
+    "directory": "fences",
+    "version": "261221_1"
+  },
+  "Festoon Systems": {
+    "directory": "festoon_systems",
+    "version": "261221_1"
+  },
+  "Flaring Tools": {
+    "directory": "flaring_tools",
+    "version": "261221_1"
+  },
+  "Floor Coating": {
+    "directory": "floor_coating",
+    "version": "261221_1"
+  },
+  "Floor Finish Compounds": {
+    "directory": "floor_finish_compounds",
+    "version": "261221_1"
+  },
+  "Floor Leveling Compounds": {
+    "directory": "floor_leveling_compounds",
+    "version": "261221_1"
+  },
+  "Flooring Materials": {
+    "directory": "flooring_materials",
+    "version": "261221_1"
+  },
+  "Flow Meters": {
+    "directory": "flow_meters",
+    "version": "261221_1"
+  },
+  "Force Gauges": {
+    "directory": "force_gauges",
+    "version": "261221_1"
+  },
+  "Forklift Booms": {
+    "directory": "forklift_booms",
+    "version": "261221_1"
+  },
+  "Forklifts": {
+    "directory": "forklifts",
+    "version": "261221_1"
+  },
+  "Fume Extractor Arms": {
+    "directory": "fume_extractor_arms",
+    "version": "261221_1"
+  },
+  "Fume Extractors": {
+    "directory": "fume_extractors",
+    "version": "261221_1"
+  },
+  "Furniture Grippers, Pads & Sliders": {
+    "directory": "furniture_grippers_pads_sliders",
+    "version": "261221_1"
+  },
+  "Furniture Legs": {
+    "directory": "furniture_legs",
+    "version": "261221_1"
+  },
+  "Furniture Touch-Up Kits": {
+    "directory": "furniture_touch_up_kits",
+    "version": "261221_1"
+  },
+  "Gantry Cranes": {
+    "directory": "gantry_cranes",
+    "version": "261221_1"
+  },
+  "Garage Door Opener Systems & Supplies": {
+    "directory": "garage_door_opener_systems_supplies",
+    "version": "261221_1"
+  },
+  "Garage Door Remotes": {
+    "directory": "garage_door_remotes",
+    "version": "261221_1"
+  },
+  "Garage Doors": {
+    "directory": "garage_doors",
+    "version": "261221_1"
+  },
+  "Garbage Disposal Switches": {
+    "directory": "garbage_disposal_switches",
+    "version": "261221_1"
+  },
+  "Gas Cutting Torches": {
+    "directory": "gas_cutting_torches",
+    "version": "261221_1"
+  },
+  "Gas Line Connectors": {
+    "directory": "gas_line_connectors",
+    "version": "261221_1"
+  },
+  "Gas Mixers": {
+    "directory": "gas_mixers",
+    "version": "261221_1"
+  },
+  "Goniometers": {
+    "directory": "goniometers",
+    "version": "261221_1"
+  },
+  "Grease Guns": {
+    "directory": "grease_guns",
+    "version": "261221_1"
+  },
+  "Grounding Braids": {
+    "directory": "grounding_braids",
+    "version": "261221_1"
+  },
+  "Hammer Drills": {
+    "directory": "hammer_drills",
+    "version": "261221_1"
+  },
+  "Hammers": {
+    "directory": "hammers",
+    "version": "261221_1"
+  },
+  "Hand Drills": {
+    "directory": "hand_drills",
+    "version": "261221_1"
+  },
+  "Hand Files & Rasps": {
+    "directory": "hand_files_rasps",
+    "version": "261221_1"
+  },
+  "Hand Planes": {
+    "directory": "hand_planes",
+    "version": "261221_1"
+  },
+  "Hand Tampers": {
+    "directory": "hand_tampers",
+    "version": "261221_1"
+  },
+  "Hand Tool Crimpers & Strippers": {
+    "directory": "hand_tool_crimpers_strippers",
+    "version": "261221_1"
+  },
+  "Hand Tool Cutters": {
+    "directory": "hand_tool_cutters",
+    "version": "261221_1"
+  },
+  "Hand Tool Nippers": {
+    "directory": "hand_tool_nippers",
+    "version": "261221_1"
+  },
+  "Hand Tool Punches": {
+    "directory": "hand_tool_punches",
+    "version": "261221_1"
+  },
+  "Hand Tool Squares": {
+    "directory": "hand_tool_squares",
+    "version": "261221_1"
+  },
+  "Hand Trucks": {
+    "directory": "hand_trucks",
+    "version": "261221_1"
+  },
+  "Handsaw Blades": {
+    "directory": "handsaw_blades",
+    "version": "261221_1"
+  },
+  "Handsaws": {
+    "directory": "handsaws",
+    "version": "261221_1"
+  },
+  "Hardware Adhesives": {
+    "directory": "hardware_adhesives",
+    "version": "261221_1"
+  },
+  "Hardware Anchors": {
+    "directory": "hardware_anchors",
+    "version": "261221_1"
+  },
+  "Hardware Back Plates": {
+    "directory": "hardware_back_plates",
+    "version": "261221_1"
+  },
+  "Hardware Biscuits & Plugs": {
+    "directory": "hardware_biscuits_plugs",
+    "version": "261221_1"
+  },
+  "Hardware Bolts": {
+    "directory": "hardware_bolts",
+    "version": "261221_1"
+  },
+  "Hardware Braces": {
+    "directory": "hardware_braces",
+    "version": "261221_1"
+  },
+  "Hardware Brackets": {
+    "directory": "hardware_brackets",
+    "version": "261221_1"
+  },
+  "Hardware Bumpers": {
+    "directory": "hardware_bumpers",
+    "version": "261221_1"
+  },
+  "Hardware Chain Links": {
+    "directory": "hardware_chain_links",
+    "version": "261221_1"
+  },
+  "Hardware Chains": {
+    "directory": "hardware_chains",
+    "version": "261221_1"
+  },
+  "Hardware Clips": {
+    "directory": "hardware_clips",
+    "version": "261221_1"
+  },
+  "Hardware Grab Hooks": {
+    "directory": "hardware_grab_hooks",
+    "version": "261221_1"
+  },
+  "Hardware Grommets": {
+    "directory": "hardware_grommets",
+    "version": "261221_1"
+  },
+  "Hardware Hasps": {
+    "directory": "hardware_hasps",
+    "version": "261221_1"
+  },
+  "Hardware Hinges": {
+    "directory": "hardware_hinges",
+    "version": "261221_1"
+  },
+  "Hardware Hoist Rings": {
+    "directory": "hardware_hoist_rings",
+    "version": "261221_1"
+  },
+  "Hardware Hooks": {
+    "directory": "hardware_hooks",
+    "version": "261221_1"
+  },
+  "Hardware Joint Fasteners": {
+    "directory": "hardware_joint_fasteners",
+    "version": "261221_1"
+  },
+  "Hardware Knobs": {
+    "directory": "hardware_knobs",
+    "version": "261221_1"
+  },
+  "Hardware Latches & Catches": {
+    "directory": "hardware_latches_catches",
+    "version": "261221_1"
+  },
+  "Hardware Lid Stays & Supports": {
+    "directory": "hardware_lid_stays_supports",
+    "version": "261221_1"
+  },
+  "Hardware Locks": {
+    "directory": "hardware_locks",
+    "version": "261221_1"
+  },
+  "Hardware Nails": {
+    "directory": "hardware_nails",
+    "version": "261221_1"
+  },
+  "Hardware Nuts": {
+    "directory": "hardware_nuts",
+    "version": "261221_1"
+  },
+  "Hardware Pins": {
+    "directory": "hardware_pins",
+    "version": "261221_1"
+  },
+  "Hardware Retaining Rings": {
+    "directory": "hardware_retaining_rings",
+    "version": "261221_1"
+  },
+  "Hardware Rivets": {
+    "directory": "hardware_rivets",
+    "version": "261221_1"
+  },
+  "Hardware Screws": {
+    "directory": "hardware_screws",
+    "version": "261221_1"
+  },
+  "Hardware Snaps": {
+    "directory": "hardware_snaps",
+    "version": "261221_1"
+  },
+  "Hardware Spacers & Standoffs": {
+    "directory": "hardware_spacers_standoffs",
+    "version": "261221_1"
+  },
+  "Hardware Springs": {
+    "directory": "hardware_springs",
+    "version": "261221_1"
+  },
+  "Hardware Threaded Inserts": {
+    "directory": "hardware_threaded_inserts",
+    "version": "261221_1"
+  },
+  "Hardware Threaded Rods": {
+    "directory": "hardware_threaded_rods",
+    "version": "261221_1"
+  },
+  "Hardware Tolerance Rings": {
+    "directory": "hardware_tolerance_rings",
+    "version": "261221_1"
+  },
+  "Hardware Turnbuckles": {
+    "directory": "hardware_turnbuckles",
+    "version": "261221_1"
+  },
+  "Hardware Washers": {
+    "directory": "hardware_washers",
+    "version": "261221_1"
+  },
+  "Heat Guns": {
+    "directory": "heat_guns",
+    "version": "261221_1"
+  },
+  "Heating & Cooling Registers, Grilles & Vents": {
+    "directory": "heating_cooling_registers_grilles_vents",
+    "version": "261221_1"
+  },
+  "Heating Radiators": {
+    "directory": "heating_radiators",
+    "version": "261221_1"
+  },
+  "Hex Tools": {
+    "directory": "hex_tools",
+    "version": "261221_1"
+  },
+  "Home Improvement Installation Aids": {
+    "directory": "home_improvement_installation_aids",
+    "version": "261221_1"
+  },
+  "Honing Guides": {
+    "directory": "honing_guides",
+    "version": "261221_1"
+  },
+  "House Numbers & Letters": {
+    "directory": "house_numbers_letters",
+    "version": "261221_1"
+  },
+  "Household Paint Thinners & Solvents": {
+    "directory": "household_paint_thinners_solvents",
+    "version": "261221_1"
+  },
+  "Household Paintbrushes": {
+    "directory": "household_paintbrushes",
+    "version": "261221_1"
+  },
+  "Household Paints & Stains": {
+    "directory": "household_paints_stains",
+    "version": "261221_1"
+  },
+  "Household Sensors & Alarms": {
+    "directory": "household_sensors_alarms",
+    "version": "261221_1"
+  },
+  "Household Vents & Ventilation": {
+    "directory": "household_vents_ventilation",
+    "version": "261221_1"
+  },
+  "Household Water Sensors": {
+    "directory": "household_water_sensors",
+    "version": "261221_1"
+  },
+  "Hydraulic Presses": {
+    "directory": "hydraulic_presses",
+    "version": "261221_1"
+  },
+  "Ice Augers": {
+    "directory": "ice_augers",
+    "version": "261221_1"
+  },
+  "Impact Drivers": {
+    "directory": "impact_drivers",
+    "version": "261221_1"
+  },
+  "Impact Wrenches": {
+    "directory": "impact_wrenches",
+    "version": "261221_1"
+  },
+  "Industrial Sealants": {
+    "directory": "industrial_sealants",
+    "version": "261221_1"
+  },
+  "Insulation": {
+    "directory": "insulation",
+    "version": "261221_1"
+  },
+  "Interconnect Terminals": {
+    "directory": "interconnect_terminals",
+    "version": "261221_1"
+  },
+  "Interlocking Floor Mats": {
+    "directory": "interlocking_floor_mats",
+    "version": "261221_1"
+  },
+  "Jib Cranes": {
+    "directory": "jib_cranes",
+    "version": "261221_1"
+  },
+  "Jigs": {
+    "directory": "jigs",
+    "version": "261221_1"
+  },
+  "Joiner Tenons": {
+    "directory": "joiner_tenons",
+    "version": "261221_1"
+  },
+  "Joint Compound": {
+    "directory": "joint_compound",
+    "version": "261221_1"
+  },
+  "Key Blanks": {
+    "directory": "key_blanks",
+    "version": "261221_1"
+  },
+  "Ladder Accessories": {
+    "directory": "ladder_accessories",
+    "version": "261221_1"
+  },
+  "Ladders": {
+    "directory": "ladders",
+    "version": "261221_1"
+  },
+  "Laser Detectors": {
+    "directory": "laser_detectors",
+    "version": "261221_1"
+  },
+  "Lathe Centers": {
+    "directory": "lathe_centers",
+    "version": "261221_1"
+  },
+  "Lathe Cole Jaws": {
+    "directory": "lathe_cole_jaws",
+    "version": "261221_1"
+  },
+  "Lathe Cylindrical Rollers": {
+    "directory": "lathe_cylindrical_rollers",
+    "version": "261221_1"
+  },
+  "Lathe Spindle Adapters": {
+    "directory": "lathe_spindle_adapters",
+    "version": "261221_1"
+  },
+  "Lathe Steady Rests": {
+    "directory": "lathe_steady_rests",
+    "version": "261221_1"
+  },
+  "Lathe Tool Rests": {
+    "directory": "lathe_tool_rests",
+    "version": "261221_1"
+  },
+  "Lathe Tools": {
+    "directory": "lathe_tools",
+    "version": "261221_1"
+  },
+  "Lathes": {
+    "directory": "lathes",
+    "version": "261221_1"
+  },
+  "Leveling Shims": {
+    "directory": "leveling_shims",
+    "version": "261221_1"
+  },
+  "Levels": {
+    "directory": "levels",
+    "version": "261221_1"
+  },
+  "Lifting Clamps": {
+    "directory": "lifting_clamps",
+    "version": "261221_1"
+  },
+  "Lifting Cranes": {
+    "directory": "lifting_cranes",
+    "version": "261221_1"
+  },
+  "Lifting Hoists": {
+    "directory": "lifting_hoists",
+    "version": "261221_1"
+  },
+  "Lifting Magnets": {
+    "directory": "lifting_magnets",
+    "version": "261221_1"
+  },
+  "Lifting Tables": {
+    "directory": "lifting_tables",
+    "version": "261221_1"
+  },
+  "Light Dimmers & Switches": {
+    "directory": "light_dimmers_switches",
+    "version": "261221_1"
+  },
+  "Load Binders": {
+    "directory": "load_binders",
+    "version": "261221_1"
+  },
+  "Loading Dock Bumpers": {
+    "directory": "loading_dock_bumpers",
+    "version": "261221_1"
+  },
+  "Loading Dock Levelers": {
+    "directory": "loading_dock_levelers",
+    "version": "261221_1"
+  },
+  "Loading Dock Plates": {
+    "directory": "loading_dock_plates",
+    "version": "261221_1"
+  },
+  "Lock Replacement Sets": {
+    "directory": "lock_replacement_sets",
+    "version": "261221_1"
+  },
+  "Magnetic Sweepers": {
+    "directory": "magnetic_sweepers",
+    "version": "261221_1"
+  },
+  "Manual Grinders": {
+    "directory": "manual_grinders",
+    "version": "261221_1"
+  },
+  "Manual Nibbler Tools": {
+    "directory": "manual_nibbler_tools",
+    "version": "261221_1"
+  },
+  "Masonry Brushes": {
+    "directory": "masonry_brushes",
+    "version": "261221_1"
+  },
+  "Masonry Floats": {
+    "directory": "masonry_floats",
+    "version": "261221_1"
+  },
+  "Masonry Forms": {
+    "directory": "masonry_forms",
+    "version": "261221_1"
+  },
+  "Material Handling Equipment Wheels": {
+    "directory": "material_handling_equipment_wheels",
+    "version": "261221_1"
+  },
+  "Material Handling Securing Straps": {
+    "directory": "material_handling_securing_straps",
+    "version": "261221_1"
+  },
+  "Measurement Lasers": {
+    "directory": "measurement_lasers",
+    "version": "261221_1"
+  },
+  "Measuring & Layout Chalk Line Tools": {
+    "directory": "measuring_layout_chalk_line_tools",
+    "version": "261221_1"
+  },
+  "Measuring Tape": {
+    "directory": "measuring_tape",
+    "version": "261221_1"
+  },
+  "Measuring Wheels": {
+    "directory": "measuring_wheels",
+    "version": "261221_1"
+  },
+  "Metal Detectors": {
+    "directory": "metal_detectors",
+    "version": "261221_1"
+  },
+  "Metalworking Spring Plungers": {
+    "directory": "metalworking_spring_plungers",
+    "version": "261221_1"
+  },
+  "Miter Boxes": {
+    "directory": "miter_boxes",
+    "version": "261221_1"
+  },
+  "Mobile Power Tool Bases": {
+    "directory": "mobile_power_tool_bases",
+    "version": "261221_1"
+  },
+  "Moisture Meters": {
+    "directory": "moisture_meters",
+    "version": "261221_1"
+  },
+  "Mortar Mix": {
+    "directory": "mortar_mix",
+    "version": "261221_1"
+  },
+  "Motion Detectors": {
+    "directory": "motion_detectors",
+    "version": "261221_1"
+  },
+  "Mounted Soap Dispensers": {
+    "directory": "mounted_soap_dispensers",
+    "version": "261221_1"
+  },
+  "Moving Straps": {
+    "directory": "moving_straps",
+    "version": "261221_1"
+  },
+  "Multimeters": {
+    "directory": "multimeters",
+    "version": "261221_1"
+  },
+  "Multitools": {
+    "directory": "multitools",
+    "version": "261221_1"
+  },
+  "Nail Guns": {
+    "directory": "nail_guns",
+    "version": "261221_1"
+  },
+  "Nail Pullers": {
+    "directory": "nail_pullers",
+    "version": "261221_1"
+  },
+  "Nut & Bolt Sets": {
+    "directory": "nut_bolt_sets",
+    "version": "261221_1"
+  },
+  "Nut Splitters": {
+    "directory": "nut_splitters",
+    "version": "261221_1"
+  },
+  "Oscillating Power Tools": {
+    "directory": "oscillating_power_tools",
+    "version": "261221_1"
+  },
+  "Other Air Tool Accessories": {
+    "directory": "other_air_tool_accessories",
+    "version": "261221_1"
+  },
+  "Other Concrete Supplies": {
+    "directory": "other_concrete_supplies",
+    "version": "261221_1"
+  },
+  "Other Construction Heating & Cooling Supplies": {
+    "directory": "other_construction_heating_cooling_supplies",
+    "version": "261221_1"
+  },
+  "Other Decking & Fencing Hardware": {
+    "directory": "other_decking_fencing_hardware",
+    "version": "261221_1"
+  },
+  "Other Electrical Equipment Supplies": {
+    "directory": "other_electrical_equipment_supplies",
+    "version": "261221_1"
+  },
+  "Other Flooring Supplies & Accessories": {
+    "directory": "other_flooring_supplies_accessories",
+    "version": "261221_1"
+  },
+  "Other Hand Tools": {
+    "directory": "other_hand_tools",
+    "version": "261221_1"
+  },
+  "Other Hardware": {
+    "directory": "other_hardware",
+    "version": "261221_1"
+  },
+  "Other Kitchen & Bath Fixtures Supplies": {
+    "directory": "other_kitchen_bath_fixtures_supplies",
+    "version": "261221_1"
+  },
+  "Other Material Handling Products": {
+    "directory": "other_material_handling_products",
+    "version": "261221_1"
+  },
+  "Other Painting Supplies": {
+    "directory": "other_painting_supplies",
+    "version": "261221_1"
+  },
+  "Other Power & Hand Tool Accessories": {
+    "directory": "other_power_hand_tool_accessories",
+    "version": "261221_1"
+  },
+  "Other Roofing Supplies": {
+    "directory": "other_roofing_supplies",
+    "version": "261221_1"
+  },
+  "Other Toilet Parts": {
+    "directory": "other_toilet_parts",
+    "version": "261221_1"
+  },
+  "Other Wallpaper Supplies": {
+    "directory": "other_wallpaper_supplies",
+    "version": "261221_1"
+  },
+  "Other Welding Supplies": {
+    "directory": "other_welding_supplies",
+    "version": "261221_1"
+  },
+  "Padlocks": {
+    "directory": "padlocks",
+    "version": "261221_1"
+  },
+  "Paint Can Liners": {
+    "directory": "paint_can_liners",
+    "version": "261221_1"
+  },
+  "Paint Chips": {
+    "directory": "paint_chips",
+    "version": "261221_1"
+  },
+  "Paint Convenience Tools": {
+    "directory": "paint_convenience_tools",
+    "version": "261221_1"
+  },
+  "Paint Primers": {
+    "directory": "paint_primers",
+    "version": "261221_1"
+  },
+  "Paint Roller Covers": {
+    "directory": "paint_roller_covers",
+    "version": "261221_1"
+  },
+  "Paint Roller Frames": {
+    "directory": "paint_roller_frames",
+    "version": "261221_1"
+  },
+  "Paint Roller Sets": {
+    "directory": "paint_roller_sets",
+    "version": "261221_1"
+  },
+  "Paint Roller Trays": {
+    "directory": "paint_roller_trays",
+    "version": "261221_1"
+  },
+  "Paint Rollers": {
+    "directory": "paint_rollers",
+    "version": "261221_1"
+  },
+  "Paint Samples": {
+    "directory": "paint_samples",
+    "version": "261221_1"
+  },
+  "Paint Strainers": {
+    "directory": "paint_strainers",
+    "version": "261221_1"
+  },
+  "Pallet Busters": {
+    "directory": "pallet_busters",
+    "version": "261221_1"
+  },
+  "Pallet Covers": {
+    "directory": "pallet_covers",
+    "version": "261221_1"
+  },
+  "Pallet Scales": {
+    "directory": "pallet_scales",
+    "version": "261221_1"
+  },
+  "Pallet Trucks": {
+    "directory": "pallet_trucks",
+    "version": "261221_1"
+  },
+  "Pallets": {
+    "directory": "pallets",
+    "version": "261221_1"
+  },
+  "Panel Carriers": {
+    "directory": "panel_carriers",
+    "version": "261221_1"
+  },
+  "Paving Breaker Frost & Asphalt Wedges": {
+    "directory": "paving_breaker_frost_asphalt_wedges",
+    "version": "261221_1"
+  },
+  "Paving Breakers": {
+    "directory": "paving_breakers",
+    "version": "261221_1"
+  },
+  "Paving Molds": {
+    "directory": "paving_molds",
+    "version": "261221_1"
+  },
+  "Pegboards": {
+    "directory": "pegboards",
+    "version": "261221_1"
+  },
+  "Personnel Lifts": {
+    "directory": "personnel_lifts",
+    "version": "261221_1"
+  },
+  "Picture Hangers & Kits": {
+    "directory": "picture_hangers_kits",
+    "version": "261221_1"
+  },
+  "Pipe & Cable Locators": {
+    "directory": "pipe_cable_locators",
+    "version": "261221_1"
+  },
+  "Pipe & Plumbing Strainers": {
+    "directory": "pipe_plumbing_strainers",
+    "version": "261221_1"
+  },
+  "Pipe & Plumbing Tubing": {
+    "directory": "pipe_plumbing_tubing",
+    "version": "261221_1"
+  },
+  "Pipe Benders": {
+    "directory": "pipe_benders",
+    "version": "261221_1"
+  },
+  "Pipe Bevelers": {
+    "directory": "pipe_bevelers",
+    "version": "261221_1"
+  },
+  "Pipe Caps": {
+    "directory": "pipe_caps",
+    "version": "261221_1"
+  },
+  "Pipe Fitting Floor Flanges": {
+    "directory": "pipe_fitting_floor_flanges",
+    "version": "261221_1"
+  },
+  "Pipe Fitting Reducers": {
+    "directory": "pipe_fitting_reducers",
+    "version": "261221_1"
+  },
+  "Pipe Fittings & Couplers": {
+    "directory": "pipe_fittings_couplers",
+    "version": "261221_1"
+  },
+  "Pipe Freezing Tools": {
+    "directory": "pipe_freezing_tools",
+    "version": "261221_1"
+  },
+  "Pipe Hogs": {
+    "directory": "pipe_hogs",
+    "version": "261221_1"
+  },
+  "Pipe Inspection Cameras": {
+    "directory": "pipe_inspection_cameras",
+    "version": "261221_1"
+  },
+  "Pipe Stands & Supports": {
+    "directory": "pipe_stands_supports",
+    "version": "261221_1"
+  },
+  "Plasma Cutters": {
+    "directory": "plasma_cutters",
+    "version": "261221_1"
+  },
+  "Plaster": {
+    "directory": "plaster",
+    "version": "261221_1"
+  },
+  "Plaster Hawks": {
+    "directory": "plaster_hawks",
+    "version": "261221_1"
+  },
+  "Plate Compactors": {
+    "directory": "plate_compactors",
+    "version": "261221_1"
+  },
+  "Plate Joiners": {
+    "directory": "plate_joiners",
+    "version": "261221_1"
+  },
+  "Platform Trucks & Carts": {
+    "directory": "platform_trucks_carts",
+    "version": "261221_1"
+  },
+  "Pliers": {
+    "directory": "pliers",
+    "version": "261221_1"
+  },
+  "Plumb Bobs": {
+    "directory": "plumb_bobs",
+    "version": "261221_1"
+  },
+  "Plumbing O-Rings & Seals": {
+    "directory": "plumbing_o_rings_seals",
+    "version": "261221_1"
+  },
+  "Plumbing Pipes": {
+    "directory": "plumbing_pipes",
+    "version": "261221_1"
+  },
+  "Plumbing Pumps": {
+    "directory": "plumbing_pumps",
+    "version": "261221_1"
+  },
+  "Power Grinders": {
+    "directory": "power_grinders",
+    "version": "261221_1"
+  },
+  "Power Jointers": {
+    "directory": "power_jointers",
+    "version": "261221_1"
+  },
+  "Power Milling Machines": {
+    "directory": "power_milling_machines",
+    "version": "261221_1"
+  },
+  "Power Planers": {
+    "directory": "power_planers",
+    "version": "261221_1"
+  },
+  "Power Rotary Tool Chuck Arbors": {
+    "directory": "power_rotary_tool_chuck_arbors",
+    "version": "261221_1"
+  },
+  "Power Rotary Tool Chucks": {
+    "directory": "power_rotary_tool_chucks",
+    "version": "261221_1"
+  },
+  "Power Rotary Tool Collets": {
+    "directory": "power_rotary_tool_collets",
+    "version": "261221_1"
+  },
+  "Power Rotary Tool Mandrels": {
+    "directory": "power_rotary_tool_mandrels",
+    "version": "261221_1"
+  },
+  "Power Rotary Tools": {
+    "directory": "power_rotary_tools",
+    "version": "261221_1"
+  },
+  "Power Sand Blasters": {
+    "directory": "power_sand_blasters",
+    "version": "261221_1"
+  },
+  "Power Sanders": {
+    "directory": "power_sanders",
+    "version": "261221_1"
+  },
+  "Power Saws": {
+    "directory": "power_saws",
+    "version": "261221_1"
+  },
+  "Power Screwdrivers": {
+    "directory": "power_screwdrivers",
+    "version": "261221_1"
+  },
+  "Power Shapers": {
+    "directory": "power_shapers",
+    "version": "261221_1"
+  },
+  "Power Shears & Nibblers": {
+    "directory": "power_shears_nibblers",
+    "version": "261221_1"
+  },
+  "Power Tool Blades": {
+    "directory": "power_tool_blades",
+    "version": "261221_1"
+  },
+  "Power Tool Polishers": {
+    "directory": "power_tool_polishers",
+    "version": "261221_1"
+  },
+  "Power Tool Sets": {
+    "directory": "power_tool_sets",
+    "version": "261221_1"
+  },
+  "Power Tool Stands": {
+    "directory": "power_tool_stands",
+    "version": "261221_1"
+  },
+  "Power Tools": {
+    "directory": "power_tools",
+    "version": "261221_1"
+  },
+  "Power Water & Condensate Pumps": {
+    "directory": "power_water_condensate_pumps",
+    "version": "261221_1"
+  },
+  "Prefabricated Stairs": {
+    "directory": "prefabricated_stairs",
+    "version": "261221_1"
+  },
+  "Preframed Window & Door Screens": {
+    "directory": "preframed_window_door_screens",
+    "version": "261221_1"
+  },
+  "Pressure Gauges": {
+    "directory": "pressure_gauges",
+    "version": "261221_1"
+  },
+  "Pressure Regulators": {
+    "directory": "pressure_regulators",
+    "version": "261221_1"
+  },
+  "Pry Bars": {
+    "directory": "pry_bars",
+    "version": "261221_1"
+  },
+  "Pullers": {
+    "directory": "pullers",
+    "version": "261221_1"
+  },
+  "Pulley Blocks": {
+    "directory": "pulley_blocks",
+    "version": "261221_1"
+  },
+  "Pulleys": {
+    "directory": "pulleys",
+    "version": "261221_1"
+  },
+  "Putty Knives": {
+    "directory": "putty_knives",
+    "version": "261221_1"
+  },
+  "Radiant Barriers": {
+    "directory": "radiant_barriers",
+    "version": "261221_1"
+  },
+  "Ratchets": {
+    "directory": "ratchets",
+    "version": "261221_1"
+  },
+  "Raw Lumber": {
+    "directory": "raw_lumber",
+    "version": "261221_1"
+  },
+  "Recirculating Pumps": {
+    "directory": "recirculating_pumps",
+    "version": "261221_1"
+  },
+  "Reinforcing Bars": {
+    "directory": "reinforcing_bars",
+    "version": "261221_1"
+  },
+  "Repair Patch Kits": {
+    "directory": "repair_patch_kits",
+    "version": "261221_1"
+  },
+  "Replacement Heating Elements & Igniters": {
+    "directory": "replacement_heating_elements_igniters",
+    "version": "261221_1"
+  },
+  "Replacement Inducer Blower Motors": {
+    "directory": "replacement_inducer_blower_motors",
+    "version": "261221_1"
+  },
+  "Riveters": {
+    "directory": "riveters",
+    "version": "261221_1"
+  },
+  "Rod Couplers": {
+    "directory": "rod_couplers",
+    "version": "261221_1"
+  },
+  "Roller Stands": {
+    "directory": "roller_stands",
+    "version": "261221_1"
+  },
+  "Roof Caps": {
+    "directory": "roof_caps",
+    "version": "261221_1"
+  },
+  "Roof Coating": {
+    "directory": "roof_coating",
+    "version": "261221_1"
+  },
+  "Roof Gutter Accessories": {
+    "directory": "roof_gutter_accessories",
+    "version": "261221_1"
+  },
+  "Roof Gutters": {
+    "directory": "roof_gutters",
+    "version": "261221_1"
+  },
+  "Roof Soffit Material": {
+    "directory": "roof_soffit_material",
+    "version": "261221_1"
+  },
+  "Roof Thatching": {
+    "directory": "roof_thatching",
+    "version": "261221_1"
+  },
+  "Roof Trusses": {
+    "directory": "roof_trusses",
+    "version": "261221_1"
+  },
+  "Ropes": {
+    "directory": "ropes",
+    "version": "261221_1"
+  },
+  "Rotary Hammers": {
+    "directory": "rotary_hammers",
+    "version": "261221_1"
+  },
+  "Rubbing Bricks": {
+    "directory": "rubbing_bricks",
+    "version": "261221_1"
+  },
+  "Sanding Blocks": {
+    "directory": "sanding_blocks",
+    "version": "261221_1"
+  },
+  "Sanding Frames": {
+    "directory": "sanding_frames",
+    "version": "261221_1"
+  },
+  "Sandpaper": {
+    "directory": "sandpaper",
+    "version": "261221_1"
+  },
+  "Saw Horses": {
+    "directory": "saw_horses",
+    "version": "261221_1"
+  },
+  "Scaffolding": {
+    "directory": "scaffolding",
+    "version": "261221_1"
+  },
+  "Scissor Lifts": {
+    "directory": "scissor_lifts",
+    "version": "261221_1"
+  },
+  "Screen Rolls": {
+    "directory": "screen_rolls",
+    "version": "261221_1"
+  },
+  "Screw Guns": {
+    "directory": "screw_guns",
+    "version": "261221_1"
+  },
+  "Screwdrivers": {
+    "directory": "screwdrivers",
+    "version": "261221_1"
+  },
+  "Security Bars": {
+    "directory": "security_bars",
+    "version": "261221_1"
+  },
+  "Security Door Chains & Guards": {
+    "directory": "security_door_chains_guards",
+    "version": "261221_1"
+  },
+  "Septic Tank Treatments": {
+    "directory": "septic_tank_treatments",
+    "version": "261221_1"
+  },
+  "Septic Tanks": {
+    "directory": "septic_tanks",
+    "version": "261221_1"
+  },
+  "Sharpening Stones": {
+    "directory": "sharpening_stones",
+    "version": "261221_1"
+  },
+  "Shovel Handles": {
+    "directory": "shovel_handles",
+    "version": "261221_1"
+  },
+  "Shower Bases": {
+    "directory": "shower_bases",
+    "version": "261221_1"
+  },
+  "Shower Doors": {
+    "directory": "shower_doors",
+    "version": "261221_1"
+  },
+  "Shower Enclosures": {
+    "directory": "shower_enclosures",
+    "version": "261221_1"
+  },
+  "Shower Hoses": {
+    "directory": "shower_hoses",
+    "version": "261221_1"
+  },
+  "Shower Stalls": {
+    "directory": "shower_stalls",
+    "version": "261221_1"
+  },
+  "Shower Steam Generators": {
+    "directory": "shower_steam_generators",
+    "version": "261221_1"
+  },
+  "Shower Steam Head Controls": {
+    "directory": "shower_steam_head_controls",
+    "version": "261221_1"
+  },
+  "Shower Steam Heads": {
+    "directory": "shower_steam_heads",
+    "version": "261221_1"
+  },
+  "Shower Valve Trim": {
+    "directory": "shower_valve_trim",
+    "version": "261221_1"
+  },
+  "Showerhead Filters": {
+    "directory": "showerhead_filters",
+    "version": "261221_1"
+  },
+  "Showerheads & Handheld Showers": {
+    "directory": "showerheads_handheld_showers",
+    "version": "261221_1"
+  },
+  "Sink Aerators": {
+    "directory": "sink_aerators",
+    "version": "261221_1"
+  },
+  "Sink Mats": {
+    "directory": "sink_mats",
+    "version": "261221_1"
+  },
+  "Sink Pedestals": {
+    "directory": "sink_pedestals",
+    "version": "261221_1"
+  },
+  "Sink Side Sprays": {
+    "directory": "sink_side_sprays",
+    "version": "261221_1"
+  },
+  "Sink Sound Dampening Kits": {
+    "directory": "sink_sound_dampening_kits",
+    "version": "261221_1"
+  },
+  "Sinks": {
+    "directory": "sinks",
+    "version": "261221_1"
+  },
+  "Skylights": {
+    "directory": "skylights",
+    "version": "261221_1"
+  },
+  "Smoke Alarms": {
+    "directory": "smoke_alarms",
+    "version": "261221_1"
+  },
+  "Snatch Rigging Blocks": {
+    "directory": "snatch_rigging_blocks",
+    "version": "261221_1"
+  },
+  "Socket Wrenches & Sets": {
+    "directory": "socket_wrenches_sets",
+    "version": "261221_1"
+  },
+  "Sockets": {
+    "directory": "sockets",
+    "version": "261221_1"
+  },
+  "Solder": {
+    "directory": "solder",
+    "version": "261221_1"
+  },
+  "Soldering & Desoldering Stations": {
+    "directory": "soldering_desoldering_stations",
+    "version": "261221_1"
+  },
+  "Soldering Guns & Irons": {
+    "directory": "soldering_guns_irons",
+    "version": "261221_1"
+  },
+  "Soldering Pots": {
+    "directory": "soldering_pots",
+    "version": "261221_1"
+  },
+  "Soldering Tips": {
+    "directory": "soldering_tips",
+    "version": "261221_1"
+  },
+  "Space Heaters": {
+    "directory": "space_heaters",
+    "version": "261221_1"
+  },
+  "Spray Guns": {
+    "directory": "spray_guns",
+    "version": "261221_1"
+  },
+  "Spray Paints": {
+    "directory": "spray_paints",
+    "version": "261221_1"
+  },
+  "Staircase & Floor Step Treads": {
+    "directory": "staircase_floor_step_treads",
+    "version": "261221_1"
+  },
+  "Staircase & Railing Balusters & Newels": {
+    "directory": "staircase_railing_balusters_newels",
+    "version": "261221_1"
+  },
+  "Staircase & Railing Handrails": {
+    "directory": "staircase_railing_handrails",
+    "version": "261221_1"
+  },
+  "Staple Gun Staples": {
+    "directory": "staple_gun_staples",
+    "version": "261221_1"
+  },
+  "Staple Guns": {
+    "directory": "staple_guns",
+    "version": "261221_1"
+  },
+  "Steam Showers": {
+    "directory": "steam_showers",
+    "version": "261221_1"
+  },
+  "String & Twine": {
+    "directory": "string_twine",
+    "version": "261221_1"
+  },
+  "Structural Beams": {
+    "directory": "structural_beams",
+    "version": "261221_1"
+  },
+  "Structural Straps": {
+    "directory": "structural_straps",
+    "version": "261221_1"
+  },
+  "Stud Finders": {
+    "directory": "stud_finders",
+    "version": "261221_1"
+  },
+  "Surface Protection Film": {
+    "directory": "surface_protection_film",
+    "version": "261221_1"
+  },
+  "Surface-Forming Tools": {
+    "directory": "surface_forming_tools",
+    "version": "261221_1"
+  },
+  "Tap Extractors": {
+    "directory": "tap_extractors",
+    "version": "261221_1"
+  },
+  "Taping Knives": {
+    "directory": "taping_knives",
+    "version": "261221_1"
+  },
+  "Tarps": {
+    "directory": "tarps",
+    "version": "261221_1"
+  },
+  "Thermal Cutoffs": {
+    "directory": "thermal_cutoffs",
+    "version": "261221_1"
+  },
+  "Thermostat Guards": {
+    "directory": "thermostat_guards",
+    "version": "261221_1"
+  },
+  "Thermostat Wall Plates": {
+    "directory": "thermostat_wall_plates",
+    "version": "261221_1"
+  },
+  "Thermostats": {
+    "directory": "thermostats",
+    "version": "261221_1"
+  },
+  "Threading Dies": {
+    "directory": "threading_dies",
+    "version": "261221_1"
+  },
+  "Threading Taps": {
+    "directory": "threading_taps",
+    "version": "261221_1"
+  },
+  "Tile": {
+    "directory": "tile",
+    "version": "261221_1"
+  },
+  "Tile Grout": {
+    "directory": "tile_grout",
+    "version": "261221_1"
+  },
+  "Toilet Bowls": {
+    "directory": "toilet_bowls",
+    "version": "261221_1"
+  },
+  "Toilet Flappers": {
+    "directory": "toilet_flappers",
+    "version": "261221_1"
+  },
+  "Toilet Plungers": {
+    "directory": "toilet_plungers",
+    "version": "261221_1"
+  },
+  "Toilet Seats": {
+    "directory": "toilet_seats",
+    "version": "261221_1"
+  },
+  "Toilet Tank Balls & Rods": {
+    "directory": "toilet_tank_balls_rods",
+    "version": "261221_1"
+  },
+  "Toilet Tank Levers": {
+    "directory": "toilet_tank_levers",
+    "version": "261221_1"
+  },
+  "Toilet Tank Repair Kits": {
+    "directory": "toilet_tank_repair_kits",
+    "version": "261221_1"
+  },
+  "Toilet Tanks": {
+    "directory": "toilet_tanks",
+    "version": "261221_1"
+  },
+  "Toilet Trip Levers": {
+    "directory": "toilet_trip_levers",
+    "version": "261221_1"
+  },
+  "Toilets": {
+    "directory": "toilets",
+    "version": "261221_1"
+  },
+  "Tool Bags": {
+    "directory": "tool_bags",
+    "version": "261221_1"
+  },
+  "Tool Balancers": {
+    "directory": "tool_balancers",
+    "version": "261221_1"
+  },
+  "Tool Belts": {
+    "directory": "tool_belts",
+    "version": "261221_1"
+  },
+  "Tool Boxes & Organizers": {
+    "directory": "tool_boxes_organizers",
+    "version": "261221_1"
+  },
+  "Tool Handles": {
+    "directory": "tool_handles",
+    "version": "261221_1"
+  },
+  "Tool Lanyards": {
+    "directory": "tool_lanyards",
+    "version": "261221_1"
+  },
+  "Tool Sets": {
+    "directory": "tool_sets",
+    "version": "261221_1"
+  },
+  "Tool Sheaths": {
+    "directory": "tool_sheaths",
+    "version": "261221_1"
+  },
+  "Transport Drums": {
+    "directory": "transport_drums",
+    "version": "261221_1"
+  },
+  "Trolleys": {
+    "directory": "trolleys",
+    "version": "261221_1"
+  },
+  "Trowels": {
+    "directory": "trowels",
+    "version": "261221_1"
+  },
+  "Twist Ties": {
+    "directory": "twist_ties",
+    "version": "261221_1"
+  },
+  "Urinals": {
+    "directory": "urinals",
+    "version": "261221_1"
+  },
+  "Utility Knives": {
+    "directory": "utility_knives",
+    "version": "261221_1"
+  },
+  "Vacuum Lifters": {
+    "directory": "vacuum_lifters",
+    "version": "261221_1"
+  },
+  "Valves": {
+    "directory": "valves",
+    "version": "261221_1"
+  },
+  "Vent Air Deflectors": {
+    "directory": "vent_air_deflectors",
+    "version": "261221_1"
+  },
+  "Ventilation Fans": {
+    "directory": "ventilation_fans",
+    "version": "261221_1"
+  },
+  "Vises": {
+    "directory": "vises",
+    "version": "261221_1"
+  },
+  "Voltage Testers": {
+    "directory": "voltage_testers",
+    "version": "261221_1"
+  },
+  "Wall Fillers": {
+    "directory": "wall_fillers",
+    "version": "261221_1"
+  },
+  "Wallpaper": {
+    "directory": "wallpaper",
+    "version": "261221_1"
+  },
+  "Wallpaper Smoothing Tools": {
+    "directory": "wallpaper_smoothing_tools",
+    "version": "261221_1"
+  },
+  "Wallpaper Strippers": {
+    "directory": "wallpaper_strippers",
+    "version": "261221_1"
+  },
+  "Water Coolant Systems": {
+    "directory": "water_coolant_systems",
+    "version": "261221_1"
+  },
+  "Water Diverter Trim": {
+    "directory": "water_diverter_trim",
+    "version": "261221_1"
+  },
+  "Water Diverters": {
+    "directory": "water_diverters",
+    "version": "261221_1"
+  },
+  "Water Heater Connectors": {
+    "directory": "water_heater_connectors",
+    "version": "261221_1"
+  },
+  "Water Heater Pans": {
+    "directory": "water_heater_pans",
+    "version": "261221_1"
+  },
+  "Water Heaters": {
+    "directory": "water_heaters",
+    "version": "261221_1"
+  },
+  "Water Pressure Gauges": {
+    "directory": "water_pressure_gauges",
+    "version": "261221_1"
+  },
+  "Water Softeners": {
+    "directory": "water_softeners",
+    "version": "261221_1"
+  },
+  "Water Tanks": {
+    "directory": "water_tanks",
+    "version": "261221_1"
+  },
+  "Water Transfer Pumps": {
+    "directory": "water_transfer_pumps",
+    "version": "261221_1"
+  },
+  "Weather Stripping": {
+    "directory": "weather_stripping",
+    "version": "261221_1"
+  },
+  "Weatherproofing Garage Door Seals": {
+    "directory": "weatherproofing_garage_door_seals",
+    "version": "261221_1"
+  },
+  "Weatherproofing Pipe Coverings": {
+    "directory": "weatherproofing_pipe_coverings",
+    "version": "261221_1"
+  },
+  "Weatherproofing Window Insulation Kits": {
+    "directory": "weatherproofing_window_insulation_kits",
+    "version": "261221_1"
+  },
+  "Welders": {
+    "directory": "welders",
+    "version": "261221_1"
+  },
+  "Welding Alloys": {
+    "directory": "welding_alloys",
+    "version": "261221_1"
+  },
+  "Welding Cable Connectors": {
+    "directory": "welding_cable_connectors",
+    "version": "261221_1"
+  },
+  "Welding Carts": {
+    "directory": "welding_carts",
+    "version": "261221_1"
+  },
+  "Welding Electrodes": {
+    "directory": "welding_electrodes",
+    "version": "261221_1"
+  },
+  "Welding Helmets": {
+    "directory": "welding_helmets",
+    "version": "261221_1"
+  },
+  "Welding Hoses": {
+    "directory": "welding_hoses",
+    "version": "261221_1"
+  },
+  "Welding Tips": {
+    "directory": "welding_tips",
+    "version": "261221_1"
+  },
+  "Wet/Dry Vacuum Cleaners": {
+    "directory": "wet_dry_vacuum_cleaners",
+    "version": "261221_1"
+  },
+  "Window & Door Frames": {
+    "directory": "window_door_frames",
+    "version": "261221_1"
+  },
+  "Window & Door Sills": {
+    "directory": "window_door_sills",
+    "version": "261221_1"
+  },
+  "Window & Sliding Door Moveable Stops": {
+    "directory": "window_sliding_door_moveable_stops",
+    "version": "261221_1"
+  },
+  "Window Balances": {
+    "directory": "window_balances",
+    "version": "261221_1"
+  },
+  "Window Operators": {
+    "directory": "window_operators",
+    "version": "261221_1"
+  },
+  "Window Wells": {
+    "directory": "window_wells",
+    "version": "261221_1"
+  },
+  "Windows": {
+    "directory": "windows",
+    "version": "261221_1"
+  },
+  "Wire Connectors": {
+    "directory": "wire_connectors",
+    "version": "261221_1"
+  },
+  "Wire Looms & Separators": {
+    "directory": "wire_looms_separators",
+    "version": "261221_1"
+  },
+  "Wood Finish": {
+    "directory": "wood_finish",
+    "version": "261221_1"
+  },
+  "Woodworking Routers": {
+    "directory": "woodworking_routers",
+    "version": "261221_1"
+  },
+  "Work Safety Eye Protection": {
+    "directory": "work_safety_eye_protection",
+    "version": "261221_1"
+  },
+  "Workbenches": {
+    "directory": "workbenches",
+    "version": "261221_1"
+  },
+  "Wrenches": {
+    "directory": "wrenches",
+    "version": "261221_1"
+  }
+}

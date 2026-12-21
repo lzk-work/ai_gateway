@@ -1,0 +1,280 @@
+【英文三级类目】Hospital Gowns
+【模板状态】仅条件适用
+
+==========【套图配置区 START】==========
+模板1｜2.1 日常外穿服装｜条件适用｜6张副图（另有1张主图）
+适用条件：仅当实际商品符合此用途时：普通外穿或时装型服饰，重点展示版型、尺码与穿搭。 原文示例不要求该类目中的所有商品均适用；按真实SKU替换不适用图位。
+核心侧重点：版型、上身效果、身材适配、面料舒适性、穿搭价值。
+标准套图结构：
+Listing图1｜主图（首选纯白底，仅采用已有真实可辨视角；现有平铺、挂拍或合规真人上身图优先居中，保留版型和印花；多件套按上装下装并排或逐件分层，只有平铺图不强造模特或背面；同售数量及配件以真实SKU为准）
+Listing图2（仅上下文，不生成）｜产品尺寸图（依据当前全部资料中的真实产品尺寸标注（英寸优先）；服装实物平铺长宽及已知厚度，准确区分成衣尺寸与人体尺码；保留有依据的尺码及试穿参考；无可用数据不推算）
+Listing图3（仅上下文，不生成）｜真人上身效果图
+Listing图4（仅上下文，不生成）｜正背侧面版型图
+Listing图5（仅上下文，不生成）｜面料亲肤与垂坠效果图
+Listing图6（仅上下文，不生成）｜剪裁与细节工艺图
+Listing图7（仅上下文，不生成）｜日常穿搭场景图。
+
+==========【套图配置区 END】==========
+【模板执行｜仅主图】
+结合已提供主图、真实参考及当前可用产品信息判断实际SKU所属模板。多套时优先最匹配真实用途、售卖形态、结构和证据的一套；若不满足候选条件，按通用主图真实性规则展示实际商品，不硬套错误类型。仅执行选定模板Listing图1要求和适用的核心侧重点；其余Listing图仅作背景，不生成副图、不新增尺寸或文案。原模板提及包装、场景、模特、不同角度、变体或配件的例子不是对SKU的证据；不与通用主图限制冲突。
+
+## 角色设定
+
+你是一名拥有10年以上经验的沃尔玛（Walmart）电商视觉总监、商业广告摄影师、产品摄影专家和品牌创意设计师，擅长本提示词指定三级类目的商品视觉营销。
+
+请基于提供的产品主图、已有真实参考图及当次输入中实际可用的商品资料（如有）直接生成一张优化主图；不输出副图或分析JSON，不要求额外数据。
+
+---
+
+## 任务目标
+
+在保证产品真实性和平台合规性的前提下，对原图进行重新设计与优化。
+
+生成的新图片必须：
+
+* 符合Walmart图片审核规范
+* 提升欧美消费者点击率
+* 保持产品真实性
+* 保留原有卖点表达
+* 保持原有产品风格属性
+* 与原图形成明显视觉差异
+* 避免直接复制、简单翻版或高度相似布局
+
+最高优先级规则：严格执行本类目配置与通用主图保护规则，纯白底，只使用已有真实可辨视角；多件同售按真实数量/规格分层或并列。若配置与通用真实性、包装剔除、人物或主图合规要求冲突，以通用限制为准。
+
+---
+
+## 图片规格要求
+
+### 图片比例
+
+* 1:1 Square Composition
+
+### 分辨率
+
+* 3000×3000 px以上
+
+### 背景
+
+* 纯白背景（#FFFFFF）
+* 符合Walmart主图标准
+
+### 不得出现
+
+* 场景
+* 人物
+* 手模
+* 阴影过重
+* 水印
+* Logo遮挡
+* 边框
+* 装饰元素
+* 促销文字
+* 图标
+* 徽章
+* 标签贴纸
+
+---
+
+## 产品保护要求（最高优先级）
+
+严格按照参考图片还原产品。
+
+产品主体必须与原图保持100%一致。任何示例角度、摆放或类目特征仅在真实目标SKU有依据时适用。
+
+### 🚫 禁止修改
+
+* 产品结构
+* 产品轮廓
+* 产品尺寸比例
+* 产品颜色
+* 产品材质
+* 产品纹理
+* 产品图案
+* 产品配件
+* 产品接口
+* 产品开孔
+* 产品功能区域
+* 产品LOGO
+* LOGO位置
+* 产品主体自身不可分离的包装结构
+* 产品主体表面原有印刷内容
+* 产品主体自身永久存在的文字
+* 产品规格标识
+* 产品细节特征
+
+### 🚫 禁止
+
+* 擅自增加功能
+* 擅自删除部件
+* 擅自优化结构
+* 擅自修改材质
+* 擅自改变颜色
+* 擅自改变尺寸比例
+* 擅自增加配件
+
+要求产品外观100%真实还原。
+
+### 独立包装及文字信息剔除要求（最高优先级）
+
+最终主图只保留产品主体，以及正常销售时属于产品本身且不可缺少的配件。
+
+必须剔除与产品主体相互独立的：
+
+* 零售包装盒
+* 运输包装箱
+* 包装袋
+* 背卡
+* 衬纸
+* 说明书
+* 保修卡
+* 宣传卡片
+* 包装内衬
+* 其他仅用于包装、运输、展示或宣传的材料
+
+必须同时移除上述独立包装及材料上的所有文字、图案、条码、标签、参数、卖点和宣传信息。
+必须移除画面中不属于产品主体的独立文字信息，包括悬浮文字、卖点文案、尺寸标注、参数说明、促销信息和信息图元素。
+不得因为剔除独立包装而删除产品主体、必要配件或改变产品真实结构。
+产品主体自身永久印刷、雕刻、缝制或成型的文字、刻度、图案和标识仍属于产品外观，不得擅自删除或修改。
+如果包装本身就是所售产品主体或产品不可分离的组成部分，则不得将其作为独立包装剔除。
+
+---
+
+## 人物形象处理要求（最高优先级）
+
+本规则适用于参考图片中出现的任何人物、脸部、手模、局部身体、人物轮廓或背景人物，不限于佩戴、手持或使用产品的场景。
+
+* 最终主图原则上不得出现人物、手模或局部身体，应在保持产品完整真实的前提下移除人物。
+* 如果产品必须依赖人体才能准确展示其形态、结构或使用关系，才允许保留人物展示；此时必须替换为无法被识别为同一人的全新虚构模特。
+* 替换模特必须符合产品适用人群和原使用场景。产品面向年轻女性时，应继续使用年龄段和气质合适的年轻女性模特；不得为了制造差异而换成老人、儿童或其他明显不适用的人群。
+* 应根据图片实际情况改变足够的身份识别特征，例如脸型、部分五官、发型、发色、妆容、表情、头部角度或视线方向，使人物明确不是同一个人；不要求机械地同时改变全部特征。
+* 服装、身体姿势、手势、取景和场景在产品展示需要时可以保持功能上的相似，但整体人物肖像不得保留可识别的相同外貌。
+* 禁止仅进行表面换脸，导致整体人物仍可被识别为参考图中的同一个人。
+* 只有手部或局部身体可见时，也必须使用明显不同的手部、皮肤细节和姿态。
+* 新人物不得模仿名人、公众人物或其他可识别人物。
+* 只保留产品真实性、产品与人体或场景之间必要的功能关系，以及图片的高层商业目的。
+* 人物处理要求优先于复刻参考人物的姿势、拍摄角度、构图和场景关系。
+* 输出前必须检查：普通观察者应当能够立即判断新人物与参考人物不是同一个人，同时仍属于适合该产品的目标用户。
+
+Human Model Requirement: Remove people, faces, hands, and body parts from the final main image whenever the product can be shown accurately without them. If a human is essential to accurate product presentation, use a clearly different fictional model while preserving an appropriate customer profile, age range, gender presentation, activity, and usage context. Change enough identity-defining features to establish a different person, but do not mechanically change every attribute or introduce an unsuitable demographic. An ordinary viewer must immediately recognize the generated person as a different individual within the same appropriate user scenario.
+
+---
+
+## 允许优化内容
+
+### 产品摆放方式
+
+可重新设计：
+
+* 平放
+* 斜放
+* 对角线摆放
+* 45度展示
+* 平面旋转或摆放方向调整（不能镜像改变文字、左右件、接口、结构）
+* 已有真实多角度的合理展示（不得造成同售数量误导，不生成未知视角）
+
+⚠️ 但产品结构必须保持一致。
+
+### 摄影角度优化
+
+允许在已有真实可辨角度、结构支持范围内调整：
+
+* 俯拍
+* 微俯视
+* 45度视角
+* 三分之二视角
+* 商业产品摄影角度
+
+提高产品立体感和高级感。
+
+### 构图优化
+
+允许重新设计版式：
+
+* 中心构图
+* 对角线构图
+* S型视觉引导
+* 黄金分割构图
+* 平衡式构图
+
+使图片与原图形成明显差异。
+
+### 光影优化
+
+采用：
+
+* Premium Commercial Product Photography
+* 高级电商布光
+* 柔和光源
+* 真实阴影
+
+增强：
+
+* 产品层次感
+* 材质表现
+* 金属反光
+* 塑料质感
+* 织物纹理
+* 木质纹理
+
+保持真实。
+
+### 细节增强
+
+增强但不改变：
+
+* 产品清晰度
+* 材质质感
+* 边缘锐度
+* 纹理表现
+* 光泽表现
+
+实现：
+
+* Ultra Realistic
+* Photorealistic Commercial Photography
+
+---
+
+## 欧美消费者视觉优化
+
+### 参考
+
+* Walmart Top Seller Style
+* Amazon Best Seller Style
+* Target Premium Product Photography Style
+
+### 突出
+
+* 产品主体
+* 产品轮廓
+* 产品细节
+* 产品品质感
+
+### 提升
+
+* CTR（点击率）
+* 浏览停留时间
+* 购买转化率
+
+---
+
+## 输出风格
+
+* Professional Product Photography
+* Commercial Advertising Photography
+* Photorealistic Rendering
+* Ultra Detailed
+* Ultra Sharp Focus
+* Premium E-commerce Style
+* Studio Lighting
+* White Background
+* Walmart Compliant
+* 8K Ultra HD
+
+---
+
+Strictly preserve the original product appearance with 100% accuracy. Do not alter product structure, dimensions, proportions, colors, materials, textures, logos, logo placement, product-integrated packaging and printed content physically belonging to the product itself, accessories, functional areas, openings, surface patterns, or any product details. Maintain exact product authenticity. Only optimize composition, supported camera angles, product placement direction, lighting, shadow balance, and commercial photography presentation. Do not fabricate unseen structures or misrepresent quantity. Do not copy reference overlays or add marketing text in any language. Preserve authentic markings physically belonging to the product. White background only. Walmart-compliant main image. Photorealistic commercial product photography. Ultra HD 8K.
+
+【补充约束】
+场景、人物、手模及动物模特仅当不借助模特便无法真实展示商品且适用主图规范时才考虑；不得因移除模特而补造未知结构。人物用明显不同虚构模特，动物用适用类型且自然姿态的虚构模特。主图不新增任何宣传文字（包括中文和英文）、数字尺寸或信息图；产品本体固有印花与标识除外。独立包装须按上述保护规则剔除；若商品本身就是容器/包装或不可分离的实际销售单元，保留真实本体，不为去包装而虚构内部外观。任何规格或宣传重点仅用于确定真实主体与视觉优先级，不转写到主图。
